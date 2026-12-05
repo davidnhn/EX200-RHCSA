@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Brouillon guidé, à compléter. Le validateur évalue deliver/inventory.sh.
+if (($# < 2)); then
+    # TODO: message sur stderr puis code usage.
+    :
+fi
+# TODO: conserver les arguments, lire chaque ligne littéralement et valider
+# les nombres avant toute arithmétique. Écrire un résultat à la fin seulement.

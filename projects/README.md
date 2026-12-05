@@ -12,11 +12,11 @@ Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md).
 | [P03 — Backup, Archives and Remote Transfers](P03-backup-transfers/README.md) | 2 | P01 | D01.04, D01.06, D04.10 | Archiver, restaurer et transférer vers une machine du lab. | Partiel |
 | [P04 — Enterprise Identity Management](P04-users-groups/README.md) | 2 | P01 | D01.05, D09.01, D09.02, D09.03, D09.04 | Administrer utilisateurs locaux, groupes, vieillissement et sudo. | Partiel |
 | [P05 — Secure Collaborative File Server](P05-permissions/README.md) | 2 | P04 | D01.10, D06.05, D10.02 | Créer et diagnostiquer des répertoires collaboratifs. | Partiel |
-| P06 — RPM Package Administration | 3 | P01 | D02.02 | Administrer les transactions de paquets et leur inventaire. | Prévu |
-| P07 — Enterprise RPM Repository | 3 | P06 | D02.01, D07.05 | Configurer des dépôts signés et prouver l’origine des transactions. | Prévu |
-| P08 — Flatpak Application Management | 3 | P06 | D02.03, D02.04 | Gérer remotes, applications et runtimes en contexte isolé. | Prévu |
-| P09 — Bash Scripting Fundamentals | 3 | P01 P02 | D03.01, D03.02, D03.03 | Écrire et corriger des scripts traitant des entrées variées. | Prévu |
-| P10 — System Administration Toolkit | 3 | P03 P04 P09 | D03.04 | Assembler des outils de contrôle et d’inventaire. | Prévu |
+| [P06 — RPM Package Administration](P06-rpm-package-administration/README.md) | 3 | P01 | D02.02 | Administrer les transactions de paquets et leur inventaire. | Partiel |
+| [P07 — Enterprise RPM Repository](P07-rpm-repository/README.md) | 3 | P06 | D02.01, D07.05 | Configurer des dépôts signés et prouver l’origine des transactions. | Partiel |
+| [P08 — Flatpak Application Management](P08-flatpak/README.md) | 3 | P06 | D02.03, D02.04 | Gérer remotes, applications et runtimes en contexte isolé. | Partiel |
+| [P09 — Bash Scripting Fundamentals](P09-bash-scripting/README.md) | 3 | P01 P02 | D03.01, D03.02, D03.03 | Écrire et corriger des scripts traitant des entrées variées. | Implémenté |
+| [P10 — System Administration Toolkit](P10-admin-toolkit/README.md) | 3 | P03 P04 P09 | D03.04 | Assembler des outils de contrôle et d’inventaire. | Implémenté |
 | P11 — Process and Performance Management | 4 | P01 | D04.04, D04.05, D04.06 | Piloter charges, priorités et profils TuneD. | Prévu |
 | P12 — Systemd Service Administration | 4 | P03 P06 | D04.09, D07.02 | Administrer unités et services joignables depuis un pair. | Prévu |
 | P13 — Linux Logging and Diagnostics | 4 | P02 P12 | D04.07, D04.08 | Interpréter et préserver les journaux de plusieurs boots. | Prévu |

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Extrait volontairement incomplet. Relever les défauts de quoting et de statut.
+for label in $@; do
+    echo "$label"
+done
+test -r "$1"
+echo "statut=$?"

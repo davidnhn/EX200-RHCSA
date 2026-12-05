@@ -1,0 +1,53 @@
+schema: 2
+project: P09
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P09-G01: 03-guided-lab.md
+  P09-E01: 04-independent-lab.md
+  P09-C01: 08-challenge.md
+incidents:
+  P09-I01: 05-troubleshooting.md
+  P09-I02: 05-troubleshooting.md
+observations:
+  P09-M01: tests/README.md
+objectives:
+  D03.01:
+    guided: P09-G01
+    independent: [P09-E01]
+    challenge: P09-C01
+    incidents: [P09-I02]
+    assertions: [P09-A01, P09-A05, P09-A06, P09-A07]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+      negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+    manual: [P09-M01]
+    solution: solutions/solution.md
+    persistent: false
+    evidence: []
+  D03.02:
+    guided: P09-G01
+    independent: [P09-E01]
+    challenge: P09-C01
+    incidents: [P09-I01, P09-I02]
+    assertions: [P09-A01, P09-A02, P09-A03, P09-A07, P09-A08]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+      negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+    manual: [P09-M01]
+    solution: solutions/solution.md
+    persistent: false
+    evidence: []
+  D03.03:
+    guided: P09-G01
+    independent: [P09-E01]
+    challenge: P09-C01
+    incidents: [P09-I01]
+    assertions: [P09-A02, P09-A04, P09-A05]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+      negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']
+    manual: [P09-M01]
+    solution: solutions/solution.md
+    persistent: false
+    evidence: []

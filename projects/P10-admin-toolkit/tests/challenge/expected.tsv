@@ -1,0 +1,8 @@
+account	rhcsa-outsider:45212
+service	httpd.service:active
+disk	/home:65%
+package	httpd:2.4.62-1.x86_64
+mode	640
+config	enabled
+journal	0
+peer	ok

@@ -1,0 +1,8 @@
+account	rhcsa-analyst:45210
+service	sshd.service:active
+disk	/:42%
+package	openssh-server:9.9p1-1.x86_64
+mode	640
+config	enabled
+journal	1
+peer	ok

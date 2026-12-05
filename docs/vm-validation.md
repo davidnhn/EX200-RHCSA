@@ -63,6 +63,8 @@ sudo bash scripts/validate-after-reboot.sh "$(<"$before_file")" "$(<"$after_file
 
 Pour P03, ajouter les arguments `--remote` du validateur pour observer le pair. Pour P00, ajouter le rôle avant le DMI, puis les paramètres d’interface, d’adresses et de disque. Les points d’entrée comparent le boot ID courant et la marque publique au tuple après. Un résultat d’une autre instance ou un redémarrage inchangé est refusé. Ce format lie les relevés. L’encadrant atteste leur collecte sur les consoles identifiées.
 
+Pour P06, utiliser la même signature que pour P04 ou P05. Pour P07, ajouter l’empreinte publique du bundle RPM après le scénario. Pour P08, utiliser le compte apprenant sans `sudo` et fournir l’empreinte du bundle Flatpak. Reprendre le jeu exact avant et après le reboot et conserver une observation manuelle distincte pour les transactions et leur provenance. [Rapport du lot 3](../reports/lot-03.md)
+
 ### Format minimal du rapport
 
 Pour chaque preuve, relever date, version ou commit du dépôt, lot, projet ou examen et identifiant d’objectif. Inclure contexte de VM, commandes ou gestes effectués, statut, code retour si pertinent, extrait anonymisé, limites et résultat du contre-test. Ajouter les identifiants de boot avant et après quand la preuve porte sur la persistance. Indiquer « non exécuté » avec le motif si le matériel ou la VM manque. Conserver les preuves brutes dans un emplacement local ignoré et publier les extraits relus.

@@ -31,7 +31,7 @@ jobs:
       - name: Installer les outils de vérification Bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bats bzip2 shellcheck shfmt
+          sudo apt-get install -y --no-install-recommends bats bzip2 gnupg shellcheck shfmt
       - name: Vérifier scripts, format et garde-fous
         run: |
           mapfile -d '' -t scripts < <(git ls-files -z -- '*.sh' '*.bats' '*.sh.example')

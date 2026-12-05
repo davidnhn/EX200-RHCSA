@@ -1,0 +1,45 @@
+schema: 2
+project: P07
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P07-G01: 03-guided-lab.md
+  P07-E01: 04-independent-lab.md
+  P07-C01: 08-challenge.md
+incidents:
+  P07-I01: 05-troubleshooting.md
+  P07-I02: 05-troubleshooting.md
+observations:
+  P07-M01: tests/README.md
+  P07-M02: tests/README.md
+objectives:
+  D02.01:
+    guided: P07-G01
+    independent: [P07-E01]
+    challenge: P07-C01
+    incidents: [P07-I01]
+    assertions: [P07-A01, P07-A02, P07-A03]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P07-CONFIG', 'tests/integration/lot03.bats#T-P07-CANDIDATE']
+      negative: ['tests/integration/lot03.bats#T-P07-CONFIG', 'tests/integration/lot03.bats#T-P07-CANDIDATE']
+    manual: [P07-M01, P07-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Configuration et interrogation DNF à confirmer sur RHEL 10 depuis un cache vierge.
+    evidence: []
+  D07.05:
+    guided: P07-G01
+    independent: [P07-E01]
+    challenge: P07-C01
+    incidents: [P07-I01, P07-I02]
+    assertions: [P07-A02, P07-A03, P07-A04]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P07-CONFIG', 'tests/integration/lot03.bats#T-P07-CANDIDATE']
+      negative: ['tests/integration/lot03.bats#T-P07-CONFIG', 'tests/integration/lot03.bats#T-P07-CANDIDATE']
+    manual: [P07-M01, P07-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Origines DVD, fichiers locaux et HTTP à constater dans RHEL 10. Atelier CDN en attente de souscription et de connectivité.
+    evidence: []

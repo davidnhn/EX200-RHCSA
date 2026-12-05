@@ -1,0 +1,45 @@
+schema: 2
+project: P08
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P08-G01: 03-guided-lab.md
+  P08-E01: 04-independent-lab.md
+  P08-C01: 08-challenge.md
+incidents:
+  P08-I01: 05-troubleshooting.md
+  P08-I02: 05-troubleshooting.md
+observations:
+  P08-M01: tests/README.md
+  P08-M02: tests/README.md
+objectives:
+  D02.03:
+    guided: P08-G01
+    independent: [P08-E01]
+    challenge: P08-C01
+    incidents: [P08-I01]
+    assertions: [P08-A01, P08-A02, P08-A03]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P08-REMOTE']
+      negative: ['tests/integration/lot03.bats#T-P08-REMOTE']
+    manual: [P08-M01, P08-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Remotes et clé OSTree à qualifier dans les deux portées sur RHEL 10.
+    evidence: []
+  D02.04:
+    guided: P08-G01
+    independent: [P08-E01]
+    challenge: P08-C01
+    incidents: [P08-I01, P08-I02]
+    assertions: [P08-A04, P08-A05, P08-A06, P08-A07]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P08-RUNTIME', 'tests/integration/lot03.bats#T-P08-REMOTE']
+      negative: ['tests/integration/lot03.bats#T-P08-RUNTIME', 'tests/integration/lot03.bats#T-P08-REMOTE']
+    manual: [P08-M01, P08-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Déploiement, exécution sandboxée et persistance RHEL 10 à qualifier sur les VM.
+    evidence: []

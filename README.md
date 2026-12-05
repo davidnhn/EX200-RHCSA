@@ -2,7 +2,7 @@
 
 Parcours francophone d’administration système pour un profil DevOps ou réseau. Le programme prévoit un projet de mise en place, 25 projets pratiques et huit examens blancs. Les exercices partent de situations de travail et vérifient les résultats sur des VM RHEL 10, y compris après redémarrage quand la tâche exige de la persistance.
 
-**État du dépôt.** Les 62 objectifs sont cartographiés. Après le lot 2.1, huit sont implémentés, dix partiels et 44 planifiés. Le projet P00 livre la préparation VirtualBox, les configurations et la procédure de recette. La qualification des invités reste à faire. [Rapport correctif](reports/lot-02-1.md)
+**État du dépôt.** Les 62 objectifs sont cartographiés. Après le lot 3, 12 sont implémentés, 15 partiels et 35 planifiés. P06 à P10 livrent des ateliers sur RPM, DNF, Flatpak et Bash, avec des dépôts pédagogiques signés. La qualification RHEL 10 et la recette CDN restent en attente. [Rapport du lot 3](reports/lot-03.md)
 
 ## Préparer le laboratoire
 

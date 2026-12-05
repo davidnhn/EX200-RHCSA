@@ -1,0 +1,27 @@
+schema: 2
+project: P10
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P10-G01: 03-guided-lab.md
+  P10-E01: 04-independent-lab.md
+  P10-C01: 08-challenge.md
+incidents:
+  P10-I01: 05-troubleshooting.md
+  P10-I02: 05-troubleshooting.md
+observations:
+  P10-M01: tests/README.md
+objectives:
+  D03.04:
+    guided: P10-G01
+    independent: [P10-E01]
+    challenge: P10-C01
+    incidents: [P10-I01, P10-I02]
+    assertions: [P10-A01, P10-A02, P10-A03, P10-A04]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P10-AUDIT']
+      negative: ['tests/integration/lot03.bats#T-P10-AUDIT']
+    manual: [P10-M01]
+    solution: solutions/solution.md
+    persistent: false
+    evidence: []

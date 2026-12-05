@@ -5,11 +5,11 @@ P02,log-analysis,Log Analysis and Text Processing,2,P01,Analyser des journaux fi
 P03,backup-transfers,"Backup, Archives and Remote Transfers",2,P01,"Archiver, restaurer et transférer vers une machine du lab.",partial
 P04,users-groups,Enterprise Identity Management,2,P01,"Administrer utilisateurs locaux, groupes, vieillissement et sudo.",partial
 P05,permissions,Secure Collaborative File Server,2,P04,Créer et diagnostiquer des répertoires collaboratifs.,partial
-P06,rpm-package-administration,RPM Package Administration,3,P01,Administrer les transactions de paquets et leur inventaire.,planned
-P07,rpm-repository,Enterprise RPM Repository,3,P06,Configurer des dépôts signés et prouver l’origine des transactions.,planned
-P08,flatpak,Flatpak Application Management,3,P06,"Gérer remotes, applications et runtimes en contexte isolé.",planned
-P09,bash-scripting,Bash Scripting Fundamentals,3,P01 P02,Écrire et corriger des scripts traitant des entrées variées.,planned
-P10,admin-toolkit,System Administration Toolkit,3,P03 P04 P09,Assembler des outils de contrôle et d’inventaire.,planned
+P06,rpm-package-administration,RPM Package Administration,3,P01,Administrer les transactions de paquets et leur inventaire.,partial
+P07,rpm-repository,Enterprise RPM Repository,3,P06,Configurer des dépôts signés et prouver l’origine des transactions.,partial
+P08,flatpak,Flatpak Application Management,3,P06,"Gérer remotes, applications et runtimes en contexte isolé.",partial
+P09,bash-scripting,Bash Scripting Fundamentals,3,P01 P02,Écrire et corriger des scripts traitant des entrées variées.,implemented
+P10,admin-toolkit,System Administration Toolkit,3,P03 P04 P09,Assembler des outils de contrôle et d’inventaire.,implemented
 P11,process-performance,Process and Performance Management,4,P01,"Piloter charges, priorités et profils TuneD.",planned
 P12,systemd-services,Systemd Service Administration,4,P03 P06,Administrer unités et services joignables depuis un pair.,planned
 P13,system-logging,Linux Logging and Diagnostics,4,P02 P12,Interpréter et préserver les journaux de plusieurs boots.,planned

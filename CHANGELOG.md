@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-05 — Lot 3
+
+- Projets P06 à P08 sur les paquets RPM, les dépôts DNF et les remotes Flatpak. Sources originales, constructeurs de dépôts signés, procédures hors ligne et ateliers de dépannage.
+- Projets P09 et P10 sur la programmation Bash et l’audit système en lecture seule. Jeux guidés, autonomes et chronométrés, corrigés, contrôles et cas négatifs.
+- Matrice et catalogue régénérés. Essais de construction sous WSL, recette RHEL 10 et atelier CDN suivis dans le [rapport du lot 3](reports/lot-03.md).
+
 ## 2026-12-05 — Lot 2.1
 
 - Automatisation du contrôle des manifestes, des assertions et des références à des tests exécutables.

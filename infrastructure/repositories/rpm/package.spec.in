@@ -1,0 +1,29 @@
+Name:           @NAME@
+Epoch:          0
+Version:        @VERSION@
+Release:        1
+Summary:        EX200 training fixture
+License:        MIT
+BuildArch:      noarch
+Source0:        EX200-LICENSE.txt
+@REQUIRES@
+
+%description
+Original data-only package for the EX200 training lab.
+
+# The payload contains data only. No package script runs during a transaction.
+%install
+install -d "%{buildroot}%{_datadir}/ex200/%{name}" "%{buildroot}%{_sysconfdir}/ex200" "%{buildroot}%{_licensedir}/%{name}"
+install -m 0644 "%{SOURCE0}" "%{buildroot}%{_licensedir}/%{name}/LICENSE"
+printf '%s\n' "%{name} %{version}" > "%{buildroot}%{_datadir}/ex200/%{name}/status"
+printf '%s\n' "enabled=yes" > "%{buildroot}%{_sysconfdir}/ex200/%{name}.conf"
+printf '%s\n' "EX200 local data, lab use" > "%{buildroot}%{_datadir}/ex200/%{name}/README"
+
+%files
+%dir %{_datadir}/ex200
+%dir %{_datadir}/ex200/%{name}
+%dir %{_sysconfdir}/ex200
+%config(noreplace) %{_sysconfdir}/ex200/%{name}.conf
+%{_datadir}/ex200/%{name}/status
+%doc %{_datadir}/ex200/%{name}/README
+%license %{_licensedir}/%{name}/LICENSE

@@ -1,0 +1,30 @@
+schema: 2
+project: P06
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P06-G01: 03-guided-lab.md
+  P06-E01: 04-independent-lab.md
+  P06-C01: 08-challenge.md
+incidents:
+  P06-I01: 05-troubleshooting.md
+  P06-I02: 05-troubleshooting.md
+observations:
+  P06-M01: tests/README.md
+  P06-M02: tests/README.md
+objectives:
+  D02.02:
+    guided: P06-G01
+    independent: [P06-E01]
+    challenge: P06-C01
+    incidents: [P06-I01, P06-I02]
+    assertions: [P06-A01, P06-A02, P06-A03, P06-A04, P06-A05, P06-A06, P06-A07]
+    tests:
+      positive: ['tests/integration/lot03.bats#T-P06-RPM']
+      negative: ['tests/integration/lot03.bats#T-P06-RPM']
+    manual: [P06-M01, P06-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Transaction DNF et comparaison rpm -V à revalider dans les invités RHEL 10.
+    evidence: []

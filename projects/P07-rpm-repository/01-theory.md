@@ -1,0 +1,7 @@
+# Dépôts RPM et chaîne de confiance
+
+Un dépôt est une famille de paquets indexés. `createrepo_c` produit `repodata/repomd.xml` et les index référencés par ce fichier, contenant notamment les identités, dépendances et sommes de contrôle. DNF compare ces références et en fait un cache local. Une erreur de cache peut disparaître avec `--refresh`, tandis qu’un miroir incomplet exige une correction de publication.
+
+Le `gpgcheck` d’un dépôt vise la signature des paquets. `repo_gpgcheck` demande la vérification des métadonnées et utilise le fichier de signature détachée de `repomd.xml`. Deux points de décision impliquent deux observations. Une URL correcte n’établit pas l’identité de sa clé. Comparer l’empreinte obtenue depuis le constructeur et importer la clé publique depuis une source approuvée. Le dépôt HTTP interne du lab conserve les signatures. HTTP ne protège pas la confidentialité du transfert.
+
+BaseOS distribue le système de base. AppStream livre une partie des services et des outils utilisateurs. Le DVD complet fournit tous deux pour sa génération. Un dépôt `file://` lit des fichiers locaux. Le HTTP du lab expose des RPM de fixture. Le CDN Red Hat fournit du contenu de souscription via RHSM et nécessite une connexion autorisée. Ces trois chemins ont des preuves distinctes. [Contenus RHEL 10](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/10.0_release_notes/distribution)

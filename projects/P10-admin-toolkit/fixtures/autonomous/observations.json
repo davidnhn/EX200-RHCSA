@@ -1,0 +1,10 @@
+{
+  "user": "rhcsa-review",
+  "unit": "chronyd.service",
+  "pkg": "chrony",
+  "mount": "/srv",
+  "uid": 45213,
+  "nevra": "4.6-2.x86_64",
+  "used": 61,
+  "drift": 71
+}

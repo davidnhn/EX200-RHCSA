@@ -5,8 +5,8 @@
 | 1 | Audit EX200, matrice exhaustive, architecture, structure et AGENTS.md | Références officielles datées, 62 attributions, catalogues et contrôles statiques | Livré |
 | 2 | Infrastructure, P00 à P05 | Quatre VM provisionnées, premier parcours livré, contrôles et recette du socle documentés. Les preuves RHEL 10 restent à produire après installation. | Artefacts livrés, qualification P00 en attente |
 | 2.1 | Audit et corrections P00 à P05 | Scénarios différenciés, contrôles de garde renforcés, preuves traçables et premier pair prêt à qualifier. | Livré pour revue, recette RHEL 10 en attente |
-| 3 | P06 à P10 | RPM, Flatpak hors ligne et scripts évalués sur des fixtures répétables. Atelier CDN distinct disponible quand la souscription le permet. | En attente de la revue du lot 2.1 |
-| 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés. | Prévu |
+| 3 | P06 à P10 | RPM, Flatpak hors ligne et scripts évalués sur des fixtures répétables. Atelier CDN distinct disponible quand la souscription le permet. | Livré pour revue, recette RHEL 10 en attente |
+| 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés. | En attente de la revue indépendante du lot 3 |
 | 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | Prévu |
 | 6 | P21 à P25 | Réseau double pile, SSH, firewalld et SELinux évalués depuis des pairs isolés. Incidents transversaux documentés. | Prévu |
 | 7 | EX01 à EX08 | Huit sujets indépendants, 300 points chacun, quatre simulations complètes de 180 minutes, preuves hors ligne disponibles. | Prévu |
@@ -51,6 +51,8 @@ Pxx-name/
 ├── 05-troubleshooting.md
 ├── 06-knowledge-check.md
 ├── 07-exam-checklist.md
+├── 08-challenge.md
+├── hints.md
 ├── objectives.yaml
 ├── configs/
 ├── fixtures/
@@ -64,4 +66,4 @@ Pxx-name/
 └── tests/
 ```
 
-Les scripts listés s’appliquent selon les besoins du projet. Les exigences de conception des exercices, de sûreté et de preuve sont détaillées dans [AGENTS.md](AGENTS.md). Les prochains lots ajouteront le prévol du lab, les contrôles de couverture par preuve, la liste des projets et les rapports de progression à partir des registres et des manifestes.
+Les scripts listés s’appliquent selon les besoins du projet. Les exigences de conception des exercices, de sûreté et de preuve sont détaillées dans [AGENTS.md](AGENTS.md). Le [contrôle du parcours](tests/README.md) vérifie la cohérence des registres, des manifestes et des preuves référencées.

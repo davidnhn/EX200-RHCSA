@@ -10,3 +10,7 @@ Copier [objectives.example.csv](objectives.example.csv) en `objectives.local.csv
 | `mastery` | `à découvrir`, `en cours`, `autonome` ou `à réviser`. |
 
 Utiliser l’identifiant du registre pour retrouver les exercices et planifier une révision. [Matrice des objectifs](../../docs/objectives-matrix.md)
+
+Pour le lot 3, suivre P06, puis P07 et P08 pour les transactions. Pratiquer P09 avant le rapport d’audit de P10. Chronométrer le challenge après l’autonome et noter si un indice a été nécessaire. Rejouer les cas négatifs avec leurs données propres. [Catalogue des projets](../../projects/README.md)
+
+Pour D02.01 à D02.04 et D07.05, garder `after_reboot_passed` vide jusqu’à un vrai redémarrage RHEL 10. Pour D07.05, conserver aussi le relevé CDN avec la version et la provenance, après expurgation des identifiants. Pour D03.01 à D03.04, mettre `sans_objet` pour la persistance du traitement Bash. Un résultat sur fixture permet de suivre le travail de scripting. Consigner séparément les résultats des commandes réelles de P10. [Recette sur VM](../../docs/vm-validation.md)

@@ -1,0 +1,10 @@
+{
+  "user": "rhcsa-analyst",
+  "unit": "sshd.service",
+  "pkg": "openssh-server",
+  "mount": "/",
+  "uid": 45210,
+  "nevra": "9.9p1-1.x86_64",
+  "used": 42,
+  "drift": 56
+}

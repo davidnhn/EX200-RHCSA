@@ -1,0 +1,10 @@
+{
+  "user": "rhcsa-outsider",
+  "unit": "httpd.service",
+  "pkg": "httpd",
+  "mount": "/home",
+  "uid": 45212,
+  "nevra": "2.4.62-1.x86_64",
+  "used": 65,
+  "drift": 66
+}

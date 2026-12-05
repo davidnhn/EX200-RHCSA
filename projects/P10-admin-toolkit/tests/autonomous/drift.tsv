@@ -1,0 +1,8 @@
+account	rhcsa-review:45213
+service	chronyd.service:inactive
+disk	/srv:71%
+package	chrony:4.6-2.x86_64
+mode	640
+config	enabled
+journal	2
+peer	unavailable
