@@ -1,5 +1,7 @@
 # Recette P03
 
-Dans Bats, vérifier les deux formats et le refus d’un fichier compressé corrompu. Sur VM, vérifier la preuve de clé hôte, la session distante, le transfert SCP et la récupération SFTP. Remplacer la clé sur un fichier de test distinct pour obtenir un refus strict, puis restaurer le fichier approuvé et confirmer les copies.
+Les tests versionnés emploient des fixtures ou un espace jetable. La [procédure de persistance](../../../docs/vm-validation.md) lie les observations aux deux démarrages de la même VM.
 
-[Contrôles communs](../../../tests/README.md)
+## P03-M01
+
+Depuis server01, observer la vérification d’empreinte en console de server02, la connexion au pair, puis les commandes et sorties SCP et SFTP. Noter horodatage, hôtes, chemins, état du transfert, empreintes et résultat de la recette distante. Le hash identique démontre l’état du fichier. Le protocole effectivement employé est une observation distincte.

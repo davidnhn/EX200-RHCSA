@@ -1,43 +1,92 @@
+schema: 2
 project: P04
 platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P04-G01: 03-guided-lab.md
+  P04-E01: 04-independent-lab.md
+  P04-C01: 08-challenge.md
+incidents:
+  P04-I01: 05-troubleshooting.md
+  P04-I02: 05-troubleshooting.md
+observations:
+  P04-M01: tests/README.md
+  P04-M02: tests/README.md
+  P04-M03: tests/README.md
+  P04-M04: tests/README.md
 objectives:
   D01.05:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P04-G01
+    independent: [P04-E01]
+    challenge: P04-C01
+    incidents: [P04-I01]
+    assertions: [P04-A21, P04-A22]
+    tests:
+      positive: []
+      negative: []
+    manual: [P04-M02]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Cible systemd et session PAM à tester sur RHEL 10.
+    evidence: []
   D09.01:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P04-G01
+    independent: [P04-E01]
+    challenge: P04-C01
+    incidents: [P04-I01]
+    assertions: [P04-A03, P04-A04, P04-A05, P04-A06, P04-A11]
+    tests:
+      positive: []
+      negative: []
+    manual: [P04-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier sur VM le cycle de vie, les homes et les états de comptes.
+    evidence: []
   D09.02:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P04-G01
+    independent: [P04-E01]
+    challenge: P04-C01
+    incidents: [P04-I01]
+    assertions: [P04-A13]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P04-AGE']
+      negative: ['tests/integration/assertions.bats#T-P04-AGE']
+    manual: [P04-M03]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Comparer les dates et le renouvellement dans les outils RHEL 10.
+    evidence: []
   D09.03:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P04-G01
+    independent: [P04-E01]
+    challenge: P04-C01
+    incidents: [P04-I01]
+    assertions: [P04-A01, P04-A02, P04-A07, P04-A08, P04-A09, P04-A10, P04-A12]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P04-GROUPS']
+      negative: ['tests/integration/assertions.bats#T-P04-GROUPS']
+    manual: [P04-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier NSS, groupe primaire, groupes secondaires et cycle transitoire en VM.
+    evidence: []
   D09.04:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P04-G01
+    independent: [P04-E01]
+    challenge: P04-C01
+    incidents: [P04-I02]
+    assertions: [P04-A14, P04-A15, P04-A16, P04-A17, P04-A18, P04-A19, P04-A20]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P04-SUDO']
+      negative: ['tests/integration/assertions.bats#T-P04-SUDO']
+    manual: [P04-M04]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier sudoers effectif, métadonnées et test d’accès en VM.
+    evidence: []

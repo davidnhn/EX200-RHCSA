@@ -9,59 +9,57 @@ source "$lib/common.sh"
 source "$lib/assertions.sh"
 # shellcheck source=/dev/null
 source "$lib/environment.sh"
-[[ $# == 2 ]] || {
-    lab_usage "$0 LAB_ID UUID_DMI"
+# shellcheck source=projects/P05-permissions/scripts/scenario.sh
+source "$project/scripts/scenario.sh"
+
+[[ $# == 2 || $# == 3 ]] || {
+    lab_usage "$0 LAB_ID UUID_DMI [autonomous|challenge]"
     exit 2
 }
+p05_profile "${3:-autonomous}" || exit 2
 lab_require_target "$1" server01 "$2" || exit "$?"
-top=/srv/rhcsa-collab
+# shellcheck source=/dev/null
+source "$project/scripts/probes.sh"
+# Éviter les parents redirigés et borner les sondes au dossier prévu.
+[[ $(realpath -e -- /srv) == /srv && $(realpath -e -- "$top") == "$top" ]] || exit 3
 
-mode_is() {
-    [[ ! -L $1 ]] && [[ $(stat -c '%a:%U:%G' -- "$1" 2>/dev/null) == "$2" ]]
+identities() {
+    [[ $(id -u rhcsa-analyst) == 45210 &&
+    $(id -u rhcsa-review) == 45213 && $(id -u rhcsa-outsider) == 45212 ]]
 }
 
-can_read() {
-    runuser -u "$1" -- test -f "$2" && runuser -u "$1" -- head -c 1 -- "$2" >/dev/null
+handover_matches() {
+    local file=$team/$handover
+    [[ $(realpath -e -- "$file") == "$file" && -f $file && -s $file ]] &&
+        p05_mode_is "$file" 660:rhcsa-analyst:rhcsa-ops
 }
 
-cannot_read() {
-    local code=0
-    runuser -u "$1" -- test -r "$2" || code=$?
-    [[ $code == 1 ]]
+handover_access() {
+    identities && handover_matches &&
+        runuser -u rhcsa-analyst -- head -c 1 -- "$team/$handover" >/dev/null &&
+        runuser -u rhcsa-review -- head -c 1 -- "$team/$handover" >/dev/null &&
+        runuser -u rhcsa-review -- test -w "$team/$handover" &&
+        ! runuser -u rhcsa-outsider -- test -r "$team/$handover"
 }
 
-login_umask() {
-    [[ $(runuser -l "$1" -c 'umask') == 0007 ]]
+create_as_members() {
+    identities && p05_mode_is "$team" 2770:root:rhcsa-ops &&
+        p05_probe_creation "$team" rhcsa-analyst rhcsa-review rhcsa-outsider "$file_mode" "$dir_mode" &&
+        p05_probe_creation "$team" rhcsa-review rhcsa-analyst rhcsa-outsider "$file_mode" "$dir_mode"
 }
 
-new_object() {
-    # Sonde bornée : l'analyste crée un dossier jetable. Le relecteur tente
-    # uniquement de retirer l'objet de sonde. L'analyste termine le nettoyage.
-    local directory=$1 sticky=$2 probe group code=0
-    [[ -d $directory && ! -L $directory && ! -L $top ]] || return 1
-    probe=$(runuser -u rhcsa-analyst -- mktemp -d -- "$directory/.rhcsa-probe.XXXXXXXX") || return 1
-    group=$(stat -c %G -- "$probe") || group=''
-    if [[ $sticky == yes ]]; then
-        runuser -u rhcsa-review -- rmdir -- "$probe" 2>/dev/null || code=$?
-    fi
-    if [[ -d $probe ]]; then
-        runuser -u rhcsa-analyst -- rmdir -- "$probe" || return 1
-    fi
-    [[ $group == rhcsa-ops ]] && { [[ $sticky == no ]] || [[ $code == 1 ]]; }
+sticky_as_members() {
+    # Le défaut isolé du sticky bit doit atteindre la sonde comportementale.
+    identities && { p05_mode_is "$drop" 3770:root:rhcsa-ops || p05_mode_is "$drop" 2770:root:rhcsa-ops; } &&
+        p05_probe_sticky "$drop" rhcsa-analyst rhcsa-review
 }
 
 lab_report_start
-lab_expect 'Parent accessible avec propriétaire et mode attendus' mode_is "$top" 755:root:root
-lab_expect 'Répertoire équipe avec SGID et groupe attendu' mode_is "$top/team" 2770:root:rhcsa-ops
-lab_expect 'Dépôt avec SGID et sticky bit' mode_is "$top/drop" 3770:root:rhcsa-ops
-lab_expect 'Document commun modifiable par le groupe' mode_is "$top/team/handover.txt" 660:rhcsa-analyst:rhcsa-ops
-lab_expect 'Document de passation non vide' test -s "$top/team/handover.txt"
-lab_expect "L'analyste lit le document" can_read rhcsa-analyst "$top/team/handover.txt"
-lab_expect 'Le relecteur lit le document' can_read rhcsa-review "$top/team/handover.txt"
-lab_expect 'Le relecteur peut écrire' runuser -u rhcsa-review -- test -w "$top/team/handover.txt"
-lab_expect "L'extérieur ne peut pas lire" cannot_read rhcsa-outsider "$top/team/handover.txt"
-lab_expect "Masque 0007 pour l'analyste en session neuve" login_umask rhcsa-analyst
-lab_expect 'Masque 0007 pour le relecteur en session neuve' login_umask rhcsa-review
-lab_expect 'Groupe hérité à la création' new_object "$top/team" no
-lab_expect 'Propriétaire tiers protégé par le sticky bit' new_object "$top/drop" yes
+lab_expect P05-A01 'Parent accessible avec propriétaire et mode attendus' p05_mode_is "$top" 755:root:root
+lab_expect P05-A02 'Équipe : SGID et groupe attendu' p05_mode_is "$team" 2770:root:rhcsa-ops
+lab_expect P05-A03 'Dépôt : SGID et sticky bit' p05_mode_is "$drop" 3770:root:rhcsa-ops
+lab_expect P05-A04 'Passation intacte, non vide et mode 0660' handover_matches
+lab_expect P05-A05 'Lecture par les membres et refus extérieur' handover_access
+lab_expect P05-A06 'Modes réellement créés, héritage, I/O des membres et refus extérieurs' create_as_members
+lab_expect P05-A07 'Suppression propre permise, suppression par le tiers refusée' sticky_as_members
 lab_report_end

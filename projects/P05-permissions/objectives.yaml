@@ -1,27 +1,59 @@
+schema: 2
 project: P05
 platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P05-G01: 03-guided-lab.md
+  P05-E01: 04-independent-lab.md
+  P05-C01: 08-challenge.md
+incidents:
+  P05-I01: 05-troubleshooting.md
+  P05-I02: 05-troubleshooting.md
+observations:
+  P05-M01: tests/README.md
 objectives:
   D01.10:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P05-G01
+    independent: [P05-E01]
+    challenge: P05-C01
+    incidents: [P05-I01, P05-I02]
+    assertions: [P05-A01, P05-A02, P05-A03, P05-A04, P05-A05, P05-A06, P05-A07]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+      negative: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+    manual: [P05-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Modes, droits d’identité et effet du sticky bit à qualifier sur RHEL 10.
+    evidence: []
   D06.05:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P05-G01
+    independent: [P05-E01]
+    challenge: P05-C01
+    incidents: [P05-I01, P05-I02]
+    assertions: [P05-A04, P05-A05, P05-A06, P05-A07]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+      negative: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+    manual: [P05-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Reproduire les refus et confirmer les causes sous plusieurs comptes sur RHEL 10.
+    evidence: []
   D10.02:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P05-G01
+    independent: [P05-E01]
+    challenge: P05-C01
+    incidents: [P05-I02]
+    assertions: [P05-A06]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+      negative: ['tests/integration/assertions.bats#T-P05-MODE', 'tests/integration/assertions.bats#T-P05-CLEANUP']
+    manual: [P05-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier les créations habituelles en session PAM sur RHEL 10.
+    evidence: []

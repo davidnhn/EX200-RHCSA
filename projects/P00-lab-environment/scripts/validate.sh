@@ -19,6 +19,9 @@ if (($# < 7 || ($# - 7) % 3 != 0)); then
     exit 2
 fi
 lab_require_target "$1" "$2" "$3" || exit "$?"
+lab_id=$1
+role=$2
+dmi=$3
 interface=$4
 mac=$5
 ipv4=$6
@@ -29,13 +32,25 @@ address_present() {
     ip -o "$1" address show dev "$interface" scope global | awk '{ print $4 }' | grep -Fxq -- "$2"
 }
 
+public_identity() {
+    local marker=/etc/rhcsa-lab-public-id
+    [[ ! -L $marker && -f $marker && $(stat -c '%u:%a' -- "$marker") == 0:644 &&
+    $(cat -- "$marker") == "$lab_id"$'\n'"$role"$'\n'"${dmi,,}" ]]
+}
+
 lab_report_start
-lab_expect 'SELinux enforcing' test "$(getenforce)" = Enforcing
-lab_expect 'Interface attendue et aucune route par défaut IPv4 ou IPv6' lab_require_isolated_interface "$interface" "$mac"
-lab_expect 'Adresse IPv4 du profil' address_present -4 "$ipv4"
-lab_expect 'Adresse IPv6 du profil' address_present -6 "$ipv6"
-while (($#)); do
-    lab_expect "Disque vierge confirmé : $1" lab_require_blank_disk "$1" "$2" "$3"
-    shift 3
-done
+lab_expect P00-A01 'SELinux enforcing' test "$(getenforce)" = Enforcing
+lab_expect P00-A02 'Interface unique, règles et routes de référence' lab_require_isolated_interface "$interface" "$mac" "$ipv4" "$ipv6"
+lab_expect P00-A03 'Adresse IPv4 du profil' address_present -4 "$ipv4"
+lab_expect P00-A04 'Adresse IPv6 du profil' address_present -6 "$ipv6"
+lab_expect P00-A07 'Marque publique concordante avec le DMI' public_identity
+if lab_disk_set "$role" "$@"; then
+    lab_expect P00-A05 'Inventaire des disques attendu et distinct' true
+    while (($#)); do
+        lab_expect P00-A06 "Disque vierge confirmé : $1" lab_require_blank_disk "$1" "$2" "$3"
+        shift 3
+    done
+else
+    lab_expect P00-A05 'Inventaire des disques attendu et distinct' false
+fi
 lab_report_end

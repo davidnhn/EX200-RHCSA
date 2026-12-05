@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-05 — Lot 2.1
+
+- Automatisation du contrôle des manifestes, des assertions et des références à des tests exécutables.
+- Jeux autonomes et challenges chronométrés, avec théorie approfondie et commentaires dans les guidés et corrigés.
+- Contrôles de transfert, sudo, création de fichiers et identité avant/après reboot renforcés. Recette des deux premières VM documentée.
+
 ## 2026-12-05 — Lot 2
 
 - Provisionnement VirtualBox isolé et procédures P00 de mise en service et de qualification.

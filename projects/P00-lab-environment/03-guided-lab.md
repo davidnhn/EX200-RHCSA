@@ -21,5 +21,14 @@
        sudo install -m 0600 -o root -g root /dev/stdin /etc/rhcsa-lab-id
    ```
 
-6. Relever `ID_PATH` et le lien by-id de chaque VDI d’exercice. Lancer `sudo bash scripts/validate.sh LAB_ID server01 DMI_UUID INTERFACE MAC IPV4_CIDR IPV6_CIDR BY_ID 8589934592 ID_PATH` depuis P00. Fournir un triplet par disque réellement relevé. Garder les sorties anonymisées.
-7. Préparer les [services du socle](configs/services.md) sur `infra01` et la cible SSH sur `server02`. Depuis le pair, vérifier les connexions IP et la résolution locale. Tester en VM la décision de routage avec `ip -4 route get 192.0.2.1` et `ip -6 route get 2001:db8:ffff::1`. Ces requêtes de route n’expédient aucun paquet. Les deux doivent échouer sur le profil isolé. Relever le boot ID, redémarrer puis rejouer le validateur post-reboot. Garder la recette hors ligne du prochain lot pour le snapshot `offline-ready`.
+   Installer ensuite la projection publique du même triplet, sous la seule responsabilité de root. Elle ne contient ni clé ni secret.
+
+   ```bash
+   printf '%s\n' "$lab_id" "$role" "${dmi_uuid,,}" |
+       sudo install -m 0644 -o root -g root /dev/stdin /etc/rhcsa-lab-public-id
+   ```
+
+6. Relever `ID_PATH` et le lien by-id de chaque VDI d’exercice. Lancer `sudo bash scripts/validate.sh LAB_ID server01 DMI_UUID INTERFACE MAC IPV4_CIDR IPV6_CIDR BY_ID 8589934592 ID_PATH` depuis P00. Fournir les deux triplets distincts sur server01 et exam01. Aucun triplet n’est accepté sur server02 et infra01. Prendre chaque capacité, chemin et ID_PATH dans le relevé propre au disque. Garder les sorties anonymisées.
+7. Préparer les [services du socle](configs/services.md) sur `infra01` et la cible SSH sur `server02`. Depuis le pair, vérifier les connexions IP et la résolution locale. Tester en VM la décision de routage avec `ip -4 route get 192.0.2.1` et `ip -6 route get 2001:db8:ffff::1`. Ces requêtes de route n’expédient aucun paquet. Les deux doivent échouer sur le profil isolé. Capturer la preuve du premier démarrage, redémarrer puis utiliser les deux preuves comme indiqué dans le protocole de persistance. Garder la recette hors ligne du prochain lot pour le snapshot `offline-ready`.
+
+Consulter la [qualification des deux premières VM](../../docs/qualification-rhel10.md) et le [protocole de persistance](../../docs/vm-validation.md).

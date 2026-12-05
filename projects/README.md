@@ -9,9 +9,9 @@ Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md).
 | [P00 — Lab Environment Setup](P00-lab-environment/README.md) | 2 | — | — | Installer le socle isolé, créer inventaire et snapshots. | Partiel |
 | [P01 — Linux Command Line Mastery](P01-linux-command-line/README.md) | 2 | P00 | D01.01, D01.07, D01.08, D01.09, D01.11 | Manipuler fichiers, liens, éditeur et documentation locale. | Implémenté |
 | [P02 — Log Analysis and Text Processing](P02-log-analysis/README.md) | 2 | P01 | D01.02, D01.03 | Analyser des journaux fictifs et produire des rapports. | Implémenté |
-| [P03 — Backup, Archives and Remote Transfers](P03-backup-transfers/README.md) | 2 | P01 | D01.04, D01.06, D04.10 | Archiver, restaurer et transférer vers une machine du lab. | Implémenté |
-| [P04 — Enterprise Identity Management](P04-users-groups/README.md) | 2 | P01 | D01.05, D09.01, D09.02, D09.03, D09.04 | Administrer utilisateurs locaux, groupes, vieillissement et sudo. | Implémenté |
-| [P05 — Secure Collaborative File Server](P05-permissions/README.md) | 2 | P04 | D01.10, D06.05, D10.02 | Créer et diagnostiquer des répertoires collaboratifs. | Implémenté |
+| [P03 — Backup, Archives and Remote Transfers](P03-backup-transfers/README.md) | 2 | P01 | D01.04, D01.06, D04.10 | Archiver, restaurer et transférer vers une machine du lab. | Partiel |
+| [P04 — Enterprise Identity Management](P04-users-groups/README.md) | 2 | P01 | D01.05, D09.01, D09.02, D09.03, D09.04 | Administrer utilisateurs locaux, groupes, vieillissement et sudo. | Partiel |
+| [P05 — Secure Collaborative File Server](P05-permissions/README.md) | 2 | P04 | D01.10, D06.05, D10.02 | Créer et diagnostiquer des répertoires collaboratifs. | Partiel |
 | P06 — RPM Package Administration | 3 | P01 | D02.02 | Administrer les transactions de paquets et leur inventaire. | Prévu |
 | P07 — Enterprise RPM Repository | 3 | P06 | D02.01, D07.05 | Configurer des dépôts signés et prouver l’origine des transactions. | Prévu |
 | P08 — Flatpak Application Management | 3 | P06 | D02.03, D02.04 | Gérer remotes, applications et runtimes en contexte isolé. | Prévu |

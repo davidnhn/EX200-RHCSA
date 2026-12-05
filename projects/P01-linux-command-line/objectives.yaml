@@ -1,42 +1,84 @@
+schema: 2
 project: P01
 platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P01-G01: 03-guided-lab.md
+  P01-E01: 04-independent-lab.md
+  P01-C01: 08-challenge.md
+incidents:
+  P01-I01: 05-troubleshooting.md
+  P01-I02: 05-troubleshooting.md
+observations:
+  P01-M01: tests/README.md
+  P01-M02: tests/README.md
 objectives:
   D01.01:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P01-G01
+    independent: [P01-E01]
+    challenge: P01-C01
+    incidents: [P01-I01]
+    assertions: [P01-A01, P01-A02]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P01-FILES']
+      negative: ['tests/integration/labs.bats#T-P01-FILES']
+    manual: [P01-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D01.07:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P01-G01
+    independent: [P01-E01]
+    challenge: P01-C01
+    incidents: [P01-I01]
+    assertions: [P01-A06]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P01-FILES']
+      negative: ['tests/integration/labs.bats#T-P01-FILES']
+    manual: [P01-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D01.08:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P01-G01
+    independent: [P01-E01]
+    challenge: P01-C01
+    incidents: [P01-I01]
+    assertions: [P01-A01, P01-A02, P01-A03, P01-A04, P01-A05]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P01-FILES']
+      negative: ['tests/integration/labs.bats#T-P01-FILES']
+    manual: []
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D01.09:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P01-G01
+    independent: [P01-E01]
+    challenge: P01-C01
+    incidents: [P01-I02]
+    assertions: [P01-A07]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P01-FILES']
+      negative: ['tests/integration/labs.bats#T-P01-FILES']
+    manual: []
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D01.11:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P01-G01
+    independent: [P01-E01]
+    challenge: P01-C01
+    incidents: [P01-I01]
+    assertions: [P01-A09]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P01-DOC']
+      negative: ['tests/integration/labs.bats#T-P01-DOC']
+    manual: [P01-M02]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: false
+    evidence: []

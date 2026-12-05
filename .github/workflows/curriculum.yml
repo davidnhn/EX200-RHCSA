@@ -35,6 +35,6 @@ jobs:
       - name: Vérifier scripts, format et garde-fous
         run: |
           mapfile -d '' -t scripts < <(git ls-files -z -- '*.sh' '*.bats' '*.sh.example')
-          shellcheck -s bash "${scripts[@]}"
+          shellcheck -x -s bash "${scripts[@]}"
           shfmt -i 4 -ci -d "${scripts[@]}"
           bats tests/safety tests/integration

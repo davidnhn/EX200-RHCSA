@@ -1,15 +1,25 @@
 # Explorer la livraison
 
-Lancer la préparation puis travailler dans le dossier créé. Observer un nom contenant des espaces, un motif littéral et le lien fourni. L’opération n’est pas privilégiée.
+## P01-G01
+
+Dans le workspace du jeu `guided`, observer la différence entre le texte saisi et les arguments réellement transmis.
 
 ```bash
+# L'affectation conserve le nom ; les doubles guillemets gardent un seul argument.
 name='incoming/sprint final.txt'
 printf 'argument=<%s>\n' "$name"
+# -a énumère les définitions du nom, builtin compris.
 type -a printf
+# -type f exclut les liens, -name reçoit un glob littéral.
+# LC_ALL fixe l'ordre de sort pour cette seule commande.
 find incoming -type f -name '*.txt' -print | LC_ALL=C sort
+# readlink lit le texte brut ; stat relit le mode, le compteur de liens et l'inode.
 readlink -- incoming/current
 stat -c '%A %h %d:%i %n' -- "$name" incoming/current
+# -f résout chaque composant du chemin.
 readlink -f -- /bin
 ```
 
-Comparer le lien avec sa cible. Pour une copie, travailler sur un dossier de brouillon. Copier `rules [draft].conf` en protégeant les crochets. Dans Vim, modifier une copie de `incoming/ops/notes.txt` et vérifier la ligne enregistrée. Ouvrir `man 1 find` puis rechercher `-name` via la fonction de recherche du pager. Ouvrir ensuite `info coreutils`, comparer avec `apropos 'search for files'`, et trouver une notice existante sous `/usr/share/doc`. Décrire le rôle de `/etc`, `/usr`, `/var` et `/srv` à partir de chemins observés. Reprendre depuis les entrées intactes pour les travaux autonomes.
+Créer un brouillon et y copier le fichier à crochets. Dans Vim, `i` permet l’insertion, Échap revient au mode normal et `:wq` écrit puis quitte. Modifier une copie de `incoming/ops/notes.txt`. Avec `diff -u`, observer le contexte autour de la ligne modifiée. Ouvrir `man 1 find` (section des exécutables), `info coreutils` (index hiérarchique) et `apropos 'search for files'` (résumés). Lire un fichier sous `/usr/share/doc` trouvé par `rpm -qd coreutils`. Expliquer le rôle de chemins observés dans `/etc`, `/usr` et `/var`.
+
+Comparer `printf '<%s>\n' $name` et `printf '<%s>\n' "$name"`. Le nombre de lignes rend le découpage visible. [Référence](02-command-reference.md)

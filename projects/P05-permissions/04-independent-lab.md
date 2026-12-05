@@ -1,9 +1,9 @@
-# Partager les opérations d’exploitation
+# Autonome P05 · Passation d’exploitation
 
-## A · Répertoire d’équipe
+## P05-E01
 
-Créer le parent `/srv/rhcsa-collab` avec propriétaire et groupe root, en mode 0755. Sous ce parent, `team` appartient à root et au groupe `rhcsa-ops`, permet la collaboration au groupe, refuse les accès aux autres et transmet le groupe aux objets créés. Le fichier `handover.txt` appartient à l’analyste, au groupe d’exploitation, a le mode 0660 et contient une ligne non vide de passation. Démontrer lecture et écriture pour le relecteur et refus de lecture pour l’intervenant externe.
+Utiliser le jeu [access.tsv](fixtures/access.tsv) et des comptes issus de l’autonome P04. Depuis l’état restauré, créer `/srv/rhcsa-collab`, root:root, 0755. Le dossier `team` sous ce parent doit appartenir à root:rhcsa-ops, admettre la collaboration des deux membres et transmettre leur groupe aux nouveaux objets. Livrer `team/handover.txt` non vide, appartenant à rhcsa-analyst:rhcsa-ops en mode 0660.
 
-## B · Zone de dépôt
+Sous `drop`, accorder les mêmes droits au groupe et empêcher la suppression par un membre d’une entrée créée par l’autre. En nouvelle session, les créations ordinaires de chaque membre produisent un fichier 0660 et un répertoire 2770 sous `team`. L’intervenant ne peut ni lire ni écrire. Effectuer un contrôle de persistance après redémarrage. Durée indicative de 35 minutes.
 
-Créer `drop` sous le même parent, avec accès groupe équivalent, héritage du groupe et protection contre la suppression des entrées d’un membre par un autre. À la nouvelle connexion locale de l’analyste et du relecteur, fixer les droits de création typiques à 0660 pour les fichiers et 0770 pour les répertoires via le masque. Démontrer la persistance du mode, du masque et des refus après redémarrage.
+[Indices facultatifs](hints.md)

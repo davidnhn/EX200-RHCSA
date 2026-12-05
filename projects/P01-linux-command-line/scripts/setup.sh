@@ -2,14 +2,22 @@
 set -euo pipefail
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+lib=$project/../../infrastructure/scripts/lib
+# shellcheck source=/dev/null
+source "$lib/common.sh"
+# shellcheck source=/dev/null
+source "$lib/workspace.sh"
 
-# La copie alimente exclusivement les entrées. mkdir sans -p refuse un dossier
-# existant, ce qui empêche d'écraser les résultats d'une séance précédente.
-if [[ $# != 1 || -z $1 ]]; then
-    printf 'Usage : %s NOUVEAU_DOSSIER\n' "$0" >&2
+[[ $# == 1 || $# == 2 ]] || {
+    lab_usage "$0 NOM [guided|autonomous|challenge]"
     exit 2
+}
+work=$(lab_create_workspace "$project" "$1" "${2:-guided}") || {
+    lab_log REFUS 'Vérifier le compte, le périmètre et le nom unique du workspace'
+    exit 3
+}
+# Le lien d'entrée appartient à la fixture guidée seulement.
+if [[ ${2:-guided} == guided ]]; then
+    ln -s -- 'sprint final.txt' "$work/incoming/current"
 fi
-umask 077
-mkdir -- "$1"
-cp -R -- "$project/fixtures/input/." "$1/"
-ln -s -- 'sprint final.txt' "$1/incoming/current"
+printf '%s\n' "$work"

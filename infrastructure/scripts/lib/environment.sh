@@ -33,3 +33,12 @@ lab_require_target() {
         return 3
     fi
 }
+
+# La marque publique décrit les mêmes identifiants que la marque protégée.
+# Seul l’administrateur la crée après vérification sur la console. Elle permet
+# les contrôles du compte apprenant sans ouvrir la lecture du DMI à ce compte.
+lab_read_public_identity() {
+    local marker=/etc/rhcsa-lab-public-id
+    [[ ! -L $marker && -f $marker && $(stat -c '%u:%a' -- "$marker") == 0:644 ]] || return 3
+    cat -- "$marker"
+}

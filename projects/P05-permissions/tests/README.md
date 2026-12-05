@@ -1,5 +1,7 @@
 # Recette P05
 
-Sur un snapshot RHEL 10 avec P04 vérifié, le prévol confirme que les livrables sont absents. Après réalisation, contrôler les accès réels depuis plusieurs identités. Introduire successivement sur les seuls objets de lab un parent non traversable, un masque 0027 et l’absence du sticky bit. Vérifier les échecs correspondants, restaurer puis relancer après reboot. La suite Bats vérifie les refus de garde indépendamment de la configuration réelle.
+Les tests versionnés emploient des fixtures ou un espace jetable. La [procédure de persistance](../../../docs/vm-validation.md) lie les observations aux deux démarrages de la même VM.
 
-[Contrôles communs](../../../tests/README.md)
+## P05-M01
+
+En RHEL 10, vérifier les modes de création sous les deux identités et rejouer les cas négatifs du chapitre incidents. Pour isoler le sticky bit, retirer seulement ce bit sur la zone jetable. Vérifier que le retrait d’une sonde tierce réussit alors et que P05-A07 échoue. Introduire séparément un umask incorrect et confirmer P05-A06. Vérifier que les sondes ont disparu après chaque échec. Les tests de fixture simulent la décision de mode et la phase d’échec sans changer les permissions du système.

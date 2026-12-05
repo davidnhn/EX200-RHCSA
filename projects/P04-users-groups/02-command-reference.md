@@ -9,3 +9,9 @@
 | `passwd NOM`, `passwd -S NOM`, `chage -m 1 -M 45 -W 7 -E 2099-12-31 NOM` | `passwd` saisit le secret hors ligne de commande. `-S` affiche son état. `chage` fixe jours min, max, avertissement et expiration du compte. Relire avec `chage -l`. Les valeurs sont persistantes dans shadow. `man passwd`, `man chage`, `man shadow`. |
 | `su - NOM`, `runuser -l NOM -c COMMANDE` | `-` ou `-l` simule une nouvelle connexion. `-c` exécute une commande et la session sort. `runuser` est une alternative réservée à root. Vérifier `id` et `pwd` dans le contexte cible. `man su`, `man runuser`. |
 | `visudo -c -f FICHIER`, `sudo -l -U NOM`, `sudo -n COMMANDE` | `-c` vérifie la syntaxe, `-f` choisit le fichier. `sudo -l` liste les droits, `-U` sélectionne l’identité à inspecter si autorisé, `-n` échoue au lieu de demander un secret. Vérifier chemin absolu, arguments et mode du drop-in. `man visudo`, `man sudoers`. |
+
+## Comparer les erreurs courantes
+
+- `usermod -G RHCSA NOM` remplace la liste secondaire. Pour ajouter, fournir `-aG` puis comparer `id NOM` et `id` dans une session nouvelle. Voir `man usermod`, `man id` et `man initgroups`.
+- `passwd -l NOM` verrouille l’usage du mot de passe. L’échéance du compte se règle avec `chage -E AAAA-MM-JJ NOM`. `chage -I N` fixe l’inactivité après expiration du mot de passe. `chage -l` rend les dates lisibles. Ces outils modifient shadow comme root. Voir `man passwd` et `man chage`.
+- Une règle sudo contenant seulement `/usr/bin/systemctl` peut autoriser des arguments non demandés. Déclarer le chemin et les arguments exigés, vérifier `visudo -c` puis `sudo -n -l -U NOM` en locale C. `sudo -l -U NOM COMMANDE` vérifie le droit de lancer cette commande précise. Lire `man sudo` et `man sudoers`. [Documentation sudo](https://man7.org/linux/man-pages/man8/sudo.8.html)

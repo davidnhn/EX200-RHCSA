@@ -56,3 +56,13 @@ class ProvisionTests(unittest.TestCase):
         self.assertEqual(verify_iso(path, hashlib.sha256(b"fixture").hexdigest()), path)
         with self.assertRaisesRegex(ValueError, "Empreinte"):
             verify_iso(path, "0" * 64)
+
+    def test_isolation_requires_single_internal_adapter(self):
+        check = PROVISION["check_isolation"]
+        valid = {"nic1": "intnet", "intnet1": "rhcsa-lab", "nic2": "none"}
+        check(valid, "rhcsa-lab")
+        for extra in ({"nic2": "nat"}, {"nic1": "bridged"}, {"intnet1": "rhcsa-exam"}):
+            with self.assertRaisesRegex(ValueError, "carte externe"):
+                check(valid | extra, "rhcsa-lab")
+        with self.assertRaisesRegex(ValueError, "dossier partagé"):
+            check(valid | {"SharedFolderNameMachineMapping1": "shared"}, "rhcsa-lab")

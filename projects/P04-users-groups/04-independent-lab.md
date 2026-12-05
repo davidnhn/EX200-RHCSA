@@ -1,9 +1,9 @@
-# Attribuer des accès à Bois du Nord
+# Autonome P04 · Équipe Bois du Nord
 
-## A · Cycle de vie
+## P04-E01
 
-Créer les groupes et comptes permanents de [l’annuaire](fixtures/roles.tsv), avec les UID, GID, shells et affiliations indiqués. Modifier le commentaire de l’analyste pour la valeur `Analyste exploitation`. L’analyste, le relecteur et l’intervenant externe ont chacun un répertoire personnel. Le compte de service reste sans session interactive et sans home créé. Livrer la preuve des comptes et groupes temporaires créés, modifiés puis retirés.
+Depuis un snapshot propre en cible multi-utilisateur, livrer les comptes et groupes de [l’annuaire](fixtures/roles.tsv). Les groupes attendus sont exhaustifs. L’analyste, le relecteur et l’intervenant ont un home possédé par leur UID et un shell interactif. Le compte de service n’a pas de répertoire créé ni de shell utilisable en connexion. Donner à l’analyste le commentaire `Analyste exploitation`.
 
-## B · Politique de connexion
+Pour l’analyste, définir un mot de passe de lab saisi interactivement. Règles : 1 jour minimum, 45 jours maximum, avertissement à 7 jours, délai d’inactivité désactivé et expiration du compte le 31 décembre 2099. Déléguer uniquement la consultation de `sshd.service` via `/usr/bin/systemctl is-active sshd.service`, en tant que root sans prompt, dans le fragment `/etc/sudoers.d/rhcsa-ops` détenu par root:root et en mode 0440. Aucun autre compte du scénario ne reçoit sudo. Montrer une connexion ou un changement d’identité, une consultation autorisée et un refus. Le cycle temporaire appartient à la fiche du guidé, et peut être réalisé séparément.
 
-Attribuer à l’analyste un mot de passe de lab saisi interactivement. Fixer un âge minimum de 1 jour, un maximum de 45 jours, un avertissement 7 jours avant expiration et une expiration du compte au 31 décembre 2099. Déléguer à cet analyste uniquement la consultation de la disponibilité de `sshd.service` via systemctl, sans demander un mot de passe sudo pour cette action. Vérifier un succès et le refus d’une autre consultation sous l’identité concernée. Démontrer le changement d’identité en cible multi-utilisateur.
+[Indices facultatifs](hints.md)

@@ -1,9 +1,11 @@
-# Compte rendu d’astreinte
+# Autonome P02 · Journaux de Lille
 
-## A · Extraire sans masquer une erreur
+## P02-E01
 
-Dans `deliver/alerts.tsv`, livrer tous les enregistrements contenant exactement WARNING ou ERROR dans le quatrième champ. Garder l’ordre du journal et les quatre premiers champs, séparés par des tabulations, sans en-tête. Le rapport `deliver/errors.txt` doit contenir exactement `missing.log` sur une ligne. Le produire après avoir effectivement isolé stderr lors de la lecture simultanée du journal présent et de `logs/missing.log`, et être capable d’expliquer le code retour obtenu.
+Préparer le jeu `autonomous`. Remplacer NOM_ABSENT par `staging.log`. Durée indicative de 30 minutes.
 
-## B · Regrouper et isoler les connexions refusées
+Livrer `deliver/alerts.tsv` avec timestamp, hôte, service et niveau dans l’ordre d’origine. Conserver seulement WARNING ou ERROR au quatrième champ. Les champs sont séparés par des tabulations, sans en-tête. Livrer `deliver/summary.tsv` avec service et nombre d’alertes en ordre C, et `deliver/ssh-denied.txt` avec les comptes uniques triés des seuls événements exacts `deny` de `sshd`.
 
-Dans `deliver/summary.tsv`, écrire service puis nombre d’alertes, séparés par une tabulation, en ordre C des services. Dans `deliver/ssh-denied.txt`, livrer une liste triée et dédupliquée des comptes dont l’événement exact est `deny` pour le service `sshd`, sans entrée d’un autre service. Les valeurs sont dans le champ détails, après `acct=`.
+Traiter aussi la requête comprenant le journal présent et `logs/NOM_ABSENT`. Conserver stderr dans `deliver/raw-stderr.txt`, le code numérique dans `deliver/exit-code.txt` et le nom de fichier absent seul dans `deliver/errors.txt`.
+
+[Indices facultatifs](hints.md)

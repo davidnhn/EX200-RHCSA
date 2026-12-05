@@ -9,3 +9,9 @@
 | `LC_ALL=C sort` puis `uniq -c` | Ordre reproductible, puis comptage des lignes adjacentes égales. `sort -u` convient sans comptage. Vérifier la somme des groupes. `man sort`, `man uniq`. |
 | `head -n 3 FICHIER`, `tail -n 3 FICHIER`, `wc -l FICHIER` | Échantillonnent les premières ou dernières lignes et comptent les fins de ligne. Aucune modification. Attention à la dernière ligne sans LF. `man head`, `man tail`, `man wc`. |
 | `COMMANDE > sortie 2> diagnostic` | Les deux fichiers sont créés ou tronqués par Bash avant exécution. `>>` ajoute, `<` change l’entrée. Éviter la redirection vers le journal source, utiliser une sortie dédiée. `man bash`, rubrique Redirections. |
+
+## Comparer les erreurs courantes
+
+- `grep ERROR` sélectionne aussi la note d’une ligne INFO. Ancrer les séparateurs ou choisir `awk -F '[|]' '$4 == "ERROR"'` pour comparer un champ entier.
+- `uniq -c` compte les répétitions contiguës. Trier d’abord les noms en locale C et vérifier que la somme des groupes correspond au nombre de lignes d’alerte.
+- Un compteur en fin de pipe peut réussir malgré une lecture impossible. Conserver stderr et lire `PIPESTATUS` pendant la prochaine expansion. Sur GNU grep, 1 signifie aucune correspondance et 2 une erreur. Voir `man grep` et `man bash`.

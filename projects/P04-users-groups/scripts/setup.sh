@@ -9,12 +9,13 @@ source "$lib/common.sh"
 source "$lib/assertions.sh"
 # shellcheck source=/dev/null
 source "$lib/environment.sh"
-
-# Prévol uniquement. Les comptes et droits constituent le travail évalué.
-[[ $# == 2 ]] || {
-    lab_usage "$0 LAB_ID UUID_DMI"
+# shellcheck source=projects/P04-users-groups/scripts/scenario.sh
+source "$project/scripts/scenario.sh"
+[[ $# == 2 || $# == 3 ]] || {
+    lab_usage "$0 LAB_ID UUID_DMI [autonomous|challenge]"
     exit 2
 }
+p04_profile "${3:-autonomous}" || exit 2
 lab_require_target "$1" server01 "$2" || exit "$?"
 
 id_free() {
@@ -24,17 +25,17 @@ id_free() {
 }
 
 lab_report_start
-for gid in 45200 45201; do
-    lab_expect "GID $gid disponible" id_free group "$gid"
+for gid in "$team_gid" "$ledger_gid"; do
+    lab_expect P04-P01 "GID $gid disponible" id_free group "$gid"
 done
-for uid in 45210 45211 45212 45213; do
-    lab_expect "UID $uid disponible" id_free passwd "$uid"
+for uid in "$operator_uid" "$service_uid" "$outsider_uid" "$reviewer_uid"; do
+    lab_expect P04-P02 "UID $uid disponible" id_free passwd "$uid"
 done
-for user in rhcsa-analyst rhcsa-batch rhcsa-review rhcsa-temp rhcsa-outsider; do
-    lab_expect "Compte $user disponible" id_free passwd "$user"
+for user in "$operator" "$service" "$reviewer" "$outsider" rhcsa-temp; do
+    lab_expect P04-P03 "Compte $user disponible" id_free passwd "$user"
 done
-for group in rhcsa-ops rhcsa-audit rhcsa-temp rhcsa-stage; do
-    lab_expect "Groupe $group disponible" id_free group "$group"
+for group in "$team" "$ledger" rhcsa-temp rhcsa-stage; do
+    lab_expect P04-P04 "Groupe $group disponible" id_free group "$group"
 done
-lab_expect 'sshd disponible pour la délégation' systemctl is-active --quiet sshd.service
+lab_expect P04-P05 'Unité de contrôle disponible' systemctl is-active --quiet "$unit"
 lab_report_end

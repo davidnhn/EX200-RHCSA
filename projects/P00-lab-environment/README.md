@@ -6,4 +6,4 @@ Préparer les quatre VM d’une équipe d’exploitation et un réseau reproduct
 - [Guidé](03-guided-lab.md) · [Autonome](04-independent-lab.md) · [Incidents](05-troubleshooting.md)
 - [Questions](06-knowledge-check.md) · [Checklist](07-exam-checklist.md) · [Corrigé](solutions/solution.md)
 
-Relever le `BOOT_ID` avant redémarrage et suivre la [recette RHEL 10](../../docs/vm-validation.md). P00 fournit les prérequis matériels, réseau et console de P01–P25. Ses validations n’ajoutent aucun objectif officiel au référentiel.
+Commencer par la [qualification de server01 et server02](../../docs/qualification-rhel10.md), puis suivre le [protocole de preuves](../../docs/vm-validation.md). P00 fournit les prérequis matériels, réseau et console de P01–P25. Ses validations n’ajoutent aucun objectif officiel au référentiel.

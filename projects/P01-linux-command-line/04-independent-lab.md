@@ -1,9 +1,11 @@
-# Livrer la reprise
+# Autonome P01 · Recette réseau
 
-## A · Inventaire et copies
+## P01-E01
 
-Créer `deliver/inventory.txt` avec les chemins relatifs des trois fichiers ordinaires `.txt` de `incoming`, dans l’ordre C, avant tout déplacement. Conserver les crochets et les espaces dans tous les noms. Copier `sprint final.txt` et `rules [draft].conf` dans `archive` sans en changer le contenu. Déplacer `-legacy.txt` vers `archive`. Livrer `deliver/notes.txt`, copie du fichier de notes, avec la valeur du champ STATUS passée de `draft` à `reviewed` et un mode 0640.
+Jeu `autonomous`, durée indicative de 35 minutes. DOCUMENT vaut `recette 07.txt`, CONFIG vaut `routing [green].conf` et RETRAIT vaut `-retired.txt`. Remplacer `STATUS=hold` par `STATUS=approved` et livrer la note en mode 0600.
 
-## B · Alias et références
+Livrer `deliver/inventory.txt`, l’inventaire initial des trois fichiers ordinaires `.txt` sous `incoming`, chemins relatifs en ordre C. Copier DOCUMENT et CONFIG dans `archive` et y déplacer RETRAIT en conservant les octets. Laisser `incoming/ops/notes.txt` intact et livrer `deliver/notes.txt` avec le nouveau STATUS et le mode demandé.
 
-Créer dans `deliver` un alias physique `copy.txt` du fichier archivé `sprint final.txt` et un alias symbolique `latest` dont le texte est `../archive/sprint final.txt`. Créer `deliver/documentation.txt` avec quatre lignes commençant par `man: `, `info: `, `apropos: ` et `doc: `. Les trois premières expliquent où la syntaxe de recherche ou de copie a été trouvée. La dernière contient le chemin d’un document effectivement lu sous `/usr/share/doc`.
+Créer `deliver/copy.txt`, lien physique du DOCUMENT archivé, et `deliver/latest`, lien symbolique relatif vers ce document. Ajouter `deliver/documentation.txt` avec quatre lignes préfixées `man: `, `info: `, `apropos: ` et `doc: `. Les trois premières expliquent où retrouver la syntaxe de copie ou recherche. La dernière indique le chemin absolu d’un fichier réellement lisible sous `/usr/share/doc`.
+
+[Indices facultatifs](hints.md)

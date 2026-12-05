@@ -11,7 +11,9 @@
 
 Une couverture planifiée signifie que la compétence a une place dans le parcours. La matrice doit signaler toute compétence partielle et le [rapport de lot](../reports/lot-01.md) référence les preuves disponibles.
 
-Pour un objectif implémenté, son projet principal déclare dans `objectives.yaml` les chemins du guidé, de l’autonome, du corrigé, du validateur et du test. Le champ booléen `persistent` commande la présence de `post_reboot`. Pour une couverture vérifiée, une entrée `evidence` identifie plateforme RHEL, version 10.x, VM de lab, date, résultat et rapport sous `reports/`. Une preuve persistante indique aussi `after_reboot: passed` et deux boot IDs distincts (`boot_before` et `boot_after`). Le contrôle de dossier vérifie l’existence, la cohérence de ces références et la présence de l’identifiant dans le rapport. La reproduction réelle reste documentée par les commandes, les observations et les résultats du rapport.
+Chaque manifeste version 2 identifie le guidé, l’autonome, le challenge, les incidents, les assertions et les observations avec des identifiants stables. Il relie les tests positifs et négatifs à des cas exécutables. Une checklist de recette seule reste une observation. `persistent` commande la référence au script post-reboot. Les tests de fixture justifient l’implémentation du contrôle qu’ils exercent. Le statut `partial` rend visibles les validations de comportement encore manquantes.
+
+Pour `rhel10_verified`, la section `evidence` contient plateforme RHEL, version 10.x, rôle de VM (`vm`), date `tested_at`, résultat `passed` et rapport sous `reports/`. Le rapport cite l’objectif et contient les lignes `PASS ID_ASSERTION` des contrôles exécutés. Le relevé `before` décrit `lab_id`, `role`, `dmi_uuid` et `boot_id`. Si l’objectif est persistant, fournir aussi `after` avec la même identité et un boot ID différent, ainsi que `after_reboot: passed`. Expurger la preuve de tout secret et consigner la corrélation localement. Le contrôle de dépôt vérifie les références et la cohérence de l’identité. La preuve d’exécution reste dans la recette réellement observée.
 
 ## Niveaux de preuve
 
@@ -30,7 +32,7 @@ Pour un objectif implémenté, son projet principal déclare dans `objectives.ya
 2. Vérifier le prérequis, conserver les témoins utiles, puis exécuter `setup.sh` lorsque le projet en fournit un. Confirmer que le travail évalué reste à faire.
 3. Réaliser les tâches manuellement. Exécuter le validateur et conserver les résultats par assertion. Comparer l’état courant, l’état déclaré, l’accessibilité depuis le pair et le comportement sous les identités cibles.
 4. Depuis un état maîtrisé, introduire une configuration erronée bornée et vérifiable. Rejouer le test correspondant, vérifier son échec, corriger ou restaurer, puis rejouer le cas nominal.
-5. Pour une tâche durable, conserver l’identifiant du boot dans les preuves du correcteur et redémarrer la VM normalement. Après démarrage, confirmer que `/proc/sys/kernel/random/boot_id` a changé et que la cible attendue est atteinte. Vérifier les résultats sans réexécuter la préparation ni démarrer manuellement les services évalués.
+5. Pour une tâche durable, capturer le triplet de lab et le boot ID avant et après le redémarrage normal. Vérifier les résultats sans réexécuter la préparation ni modifier les services évalués. Suivre la procédure ci-dessous.
 6. Consigner ce qui requiert la console ou une observation manuelle. Restaurer l’état du lab après collecte et vérifier les témoins de restauration.
 
 ### Assertions attendues
@@ -41,6 +43,25 @@ Pour un objectif implémenté, son projet principal déclare dans `objectives.ya
 - SELinux. Relever le mode courant, l’état prévu au prochain boot, les contextes et règles persistantes, et la réponse du service en enforcing.
 - Planification. Mesurer un déclenchement dans une fenêtre bornée à partir d’un marqueur du scénario. Vérifier cron, timer et tâche ponctuelle selon leurs règles propres.
 - Journaux. Rechercher un événement repérable dans le boot où il a été émis. Consigner le nouveau boot et le résultat de la consultation de l’ancien.
+
+### Capturer et comparer les démarrages
+
+Depuis la racine du dépôt dans l’invité, créer la preuve du premier démarrage. `boot-proof.sh` compare le rôle, le lab et l’UUID du paramètre à la marque protégée et au DMI effectivement lu par root. La redirection est effectuée par le shell apprenant. Garder les fichiers dans un emplacement local privé.
+
+```bash
+sudo bash infrastructure/scripts/boot-proof.sh "$lab_id" server01 "$dmi" >"$before_file"
+```
+
+Après redémarrage, utiliser la même commande vers `"$after_file"`. Depuis le dossier du projet, invoquer le script avec les deux lignes, citées pour conserver leurs tabulations, puis les arguments du validateur.
+
+```bash
+# Projet P01, P02 ou P03 : garder le compte apprenant.
+bash scripts/validate-after-reboot.sh "$(<"$before_file")" "$(<"$after_file")" "$workspace_name"
+# Projet P04 ou P05 : fournir l'identité de la même VM et le jeu à contrôler.
+sudo bash scripts/validate-after-reboot.sh "$(<"$before_file")" "$(<"$after_file")" "$lab_id" "$dmi" autonomous
+```
+
+Pour P03, ajouter les arguments `--remote` du validateur pour observer le pair. Pour P00, ajouter le rôle avant le DMI, puis les paramètres d’interface, d’adresses et de disque. Les points d’entrée comparent le boot ID courant et la marque publique au tuple après. Un résultat d’une autre instance ou un redémarrage inchangé est refusé. Ce format lie les relevés. L’encadrant atteste leur collecte sur les consoles identifiées.
 
 ### Format minimal du rapport
 

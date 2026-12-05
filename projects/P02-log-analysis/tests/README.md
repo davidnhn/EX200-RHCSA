@@ -1,5 +1,7 @@
 # Recette P02
 
-Dans Bats, vérifier que le setup crée uniquement le journal, reproduire les rapports et introduire un compte qui devait être exclu. Sur VM, constater en plus les codes de grep, l’ordre des redirections et le contenu du descripteur 2 collecté par l’apprenant.
+Les tests versionnés emploient des fixtures ou un espace jetable. La [procédure de persistance](../../../docs/vm-validation.md) lie les observations aux deux démarrages de la même VM.
 
-[Contrôles communs](../../../tests/README.md)
+## P02-M01
+
+Observer la construction du pipeline, le code 2 et les descripteurs isolés, puis demander la décomposition du motif. Le script contrôle les rapports et la capture du diagnostic.

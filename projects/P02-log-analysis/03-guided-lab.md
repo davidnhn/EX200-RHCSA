@@ -1,12 +1,16 @@
 # Lire une alerte sans mélanger les flux
 
-Après préparation, inspecter les champs avec `head -n 3 logs/events.log`, `tail -n 3 logs/events.log` et `wc -l logs/events.log`. Dans le workspace, exécuter :
+## P02-G01
+
+Examiner les lignes du jeu `guided` avec `head -n 3`, `tail -n 3` et `wc -l` appliqués à `logs/events.log`. `-n` fixe le nombre de lignes échantillonnées, `-l` compte les fins de ligne.
 
 ```bash
 mkdir scratch
+# ^ ancre le début et les trois champs [^|]+[|] précèdent le niveau.
+# -n numérote les lignes, -E choisit ERE. > et 2> capturent deux descripteurs.
 grep -nE '^[^|]+[|][^|]+[|][^|]+[|](WARNING|ERROR)[|]' logs/events.log logs/missing.log \
     > scratch/matches.txt 2> scratch/diagnostic.txt
 printf 'statut=%s\n' "$?"
 ```
 
-La commande produit des correspondances à partir du fichier présent et signale une erreur pour le fichier volontairement absent. Comparer `grep 'status=[0-9][0-9][0-9]'` en BRE au motif ERE `status=[0-9]{3}`. Dans le filtre final, l’ancrage et les séparateurs empêchent de sélectionner une phrase contenant ERROR dans son champ détails. Tester un motif sans résultat et observer 1. Pour visualiser le comportement d’un pipe, comparer `grep -F 'jamais présent' logs/events.log | wc -l` avant/après activation de `pipefail` dans un sous-shell.
+Le code attendu est 2 car une seconde entrée est introuvable. Comparer une ligne INFO contenant ERROR dans son dernier champ et une ligne ERROR au quatrième. Tester en BRE `status=[0-9][0-9][0-9]` et en ERE `status=[0-9]{3}`. Comparer `grep -F 'jamais présent' logs/events.log | wc -l` avec et sans `set -o pipefail` dans un sous-shell. `-F` demande une recherche littérale. Les rendus autonomes utilisent leur propre jeu.

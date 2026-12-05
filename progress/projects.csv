@@ -2,9 +2,9 @@ id,directory,title,lot,prerequisites,scope,status
 P00,lab-environment,Lab Environment Setup,2,,"Installer le socle isolé, créer inventaire et snapshots.",partial
 P01,linux-command-line,Linux Command Line Mastery,2,P00,"Manipuler fichiers, liens, éditeur et documentation locale.",implemented
 P02,log-analysis,Log Analysis and Text Processing,2,P01,Analyser des journaux fictifs et produire des rapports.,implemented
-P03,backup-transfers,"Backup, Archives and Remote Transfers",2,P01,"Archiver, restaurer et transférer vers une machine du lab.",implemented
-P04,users-groups,Enterprise Identity Management,2,P01,"Administrer utilisateurs locaux, groupes, vieillissement et sudo.",implemented
-P05,permissions,Secure Collaborative File Server,2,P04,Créer et diagnostiquer des répertoires collaboratifs.,implemented
+P03,backup-transfers,"Backup, Archives and Remote Transfers",2,P01,"Archiver, restaurer et transférer vers une machine du lab.",partial
+P04,users-groups,Enterprise Identity Management,2,P01,"Administrer utilisateurs locaux, groupes, vieillissement et sudo.",partial
+P05,permissions,Secure Collaborative File Server,2,P04,Créer et diagnostiquer des répertoires collaboratifs.,partial
 P06,rpm-package-administration,RPM Package Administration,3,P01,Administrer les transactions de paquets et leur inventaire.,planned
 P07,rpm-repository,Enterprise RPM Repository,3,P06,Configurer des dépôts signés et prouver l’origine des transactions.,planned
 P08,flatpak,Flatpak Application Management,3,P06,"Gérer remotes, applications et runtimes en contexte isolé.",planned

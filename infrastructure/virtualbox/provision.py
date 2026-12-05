@@ -32,8 +32,18 @@ def registry(output):
 
 
 def information(output):
-    return {key: value.strip('"') for key, value in
+    return {key.strip('"'): value.strip('"') for key, value in
             (line.split("=", 1) for line in output.splitlines() if "=" in line)}
+
+
+def check_isolation(info, segment):
+    cards = {key: value for key, value in info.items() if re.fullmatch(r"nic\d+", key)}
+    if (cards.get("nic1") != "intnet" or info.get("intnet1") != segment
+            or any(value != "none" for key, value in cards.items() if key != "nic1")):
+        raise ValueError("carte externe, supplémentaire ou segment inattendu")
+    if any(key.lower().startswith(("forwarding", "sharedfoldername", "sharedfolderpath"))
+           for key in info):
+        raise ValueError("redirection ou dossier partagé présent")
 
 
 def verify_iso(path, expected):
@@ -101,6 +111,34 @@ class Lab:
     def link(self, role, profile):
         network = self.inventory["network_profiles"][profile]["virtualbox_internal_network"]
         self.run("modifyvm", self.state[role]["uuid"], "--nic1=intnet", f"--intnet1={network}")
+
+    def audit_isolation(self, profile):
+        registered = registry(self.run("list", "vms"))
+        profile_networks = self.inventory["network_profiles"]
+        allowed = {entry["virtualbox_internal_network"] for entry in profile_networks.values()}
+        checked = []
+        for role in ROLES:
+            info = self.resolve(role, registered)
+            if not info or not self.state[role]["ready"]:
+                raise ValueError(f"{self.name(role)} non provisionnée")
+            expected_profile = {"server01": "training", "exam01": "exam"}.get(role, profile)
+            segment = profile_networks[expected_profile]["virtualbox_internal_network"]
+            try:
+                check_isolation(info, segment)
+            except ValueError as error:
+                raise ValueError(f"{self.name(role)} : {error}") from error
+            checked.append((role, segment))
+
+        known_ids = {entry["uuid"] for entry in self.state.values()}
+        for name, identifier in registered.items():
+            if identifier in known_ids:
+                continue
+            info = information(self.run("showvminfo", identifier, "--machinereadable"))
+            for key, segment in info.items():
+                if re.fullmatch(r"intnet\d+", key) and segment in allowed and info.get(f"nic{key[6:]}") == "intnet":
+                    raise ValueError(f"VM étrangère présente sur {segment} : {name}")
+        for role, segment in checked:
+            print(f"PASS {self.name(role)} : réseau interne unique {segment}")
 
     def create(self, iso=None, iso_role=None, profile=None, apply=False):
         registered = registry(self.run("list", "vms"))
@@ -180,10 +218,14 @@ def main():
                         r"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe")
     parser.add_argument("--apply", action="store_true", help="Applique le plan. Par défaut, lecture seule.")
     parser.add_argument("--profile", choices=("training", "exam"))
+    parser.add_argument("--audit-isolation", choices=("training", "exam"),
+                        help="Contrôle en lecture seule des cartes et segments VirtualBox.")
     parser.add_argument("--iso", type=Path)
     parser.add_argument("--sha256")
     parser.add_argument("--iso-role", choices=ROLES)
     args = parser.parse_args()
+    if args.audit_isolation and (args.apply or args.profile or args.iso or args.sha256 or args.iso_role):
+        parser.error("--audit-isolation est une vérification indépendante en lecture seule")
     if (args.iso or args.sha256 or args.iso_role) and not (args.iso and args.sha256 and args.iso_role):
         parser.error("--iso, --sha256 et --iso-role s’utilisent ensemble")
     base = ROOT / "local/vms"
@@ -198,7 +240,9 @@ def main():
     try:
         iso = verify_iso(args.iso, args.sha256) if args.iso else None
         inventory = yaml.safe_load(INVENTORY.read_text(encoding="utf-8"))
-        if args.apply:
+        if args.audit_isolation:
+            Lab(base, run, inventory).audit_isolation(args.audit_isolation)
+        elif args.apply:
             base.mkdir(parents=True, exist_ok=True)
             lock_path = base / "provision.lock"
             with lock_path.open("x", encoding="ascii") as lock:

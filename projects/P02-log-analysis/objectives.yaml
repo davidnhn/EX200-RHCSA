@@ -1,19 +1,42 @@
+schema: 2
 project: P02
 platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P02-G01: 03-guided-lab.md
+  P02-E01: 04-independent-lab.md
+  P02-C01: 08-challenge.md
+incidents:
+  P02-I01: 05-troubleshooting.md
+  P02-I02: 05-troubleshooting.md
+observations:
+  P02-M01: tests/README.md
 objectives:
   D01.02:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P02-G01
+    independent: [P02-E01]
+    challenge: P02-C01
+    incidents: [P02-I02]
+    assertions: [P02-A01, P02-A02, P02-A05]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P02-REPORT']
+      negative: ['tests/integration/labs.bats#T-P02-REPORT']
+    manual: [P02-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D01.03:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P02-G01
+    independent: [P02-E01]
+    challenge: P02-C01
+    incidents: [P02-I01]
+    assertions: [P02-A01, P02-A03, P02-A04]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P02-REPORT']
+      negative: ['tests/integration/labs.bats#T-P02-REPORT']
+    manual: [P02-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []

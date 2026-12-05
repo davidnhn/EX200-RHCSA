@@ -9,18 +9,20 @@ source "$lib/common.sh"
 source "$lib/assertions.sh"
 # shellcheck source=/dev/null
 source "$lib/environment.sh"
+# shellcheck source=projects/P05-permissions/scripts/scenario.sh
+source "$project/scripts/scenario.sh"
 
-# Prévol uniquement. Les comptes et droits constituent le travail évalué.
-[[ $# == 2 ]] || {
-    lab_usage "$0 LAB_ID UUID_DMI"
+[[ $# == 2 || $# == 3 ]] || {
+    lab_usage "$0 LAB_ID UUID_DMI [autonomous|challenge]"
     exit 2
 }
+p05_profile "${3:-autonomous}" || exit 2
 lab_require_target "$1" server01 "$2" || exit "$?"
 
 lab_report_start
 for user in rhcsa-analyst rhcsa-review rhcsa-outsider; do
-    lab_expect "Compte P04 disponible : $user" id -- "$user"
+    lab_expect P05-P01 "Compte P04 disponible : $user" id -- "$user"
 done
-lab_expect 'Répertoire de livraison absent' test ! -e /srv/rhcsa-collab
-lab_expect 'Profil de livraison absent' test ! -e /etc/profile.d/rhcsa-collab.sh
+lab_expect P05-P02 'Répertoire de livraison absent' test ! -e "$top"
+lab_expect P05-P03 'Profil de livraison absent' test ! -e /etc/profile.d/rhcsa-collab.sh
 lab_report_end

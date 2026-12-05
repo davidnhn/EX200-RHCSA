@@ -1,27 +1,58 @@
+schema: 2
 project: P03
 platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P03-G01: 03-guided-lab.md
+  P03-E01: 04-independent-lab.md
+  P03-C01: 08-challenge.md
+incidents:
+  P03-I01: 05-troubleshooting.md
+  P03-I02: 05-troubleshooting.md
+observations:
+  P03-M01: tests/README.md
 objectives:
   D01.04:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P03-G01
+    independent: [P03-E01]
+    challenge: P03-C01
+    incidents: [P03-I02]
+    assertions: [P03-A05, P03-A06]
+    tests:
+      positive: ['tests/integration/assertions.bats#T-P03-PIN', 'tests/integration/assertions.bats#T-P03-PEER']
+      negative: ['tests/integration/assertions.bats#T-P03-PIN', 'tests/integration/assertions.bats#T-P03-PEER']
+    manual: [P03-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Connexion SSH réelle et contrôle du couple source/pair à observer.
+    evidence: []
   D01.06:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P03-G01
+    independent: [P03-E01]
+    challenge: P03-C01
+    incidents: [P03-I01]
+    assertions: [P03-A01, P03-A02, P03-A03, P03-A04]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P03-ARCHIVE']
+      negative: ['tests/integration/labs.bats#T-P03-ARCHIVE']
+    manual: []
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    evidence: []
   D04.10:
-    guided: 03-guided-lab.md
-    independent: 04-independent-lab.md
+    guided: P03-G01
+    independent: [P03-E01]
+    challenge: P03-C01
+    incidents: [P03-I02]
+    assertions: [P03-A06, P03-A07]
+    tests:
+      positive: ['tests/integration/labs.bats#T-P03-ARCHIVE', 'tests/integration/assertions.bats#T-P03-PEER']
+      negative: ['tests/integration/labs.bats#T-P03-ARCHIVE', 'tests/integration/assertions.bats#T-P03-PEER']
+    manual: [P03-M01]
     solution: solutions/solution.md
-    validator: scripts/validate.sh
-    test: tests/README.md
     persistent: true
     post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Transferts SCP et SFTP réels et journal de leur observation manquants.
+    evidence: []

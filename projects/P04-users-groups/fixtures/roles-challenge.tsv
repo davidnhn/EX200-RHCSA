@@ -1,0 +1,7 @@
+kind	name	id	primary	supplementary	shell
+group	rhcsa-duty	45300	-	-	-
+group	rhcsa-log	45301	-	-	-
+user	rhcsa-lead	45310	rhcsa-log	rhcsa-duty	/bin/bash
+user	rhcsa-agent	45311	rhcsa-duty	-	/sbin/nologin
+user	rhcsa-guest	45312	rhcsa-log	-	/bin/bash
+user	rhcsa-auditor	45313	rhcsa-log	rhcsa-duty	/bin/bash

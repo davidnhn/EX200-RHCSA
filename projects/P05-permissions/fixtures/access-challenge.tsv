@@ -1,0 +1,5 @@
+object	analyst	review	outsider
+qa/rc notes.txt	read-write	read-write	deny
+qa/new-file	default-0640	read-only	deny
+qa/new-directory	default-2750	read-traverse	deny
+outbox/entry-created-by-analyst	remove	deny-remove	deny

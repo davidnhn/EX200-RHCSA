@@ -10,3 +10,12 @@
 | Éditer | `vim FICHIER` ouvre un tampon. `i` insère en mode édition, Échap revient au mode normal, `:w` écrit et `:q` quitte. `:q!` abandonne les changements non écrits. Contrôler avec `cmp` ou `sed -n`. Alternative `vi`. `man vim`. |
 | Régler les droits | `chmod 640 -- FICHIER` demande rw pour le propriétaire, r pour le groupe, rien pour autres. Un propriétaire ou root peut modifier le mode. `u=rw,g=r,o=` est la variante symbolique. `stat -c '%a %A' -- FICHIER` relit le mode. `man chmod`. |
 | Trouver une syntaxe | `man 1 find` sélectionne section et page. `apropos 'search for files'` cherche dans l’index whatis, `man -k` est équivalent. `info coreutils` ouvre le manuel info puis son index. `rpm -qd coreutils` liste la documentation de ce paquet installé, notamment sous `/usr/share/doc`. Si l’index local manque, relever la condition et vérifier les paquets `man-db`, `info` et documentation. |
+
+## Comparer les erreurs courantes
+
+| Intention | Symptôme | Correction et diagnostic |
+| --- | --- | --- |
+| Copier un chemin | `cp $name archive/` peut envoyer plusieurs mots et développer des crochets. | `cp -- "$name" archive/` garde un argument et termine les options. L’afficher avec `printf '<%s>\n' "$name"`. |
+| Chercher dans un arbre | `find incoming -name *.txt` laisse Bash développer le motif dans le dossier courant. | `find incoming -type f -name '*.txt' -print` remet le motif à find. Tester avec une entrée témoin dans un sous-dossier. |
+| Faire un lien relatif | Un texte commençant par `archive/` est résolu depuis `deliver/`. | Utiliser `../archive/FICHIER`. Lire le texte avec `readlink` et l’objet cible avec `stat -L`. |
+| Retrouver un manuel | Deux pages portent le même nom. | `man -f NOM` affiche les sections, `man SECTION NOM` sélectionne la page, `rpm -qd PAQUET` liste les fichiers installés. |

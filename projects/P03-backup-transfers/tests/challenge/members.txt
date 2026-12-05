@@ -1,0 +1,5 @@
+./
+./conf/
+./conf/relay [final].ini
+./data/
+./data/asset list.csv

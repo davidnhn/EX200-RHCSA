@@ -1,9 +1,11 @@
-# Production des sauvegardes
+# Autonome P03 · Sauvegarde du back-end
 
-## A · Archivage et restauration ciblée
+## P03-E01
 
-Livrer `deliver/case.tar.gz` et `deliver/case.tar.bz2`. Chaque archive contient l’arbre de `source` et commence au membre `./`. Restaurer seulement le fichier de configuration dans `restore/conf/app.ini`. Présenter le catalogue et les empreintes des fichiers restauré et original.
+Jeu `autonomous`, durée indicative de 40 minutes. Le membre demandé est `./conf/backend.ini`. Le témoin à installer par l’encadrant est [peer-autonomous.txt](fixtures/peer-autonomous.txt). La clé hôte reste approuvée par la console du pair.
 
-## B · Dépôt inter-VM et récupération
+Livrer `deliver/case.tar.gz` et `deliver/case.tar.bz2` avec les membres de `source` à partir de `./`. Dans `restore`, restaurer uniquement le membre de configuration indiqué. Comparer son empreinte avec la source.
 
-Avec une clé hôte confirmée en console, déposer la copie gzip dans `inbox/case.tar.gz` sur `server02` en SCP. Le seul propriétaire peut lire et écrire le fichier à distance. Consigner une comparaison d’empreintes des deux côtés. Avec une session SFTP, récupérer le témoin distant `peer.txt` sous `received/peer.txt`. Conserver le fichier de clés hôtes du projet et démontrer la connexion depuis `server01`.
+Déposer l’archive gzip via SCP sous `inbox/case.tar.gz` sur `server02`. Le compte `rhcsa-peer` garde le fichier en mode 0600. Relever l’empreinte et le propriétaire sur le pair. Depuis une session SFTP, récupérer le témoin `peer.txt` dans `received/peer.txt`. L’encadrant prépare le témoin du jeu sur le compte autorisé et observe les deux manipulations.
+
+[Indices facultatifs](hints.md)
