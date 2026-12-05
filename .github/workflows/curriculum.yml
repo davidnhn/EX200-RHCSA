@@ -1,0 +1,30 @@
+name: Cohérence du parcours
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  curriculum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les registres et les vues Markdown
+        run: python3 scripts/check-curriculum.py
+      - name: Vérifier les fichiers YAML
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rhcsa-yaml"
+          "$RUNNER_TEMP/rhcsa-yaml/bin/python" -m pip install PyYAML==6.0.2
+          "$RUNNER_TEMP/rhcsa-yaml/bin/python" - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          files = sorted(Path(".").rglob("*.yml")) + sorted(Path(".").rglob("*.yaml"))
+          for path in files:
+              with path.open(encoding="utf-8") as stream:
+                  list(yaml.safe_load_all(stream))
+          print(f"{len(files)} fichiers YAML analysés")
+          PY

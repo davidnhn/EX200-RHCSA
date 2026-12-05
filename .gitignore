@@ -1,0 +1,32 @@
+# Inventaires privés et éléments propres à un poste ou à un lab.
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+local/
+.obsidian/
+__pycache__/
+
+# Supports RHEL et VirtualBox, contenus hors ligne et données d’exécution.
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vbox
+*.vbox-prev
+*.ova
+*.rpm
+*.flatpak
+cache/
+artifacts/
+reports/private/
+
+# Identités et secrets.
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+secrets/

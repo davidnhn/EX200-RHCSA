@@ -1,0 +1,27 @@
+id,directory,title,lot,prerequisites,scope,status
+P00,lab-environment,Lab Environment Setup,2,,"Installer le socle isolé, créer inventaire et snapshots.",planned
+P01,linux-command-line,Linux Command Line Mastery,2,P00,"Manipuler fichiers, liens, éditeur et documentation locale.",planned
+P02,log-analysis,Log Analysis and Text Processing,2,P01,Analyser des journaux fictifs et produire des rapports.,planned
+P03,backup-transfers,"Backup, Archives and Remote Transfers",2,P01,"Archiver, restaurer et transférer vers une machine du lab.",planned
+P04,users-groups,Enterprise Identity Management,2,P01,"Administrer utilisateurs locaux, groupes, vieillissement et sudo.",planned
+P05,permissions,Secure Collaborative File Server,2,P04,Créer et diagnostiquer des répertoires collaboratifs.,planned
+P06,rpm-package-administration,RPM Package Administration,3,P01,Administrer les transactions de paquets et leur inventaire.,planned
+P07,rpm-repository,Enterprise RPM Repository,3,P06,Configurer des dépôts signés et prouver l’origine des transactions.,planned
+P08,flatpak,Flatpak Application Management,3,P06,"Gérer remotes, applications et runtimes en contexte isolé.",planned
+P09,bash-scripting,Bash Scripting Fundamentals,3,P01 P02,Écrire et corriger des scripts traitant des entrées variées.,planned
+P10,admin-toolkit,System Administration Toolkit,3,P03 P04 P09,Assembler des outils de contrôle et d’inventaire.,planned
+P11,process-performance,Process and Performance Management,4,P01,"Piloter charges, priorités et profils TuneD.",planned
+P12,systemd-services,Systemd Service Administration,4,P03 P06,Administrer unités et services joignables depuis un pair.,planned
+P13,system-logging,Linux Logging and Diagnostics,4,P02 P12,Interpréter et préserver les journaux de plusieurs boots.,planned
+P14,boot-recovery,Boot and System Recovery,4,P12 P13,"Travailler cibles, GRUB et récupération à la console.",planned
+P15,scheduled-maintenance,Scheduled Maintenance,4,P09 P12,"Administrer at, cron et calendriers systemd.",planned
+P16,time-synchronization,Internal Time Synchronization,4,P12,Synchroniser un client auprès d’une horloge isolée.,planned
+P17,disk-filesystems,Disk Partitioning and Filesystems,5,P01,"Gérer partitions GPT, ext4, VFAT et XFS.",planned
+P18,lvm,Logical Volume Management,5,P17,"Construire et agrandir la topologie PV, VG et LV.",planned
+P19,mounts-swap,Persistent Mounts and Swap,5,P14 P18,Garantir montages et swap après redémarrage.,planned
+P20,nfs-autofs,Enterprise NFS and Autofs,5,P12 P19,Consommer des exports NFS et monter à la demande.,planned
+P21,network-configuration,Enterprise Network Configuration,6,P03 P12,"Établir profils double pile, DNS et services persistants.",planned
+P22,ssh-firewall,SSH and Firewall Administration,6,P04 P21,Administrer authentification par clé et filtrage ciblé.,planned
+P23,selinux-fundamentals,SELinux Fundamentals,6,P05 P12,"Observer les modes, contextes et refus SELinux.",planned
+P24,selinux-web-server,Secure Web Server with SELinux,6,P22 P23,Déployer un service HTTP confiné sur un port dédié.,planned
+P25,incident-response,Enterprise Linux Incident Response,6,P07 P08 P10 P11 P15 P16 P20 P24,Diagnostiquer des incidents d’exploitation sur les dix domaines.,planned

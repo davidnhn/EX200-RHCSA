@@ -1,0 +1,79 @@
+# Inventaire d’exemple. Une valeur null impose une découverte et une
+# vérification explicites dans l’inventaire local avant une opération.
+platform:
+  hypervisor: virtualbox
+  os_id: rhel
+  os_major: 10
+  architecture: x86_64
+  firmware: uefi
+  lab_id: null
+  os_minor: null
+  iso_sha256: null
+
+network_profiles:
+  training:
+    virtualbox_internal_network: rhcsa-lab
+    ipv4_prefix: 24
+    ipv6_prefix: 64
+    dns_domain: lab.test
+    dns_host: infra01
+    default_gateway: null
+  exam:
+    virtualbox_internal_network: rhcsa-exam
+    ipv4_prefix: 24
+    ipv6_prefix: 64
+    dns_domain: lab.test
+    dns_host: infra01
+    default_gateway: null
+
+machines:
+  infra01:
+    vm_uuid: null
+    fqdn: infra01.lab.test
+    vcpu: 2
+    memory_mib: 2048
+    os_disk_gib: 30
+    interface: null
+    mac_address: null
+    connections:
+      training: {ipv4: "10.200.10.10", ipv6: "fd52:4853:4100:10::10", nm_profile: null}
+      exam: {ipv4: "10.200.20.10", ipv6: "fd52:4853:4100:20::10", nm_profile: null}
+  server01:
+    vm_uuid: null
+    fqdn: server01.lab.test
+    vcpu: 2
+    memory_mib: 2048
+    os_disk_gib: 30
+    interface: null
+    mac_address: null
+    connections:
+      training: {ipv4: "10.200.10.11", ipv6: "fd52:4853:4100:10::11", nm_profile: null}
+    # L’UUID du média est observé depuis l’hyperviseur. La référence bloc
+    # est observée dans la VM. Corréler les deux via contrôleur et port.
+    exercise_disks:
+      - {role: storage_a, capacity_gib: 8, media_uuid: null, controller: null, port: null, guest_by_id: null}
+      - {role: storage_b, capacity_gib: 8, media_uuid: null, controller: null, port: null, guest_by_id: null}
+  server02:
+    vm_uuid: null
+    fqdn: server02.lab.test
+    vcpu: 2
+    memory_mib: 2048
+    os_disk_gib: 30
+    interface: null
+    mac_address: null
+    connections:
+      training: {ipv4: "10.200.10.12", ipv6: "fd52:4853:4100:10::12", nm_profile: null}
+      exam: {ipv4: "10.200.20.12", ipv6: "fd52:4853:4100:20::12", nm_profile: null}
+  exam01:
+    vm_uuid: null
+    fqdn: exam01.lab.test
+    vcpu: 2
+    memory_mib: 2048
+    os_disk_gib: 30
+    interface: null
+    mac_address: null
+    connections:
+      exam: {ipv4: "10.200.20.21", ipv6: "fd52:4853:4100:20::21", nm_profile: null}
+    exercise_disks:
+      - {role: storage_a, capacity_gib: 8, media_uuid: null, controller: null, port: null, guest_by_id: null}
+      - {role: storage_b, capacity_gib: 8, media_uuid: null, controller: null, port: null, guest_by_id: null}
