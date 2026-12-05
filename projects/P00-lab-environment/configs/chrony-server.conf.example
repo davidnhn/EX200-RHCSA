@@ -1,0 +1,7 @@
+# Horloge de référence du lab isolé. Elle ne sert pas de référence UTC.
+# Sur infra01, conserver les réglages nécessaires au drift de la VM.
+local stratum 10
+allow 10.200.10.0/24
+allow fd52:4853:4100:10::/64
+allow 10.200.20.0/24
+allow fd52:4853:4100:20::/64

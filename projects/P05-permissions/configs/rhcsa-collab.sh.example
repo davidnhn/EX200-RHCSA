@@ -1,0 +1,5 @@
+# À utiliser seulement sur la VM d'exercice. Bash charge ce fragment depuis
+# /etc/profile dans un shell de connexion. Les sessions existantes gardent leur umask.
+case "$(id -un)" in
+    rhcsa-analyst | rhcsa-review) umask 0007 ;;
+esac

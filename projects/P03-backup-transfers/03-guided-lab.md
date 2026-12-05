@@ -1,0 +1,7 @@
+# Préparer une archive et un accès vérifié
+
+Dans le workspace, créer `scratch` et examiner les entrées avec les outils P01. Créer une archive d’essai `tar -cf scratch/preview.tar -C source .`. Rejouer les deux compressions explicites avec `gzip -c` et `bzip2 -c`, vers des fichiers séparés. Retrouver les octets d’origine avec `gunzip -c` et `bunzip2 -c` et comparer chaque flux à l’archive .tar. Consulter les membres et sélectionner un seul fichier à extraire dans `scratch/restore`.
+
+Sur la console de `server02`, relever `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`. Côté `server01`, interroger le nom de lab avec `ssh-keyscan -T 5 -t ed25519 server02.lab.test` et comparer l’empreinte de la clé reçue avec la console. Après comparaison réussie, enregistrer cette ligne dans `state/known_hosts`, sous le nom `server02.lab.test`. Créer la paire apprenant `~/.ssh/rhcsa_p03` avec `ssh-keygen -t ed25519 -f ~/.ssh/rhcsa_p03`. Ajouter la partie publique au compte de lab via l’accès autorisé au pair. Les deux fichiers privés du compte et la clé privée restent locaux. Pour le contrôle automatisé en mode BatchMode, charger au besoin la clé protégée dans l’agent SSH de la session.
+
+Dériver la [configuration client](configs/ssh_config.example) dans `state/ssh_config`. Contrôler `ssh -F state/ssh_config p03-peer 'hostname; id -un'`. Attendre la machine paire et l’identité `rhcsa-peer`. Refuser une divergence d’empreinte et retourner à la console.

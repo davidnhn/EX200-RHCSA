@@ -1,0 +1,5 @@
+./
+./conf/
+./conf/app.ini
+./data/
+./data/items.csv

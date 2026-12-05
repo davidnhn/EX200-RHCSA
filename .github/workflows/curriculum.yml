@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier les registres et les vues Markdown
-        run: python3 scripts/check-curriculum.py
-      - name: Vérifier les fichiers YAML
+      - name: Vérifier les registres, Python, Markdown et YAML
         run: |
           python3 -m venv "$RUNNER_TEMP/rhcsa-yaml"
           "$RUNNER_TEMP/rhcsa-yaml/bin/python" -m pip install PyYAML==6.0.2
+          "$RUNNER_TEMP/rhcsa-yaml/bin/python" scripts/check-curriculum.py
+          "$RUNNER_TEMP/rhcsa-yaml/bin/python" -m unittest discover -s tests/unit
           "$RUNNER_TEMP/rhcsa-yaml/bin/python" - <<'PY'
           from pathlib import Path
           import yaml
@@ -28,3 +28,13 @@ jobs:
                   list(yaml.safe_load_all(stream))
           print(f"{len(files)} fichiers YAML analysés")
           PY
+      - name: Installer les outils de vérification Bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bats bzip2 shellcheck shfmt
+      - name: Vérifier scripts, format et garde-fous
+        run: |
+          mapfile -d '' -t scripts < <(git ls-files -z -- '*.sh' '*.bats' '*.sh.example')
+          shellcheck -s bash "${scripts[@]}"
+          shfmt -i 4 -ci -d "${scripts[@]}"
+          bats tests/safety tests/integration

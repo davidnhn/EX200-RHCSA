@@ -14,3 +14,5 @@ Les huit sujets seront livrés au lot 7. Le [registre des examens](../progress/e
 | EX08 | Simulation D, reprise et recette | 180 min |
 
 Chaque dossier `exam-NN/` contiendra un énoncé autonome, l’inventaire et les données de départ, `objectives.yaml`, un barème de 300 points, les scripts de préparation et de notation, les contrôles de persistance et un corrigé isolé. Le correcteur testera le sujet sur un snapshot propre avec un chronomètre et produira un rapport détaillé par critère. [Stratégie de séance](../docs/exam-strategy.md)
+
+Le lot 7 prévoit aussi une version anglaise des énoncés, avec les mêmes identifiants de tâches et le même barème que la version française.

@@ -3,7 +3,7 @@
 | Lot | Périmètre | Critère de sortie | État |
 | --- | --- | --- | --- |
 | 1 | Audit EX200, matrice exhaustive, architecture, structure et AGENTS.md | Références officielles datées, 62 attributions, catalogues et contrôles statiques | Livré |
-| 2 | Infrastructure, P00 à P05 | Un socle restaurable avec service pair et premier parcours exécutable. Rapports de tests et preuves VM quand disponibles. | Prévu |
+| 2 | Infrastructure, P00 à P05 | Quatre VM provisionnées, premier parcours livré, contrôles et recette du socle documentés. Les preuves RHEL 10 restent à produire après installation. | Artefacts livrés, qualification P00 en attente |
 | 3 | P06 à P10 | RPM, Flatpak hors ligne et scripts évalués sur des fixtures répétables. Atelier CDN distinct disponible quand la souscription le permet. | Prévu |
 | 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés. | Prévu |
 | 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | Prévu |
@@ -36,7 +36,7 @@ EX200-RHCSA/
 └── .github/workflows/           # Contrôle statique, puis suites de tests
 ```
 
-Le lot 1 crée les index et les dossiers qui contiennent déjà un livrable. Les répertoires de projet, d’examen et de tests sont ajoutés lors de la livraison de leur contenu. Les chemins complets par projet figurent dans [le registre des projets](progress/projects.csv) et [le registre des examens](progress/exams.csv).
+Les répertoires de projet, d’examen et de tests sont ajoutés lors de la livraison de leur contenu. Les chemins complets figurent dans [le registre des projets](progress/projects.csv) et [le registre des examens](progress/exams.csv). Le [rapport du lot 2](reports/lot-02.md) détaille les preuves produites et les opérations P00 encore requises.
 
 ## Structure d’un projet
 

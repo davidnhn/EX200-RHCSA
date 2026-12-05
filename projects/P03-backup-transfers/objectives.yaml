@@ -1,0 +1,27 @@
+project: P03
+platform: RHEL 10
+objectives:
+  D01.04:
+    guided: 03-guided-lab.md
+    independent: 04-independent-lab.md
+    solution: solutions/solution.md
+    validator: scripts/validate.sh
+    test: tests/README.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+  D01.06:
+    guided: 03-guided-lab.md
+    independent: 04-independent-lab.md
+    solution: solutions/solution.md
+    validator: scripts/validate.sh
+    test: tests/README.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+  D04.10:
+    guided: 03-guided-lab.md
+    independent: 04-independent-lab.md
+    solution: solutions/solution.md
+    validator: scripts/validate.sh
+    test: tests/README.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh

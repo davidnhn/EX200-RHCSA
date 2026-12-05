@@ -1,0 +1,9 @@
+# Remplacer ENP0S3 par l'interface d'inventaire. Aucun redirecteur ni DHCP.
+interface=ENP0S3
+bind-dynamic
+no-resolv
+no-hosts
+local=/lab.test/
+host-record=infra01.lab.test,10.200.10.10,fd52:4853:4100:10::10
+host-record=server01.lab.test,10.200.10.11,fd52:4853:4100:10::11
+host-record=server02.lab.test,10.200.10.12,fd52:4853:4100:10::12

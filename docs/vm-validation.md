@@ -11,6 +11,8 @@
 
 Une couverture planifiée signifie que la compétence a une place dans le parcours. La matrice doit signaler toute compétence partielle et le [rapport de lot](../reports/lot-01.md) référence les preuves disponibles.
 
+Pour un objectif implémenté, son projet principal déclare dans `objectives.yaml` les chemins du guidé, de l’autonome, du corrigé, du validateur et du test. Le champ booléen `persistent` commande la présence de `post_reboot`. Pour une couverture vérifiée, une entrée `evidence` identifie plateforme RHEL, version 10.x, VM de lab, date, résultat et rapport sous `reports/`. Une preuve persistante indique aussi `after_reboot: passed` et deux boot IDs distincts (`boot_before` et `boot_after`). Le contrôle de dossier vérifie l’existence, la cohérence de ces références et la présence de l’identifiant dans le rapport. La reproduction réelle reste documentée par les commandes, les observations et les résultats du rapport.
+
 ## Niveaux de preuve
 
 | Niveau | Contexte | Exemples |

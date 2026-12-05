@@ -2,15 +2,15 @@
 
 Parcours francophone d’administration système pour un profil DevOps ou réseau. Le programme prévoit un projet de mise en place, 25 projets pratiques et huit examens blancs. Les exercices partent de situations de travail et vérifient les résultats sur des VM RHEL 10, y compris après redémarrage quand la tâche exige de la persistance.
 
-**État du dépôt.** Le lot 1 livre le référentiel, l’architecture, les catalogues et le contrôle de cohérence. Les 62 objectifs ont un scénario prévu. Les exercices, leurs validateurs et les examens restent à développer à partir du lot 2.
+**État du dépôt.** Les 62 objectifs sont cartographiés. Les projets P01–P05 implémentent 18 objectifs. Le projet P00 livre la préparation VirtualBox, les configurations et la procédure de recette. La qualification dans les invités RHEL 10 et les examens relèvent des étapes suivantes. [Rapport du lot 2](reports/lot-02.md)
 
 ## Préparer le laboratoire
 
 1. Lire l’[architecture](docs/architecture.md) pour dimensionner le poste et repérer le mode réseau et les supports nécessaires. Le plan de référence utilise VirtualBox sous Windows, avec WSL Ubuntu comme poste d’édition facultatif.
-2. Récupérer hors du dépôt l’ISO complète de RHEL 10 auprès de Red Hat. Relever son empreinte, sa version et son architecture. Le projet P00 livrera la procédure d’installation et de qualification des VM. [Téléchargement RHEL](https://developers.redhat.com/products/rhel/download)
-3. Suivre le [catalogue](projects/README.md) et ses prérequis. Une fois P00 disponible, prendre un snapshot à froid avant chaque exercice sensible et vérifier la paire de machines et les disques désignés dans l’inventaire.
+2. Récupérer hors du dépôt l’ISO complète de RHEL 10 auprès de Red Hat. Relever son empreinte, sa version et son architecture, puis suivre [P00](projects/P00-lab-environment/README.md). [Téléchargement RHEL](https://developers.redhat.com/products/rhel/download)
+3. Suivre le [catalogue](projects/README.md) et ses prérequis. Après le prévol de P00, prendre un snapshot à froid avant chaque exercice sensible et vérifier la paire de machines et les disques désignés dans l’inventaire.
 
-La documentation Markdown se lit sur GitHub ou en ouvrant le dossier comme coffre Obsidian. Pour vérifier le lot 1 depuis le dossier racine avec Python 3.10+ et la bibliothèque standard, exécuter `python scripts/check-curriculum.py` sous Windows ou `python3 scripts/check-curriculum.py` sous Linux.
+La documentation Markdown se lit sur GitHub ou en ouvrant le dossier comme coffre Obsidian. À la racine, exécuter `python scripts/check-curriculum.py` sous Windows ou `python3 scripts/check-curriculum.py` sous Linux avec Python 3.10+ et PyYAML. [Contrôles du dépôt](tests/README.md)
 
 ## Parcours
 
@@ -30,3 +30,4 @@ La documentation Markdown se lit sur GitHub ou en ouvrant le dossier comme coffr
 - [Priorités de révision](docs/priorities.md), [référence de commandes](docs/command-reference.md), [démarche de dépannage](docs/troubleshooting-guide.md) et [glossaire](docs/glossary.md).
 - [Catalogue des examens](mock-exams/README.md), [stratégie d’examen blanc](docs/exam-strategy.md) et [protocole de validation sur VM](docs/vm-validation.md).
 - [Feuille de route](ROADMAP.md), [audit initial du cahier des charges](docs/specification-audit.md), [rapport du lot 1](reports/lot-01.md) et [règles de contribution](AGENTS.md).
+- [Modèle de suivi individuel](progress/learner/README.md) pour consigner pratique, temps et niveau de maîtrise par objectif.

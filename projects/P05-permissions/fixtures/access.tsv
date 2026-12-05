@@ -1,0 +1,3 @@
+object	analyst	review	outsider
+team/handover.txt	read-write	read-write	deny
+drop/entry-created-by-analyst	remove	deny-remove	deny

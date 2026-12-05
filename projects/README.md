@@ -2,16 +2,16 @@
 
 P00 installe le socle commun. Les 25 projets pratiques réutilisent ses VM et snapshots. Les prérequis indiquent l’ordre d’acquisition des compétences. L’état système attendu est fourni par le snapshot ou le setup propre à chaque projet.
 
-Chaque dossier sera livré avec le lot indiqué dans la [feuille de route](../ROADMAP.md). Le [registre](../progress/projects.csv) alimente cette vue. La [matrice](../docs/objectives-matrix.md) donne les scénarios associés.
+Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md). Le [registre](../progress/projects.csv) alimente cette vue. La [matrice](../docs/objectives-matrix.md) donne les scénarios associés.
 
 | Projet | Lot | Prérequis directs | Objectifs en responsabilité principale | Périmètre | Statut |
 | --- | --- | --- | --- | --- | --- |
-| P00 — Lab Environment Setup | 2 | — | — | Installer le socle isolé, créer inventaire et snapshots. | Prévu |
-| P01 — Linux Command Line Mastery | 2 | P00 | D01.01, D01.07, D01.08, D01.09, D01.11 | Manipuler fichiers, liens, éditeur et documentation locale. | Prévu |
-| P02 — Log Analysis and Text Processing | 2 | P01 | D01.02, D01.03 | Analyser des journaux fictifs et produire des rapports. | Prévu |
-| P03 — Backup, Archives and Remote Transfers | 2 | P01 | D01.04, D01.06, D04.10 | Archiver, restaurer et transférer vers une machine du lab. | Prévu |
-| P04 — Enterprise Identity Management | 2 | P01 | D01.05, D09.01, D09.02, D09.03, D09.04 | Administrer utilisateurs locaux, groupes, vieillissement et sudo. | Prévu |
-| P05 — Secure Collaborative File Server | 2 | P04 | D01.10, D06.05, D10.02 | Créer et diagnostiquer des répertoires collaboratifs. | Prévu |
+| [P00 — Lab Environment Setup](P00-lab-environment/README.md) | 2 | — | — | Installer le socle isolé, créer inventaire et snapshots. | Partiel |
+| [P01 — Linux Command Line Mastery](P01-linux-command-line/README.md) | 2 | P00 | D01.01, D01.07, D01.08, D01.09, D01.11 | Manipuler fichiers, liens, éditeur et documentation locale. | Implémenté |
+| [P02 — Log Analysis and Text Processing](P02-log-analysis/README.md) | 2 | P01 | D01.02, D01.03 | Analyser des journaux fictifs et produire des rapports. | Implémenté |
+| [P03 — Backup, Archives and Remote Transfers](P03-backup-transfers/README.md) | 2 | P01 | D01.04, D01.06, D04.10 | Archiver, restaurer et transférer vers une machine du lab. | Implémenté |
+| [P04 — Enterprise Identity Management](P04-users-groups/README.md) | 2 | P01 | D01.05, D09.01, D09.02, D09.03, D09.04 | Administrer utilisateurs locaux, groupes, vieillissement et sudo. | Implémenté |
+| [P05 — Secure Collaborative File Server](P05-permissions/README.md) | 2 | P04 | D01.10, D06.05, D10.02 | Créer et diagnostiquer des répertoires collaboratifs. | Implémenté |
 | P06 — RPM Package Administration | 3 | P01 | D02.02 | Administrer les transactions de paquets et leur inventaire. | Prévu |
 | P07 — Enterprise RPM Repository | 3 | P06 | D02.01, D07.05 | Configurer des dépôts signés et prouver l’origine des transactions. | Prévu |
 | P08 — Flatpak Application Management | 3 | P06 | D02.03, D02.04 | Gérer remotes, applications et runtimes en contexte isolé. | Prévu |

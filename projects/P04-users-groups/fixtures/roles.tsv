@@ -1,0 +1,7 @@
+kind	name	id	primary	supplementary	shell
+group	rhcsa-ops	45200	-	-	-
+group	rhcsa-audit	45201	-	-	-
+user	rhcsa-analyst	45210	rhcsa-audit	rhcsa-ops	/bin/bash
+user	rhcsa-batch	45211	rhcsa-ops	-	/sbin/nologin
+user	rhcsa-outsider	45212	rhcsa-audit	-	/bin/bash
+user	rhcsa-review	45213	rhcsa-audit	rhcsa-ops	/bin/bash

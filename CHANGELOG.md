@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-05 — Lot 2
+
+- Provisionnement VirtualBox isolé et procédures P00 de mise en service et de qualification.
+- Projets P01 à P05 et 18 objectifs implémentés, avec recettes post-reboot.
+- Garde-fous Bash, vérification des preuves, tests versionnés et suivi individuel.
+
 ## 2026-12-05 — Lot 1
 
 - Vérification de la fiche EX200 RHEL 10 et comparaison avec EX200V93K.

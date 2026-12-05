@@ -1,0 +1,11 @@
+# Alias réservé au réseau de formation. Copier dans state/ssh_config.
+Host p03-peer
+    HostName 10.200.10.12
+    HostKeyAlias server02.lab.test
+    User rhcsa-peer
+    IdentityFile ~/.ssh/rhcsa_p03
+    IdentitiesOnly yes
+    StrictHostKeyChecking yes
+    UserKnownHostsFile ~/p03-lab/state/known_hosts
+    GlobalKnownHostsFile /dev/null
+    ConnectTimeout 5
