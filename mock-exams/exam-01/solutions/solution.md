@@ -111,7 +111,7 @@ Contrôle · Livrer atelier01 de GID 46101, avec operator01 comme seul membre su
 
 Éditer une règle dédiée via visudo -f. Désigner commande absolue et arguments exacts. Vérifier visudo -c et sudo -l -U COMPTE sur commande positive et négative.
 
-Contrôle · Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. [Projet P04](../../../projects/P04-users-groups/README.md)
+Contrôle · Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator01, atelier01 et à cette seule règle sudo. [Projet P04](../../../projects/P04-users-groups/README.md)
 
 ## EX01-C19 · Masque de création
 
@@ -142,3 +142,188 @@ Contrôle · Dans une nouvelle session de connexion exam-candidate, le masque pa
 | EX01-C17 | D09.03 | P04 |
 | EX01-C18 | D09.04 | P04 |
 | EX01-C19 | D10.02 | P05 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX01-C01 · Trace de session
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+printf '%s\n' 'EX01 session' > /var/lib/ex200-work/EX01/shell.txt
+cat -- /var/lib/ex200-work/EX01/shell.txt
+~~~
+
+### Recette EX01-C02 · Capturer un flux
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+cat -- /srv/ex200-exam-input/EX01/source.txt > /var/lib/ex200-work/EX01/redirected.txt
+cmp -- /srv/ex200-exam-input/EX01/source.txt /var/lib/ex200-work/EX01/redirected.txt
+~~~
+
+### Recette EX01-C03 · Extraire les incidents
+
+Comparer le champ du niveau. Le message peut lui-même contenir ERROR.
+
+~~~bash
+awk '$2 == "ERROR"' /srv/ex200-exam-input/EX01/events.log > /var/lib/ex200-work/EX01/errors.txt
+nl -ba /var/lib/ex200-work/EX01/errors.txt
+~~~
+
+### Recette EX01-C04 · Session distante
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX01-C05 · Changer de compte
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX01-C06 · Transmettre une archive
+
+Changer de répertoire avec -C, conserver les noms simples. -c crée, -z ou -j compressent et -f désigne le fichier.
+
+~~~bash
+tar -czf /var/lib/ex200-work/EX01/backup.tar.gz -C /srv/ex200-exam-input/EX01 source.txt events.log
+tar -tf /var/lib/ex200-work/EX01/backup.tar.gz
+tar -xOf /var/lib/ex200-work/EX01/backup.tar.gz source.txt | cmp - /srv/ex200-exam-input/EX01/source.txt
+~~~
+
+### Recette EX01-C07 · Éditer un fichier
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+printf '%s\n' 'EX01 admissible' > /var/lib/ex200-work/EX01/notice.txt
+cat -- /var/lib/ex200-work/EX01/notice.txt
+~~~
+
+### Recette EX01-C08 · Réorganiser la livraison
+
+Confirmer l’entrée avant déplacement et vérifier le contenu après.
+
+~~~bash
+cmp -- /var/lib/ex200-work/EX01/incoming.txt /srv/ex200-exam-input/EX01/source.txt
+mv -- /var/lib/ex200-work/EX01/incoming.txt /var/lib/ex200-work/EX01/outgoing.txt
+cmp -- /var/lib/ex200-work/EX01/outgoing.txt /srv/ex200-exam-input/EX01/source.txt
+~~~
+
+### Recette EX01-C09 · Créer les liens
+
+L’inode est partagé par le lien dur. La cible du lien symbolique est relative à son propre répertoire.
+
+~~~bash
+cd -- /var/lib/ex200-work/EX01
+ln -- links-source.txt links-hard
+ln -s -- links-source.txt links-symbolic
+stat -c '%d:%i %h' -- links-source.txt links-hard
+readlink -- links-symbolic
+~~~
+
+### Recette EX01-C10 · Appliquer des permissions
+
+Le mode est octal. Le SGID d’un répertoire transmet le groupe. Vérifier la traversée des parents sous les deux identités.
+
+~~~bash
+touch -- /var/lib/ex200-work/EX01/access.txt
+chmod 0640 -- /var/lib/ex200-work/EX01/access.txt
+stat -c '%a %U:%G %F' -- /var/lib/ex200-work/EX01/access.txt
+~~~
+
+### Recette EX01-C11 · Consulter la documentation locale
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX01-C12 · Transférer sur le pair
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX01-C13 · Rétablir l’accès d’équipe
+
+Le mode est octal. Le SGID d’un répertoire transmet le groupe. Vérifier la traversée des parents sous les deux identités.
+
+~~~bash
+install -d -m 2770 -- /var/lib/ex200-work/EX01/shared
+sudo chgrp -- 46101 /var/lib/ex200-work/EX01/shared
+chmod 2770 -- /var/lib/ex200-work/EX01/shared
+stat -c '%a %U:%G %F' -- /var/lib/ex200-work/EX01/shared
+~~~
+
+### Recette EX01-C14 · Confirmer l’accès effectif
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX01-C15 · Cycle d’un compte local
+
+Confirmer l’identité obsolète et ses dépendances. -m crée le home et -s choisit le shell.
+
+~~~bash
+getent passwd obsolete-01
+sudo useradd -u 46011 -m -s /bin/bash operator01
+sudo userdel obsolete-01
+getent -s files passwd operator01
+~~~
+
+### Recette EX01-C16 · Vieillissement de mot de passe
+
+Saisir le mot de passe de lab interactivement. Observer uniquement l’âge et la politique.
+
+~~~bash
+sudo passwd operator01
+sudo chage -m 1 -M 60 -W 7 operator01
+sudo chage -l operator01
+~~~
+
+### Recette EX01-C17 · Groupe d’équipe
+
+Créer le GID annoncé et ajouter à la liste existante via -aG. Ouvrir une nouvelle session avant la mesure.
+
+~~~bash
+sudo groupadd -g 46101 atelier01
+sudo usermod -aG atelier01 operator01
+id -Gn operator01
+~~~
+
+### Recette EX01-C18 · Délégation ciblée
+
+Éditer seulement le fragment de séance. Vérifier toute la politique et les groupes. L’option --no-pager écarte les fonctions interactives du pager.
+
+~~~bash
+sudo visudo -f /etc/sudoers.d/ex01-operator
+# operator01 ALL=(root) /usr/bin/systemctl --no-pager status sshd.service
+sudo visudo -c
+sudo -l -U operator01
+id -Gn -- operator01
+~~~
+
+### Recette EX01-C19 · Masque de création
+
+Placer umask 027 dans la configuration de connexion qui s’applique au compte. Vérifier uniquement dans une nouvelle session.
+
+~~~bash
+umask
+probe=$(mktemp -d)
+: >"$probe/file"
+mkdir "$probe/dir"
+stat -c "%a %F" "$probe/file" "$probe/dir"
+rmdir "$probe/dir"
+rm -- "$probe/file"
+rmdir "$probe"
+~~~

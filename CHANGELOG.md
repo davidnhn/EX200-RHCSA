@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 2026-12-06 — Lot 8
+
+- Audit de couverture et de pédagogie des 62 objectifs, des 26 projets et des 221 critères des examens bilingues.
+- Validation des phases et des preuves externes, stockage par identité et témoin, politique sudo complète, cycle autofs et provenance DNF.
+- Durcissement des points d’entrée historiques, exercices Bash étendus, corrigés concrets et séparation du résultat hors ligne et du CDN.
+- Guide de démarrage et registre des recettes RHEL 10. [Rapport du lot 8](reports/lot-08.md)
+
 ## 2026-12-06 — Lot 7
 
 - Huit sujets originaux bilingues de 300 points, barèmes par critère et rapports JSON, CSV et Markdown.

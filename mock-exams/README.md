@@ -15,4 +15,4 @@ Quatre sujets thématiques et quatre simulations complètes sur des scénarios o
 
 Chaque dossier contient les versions française et anglaise, la topologie à remettre au candidat, des critères stables, l’état initial réservé, les fixtures, les scripts, les indices et le corrigé. Les scripts partagent le moteur de notation et le contrat de contexte. Les instructions d’installation, d’exécution, de collecte et de restauration figurent dans le [protocole commun](protocol.md).
 
-Les résultats d’une séance appartiennent à l’apprenant. Le [suivi local](../progress/learner/README.md) conserve les erreurs et les projets à revoir. Les [résultats du lot](../reports/lot-07.md) décrivent la couverture du dépôt.
+Les résultats d’une séance appartiennent à l’apprenant. Le [suivi local](../progress/learner/README.md) conserve les erreurs et les projets à revoir. L’audit du lot 8 documente les corrections, les contraintes bilingues et les recettes restantes par critère. [Rapport d’audit](../reports/lot-08.md) · [Traçabilité des critères](../reports/lot-08-criteres.csv)

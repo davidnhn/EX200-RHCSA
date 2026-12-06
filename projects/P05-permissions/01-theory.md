@@ -21,3 +21,8 @@ flowchart LR
 Le droit `x` requis sur chaque parent intervient avant la lecture de l’inode final. Les classes propriétaire, groupe et autres forment un choix. Le propriétaire n’obtient pas les droits de la classe groupe en additionnant les trois. Le sticky bit conditionne la suppression et le renommage dans le parent par le propriétaire du nom, le propriétaire du parent ou un acteur privilégié. Il n’empêche pas l’écriture du contenu si le fichier reste modifiable par un tiers.
 
 Le SUID d’un binaire peut régler l’identité effective au lancement par `execve(2)`. Un montage `nosuid` ou les protections de processus peuvent écarter ce comportement. Observer les modes de binaires installés sans modifier leur configuration. Le SGID d’un répertoire contrôle l’héritage du groupe. Ces effets sont indépendants de la décision SELinux appliquée à l’opération.
+## Lecture des accès effectifs
+
+Le parcours d’un chemin exige le droit de traversée sur chaque répertoire parent. Un fichier à 0660 peut rester inaccessible si un parent est à 0700 sous un autre propriétaire. Avec le bit SGID, le nouveau fichier hérite du GID du répertoire. Avec le sticky bit, l’effacement d’une entrée d’un répertoire partagé est limité à son propriétaire, au propriétaire du répertoire ou à l’administrateur. Une ACL peut compléter les permissions du mode et son masque limite les entrées nommées.
+
+Lire séparément `namei -l CHEMIN` pour les parents, `stat -c '%a %U:%G' CHEMIN` pour l’objet et `id -Gn` dans une nouvelle session. Tester la lecture, l’écriture et le retrait dans un répertoire témoin. Une connexion ouverte avant un changement de groupes conserve ses groupes jusqu’au renouvellement de session. Consulter `man path_resolution`, `man chmod` et `man acl`.

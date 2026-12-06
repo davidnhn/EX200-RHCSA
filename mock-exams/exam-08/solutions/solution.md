@@ -135,7 +135,7 @@ Contrôle · Monter 10.200.20.10:/srv/ex200-nfs/ex08 sur /mnt/ex200-ex08-nfs en 
 
 Comparer la source réelle et la version de protocole. Pour une carte indirecte, vérifier master, racine et clé, puis déclencher depuis l’identité autorisée. Un montage hard peut rester bloqué au noyau, utiliser la console et rétablir la source.
 
-Contrôle · Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex08 disponible par une carte indirecte sous /mnt/ex200-ex08-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. [Projet P20](../../../projects/P20-nfs-autofs/README.md)
+Contrôle · Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex08 disponible par une carte indirecte sous /mnt/ex200-ex08-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes. [Projet P20](../../../projects/P20-nfs-autofs/README.md)
 
 ## EX08-C23 · Rétablir l’accès d’équipe
 
@@ -171,7 +171,7 @@ Contrôle · Installer localement ex200-alpha-agent 1.0-1 et la dépendance sign
 
 Interroger RPM pour comparer Name, Version et Release. Vérifier la clé et effectuer la transaction complète avec DNF depuis les seules sources approuvées. Relire les dépendances, la valeur finale et dnf history.
 
-Contrôle · Mettre à jour ex200-alpha-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. [Projet P07](../../../projects/P07-rpm-repository/README.md)
+Contrôle · Mettre à jour ex200-alpha-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex08-updates. [Projet P07](../../../projects/P07-rpm-repository/README.md)
 
 ## EX08-C29 · Atelier CDN distinct
 
@@ -287,3 +287,395 @@ Identifier le snapshot et garder la console. Lire getenforce, puis effectuer le 
 | EX08-C38 | D10.06 | P23 |
 | EX08-C39 | D10.07 | P24 |
 | EX08-C40 | D10.04 | P23 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX08-C01 · Capturer un flux
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+cat -- /srv/ex200-exam-input/EX08/source.txt > /var/lib/ex200-work/EX08/redirected.txt
+cmp -- /srv/ex200-exam-input/EX08/source.txt /var/lib/ex200-work/EX08/redirected.txt
+~~~
+
+### Recette EX08-C02 · Session distante
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX08-C03 · Transmettre une archive
+
+Changer de répertoire avec -C, conserver les noms simples. -c crée, -z ou -j compressent et -f désigne le fichier.
+
+~~~bash
+tar -cjf /var/lib/ex200-work/EX08/backup.tar.bz2 -C /srv/ex200-exam-input/EX08 source.txt events.log
+tar -tf /var/lib/ex200-work/EX08/backup.tar.bz2
+tar -xOf /var/lib/ex200-work/EX08/backup.tar.bz2 source.txt | cmp - /srv/ex200-exam-input/EX08/source.txt
+~~~
+
+### Recette EX08-C04 · Éditer un fichier
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+printf '%s\n' 'EX08 admissible' > /var/lib/ex200-work/EX08/notice.txt
+cat -- /var/lib/ex200-work/EX08/notice.txt
+~~~
+
+### Recette EX08-C05 · Créer les liens
+
+L’inode est partagé par le lien dur. La cible du lien symbolique est relative à son propre répertoire.
+
+~~~bash
+cd -- /var/lib/ex200-work/EX08
+ln -- links-source.txt links-hard
+ln -s -- links-source.txt links-symbolic
+stat -c '%d:%i %h' -- links-source.txt links-hard
+readlink -- links-symbolic
+~~~
+
+### Recette EX08-C06 · Consulter la documentation locale
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C07 · Gérer le paquet d’exercice
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+rpm -K "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+sudo dnf --disablerepo='*' install "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+sudo dnf remove ex200-charlie-obsolete
+rpm -q ex200-charlie-agent ex200-charlie-common
+rpm -V ex200-charlie-agent ex200-charlie-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX08-C08 · Déployer une application Flatpak
+
+Vérifier la portée et l’origine. Désinstaller seulement le témoin et lancer l’application en compte ordinaire.
+
+~~~bash
+sudo flatpak install --system ex200-ex08 org.example.Ex200.Checklist//stable
+sudo flatpak uninstall --system org.example.Ex200.Inventory
+flatpak info --system --show-origin --show-runtime org.example.Ex200.Checklist
+flatpak run --system org.example.Ex200.Checklist
+~~~
+
+### Recette EX08-C09 · Parcourir des valeurs
+
+Écrire sous le compte ordinaire à partir du programme complet D03.02 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX08/sum.sh
+test -r /var/lib/ex200-work/EX08/sum.sh
+~~~
+
+### Recette EX08-C10 · Préserver les arguments
+
+Écrire sous le compte ordinaire à partir du programme complet D03.03 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX08/enumerate.sh
+test -r /var/lib/ex200-work/EX08/enumerate.sh
+~~~
+
+### Recette EX08-C11 · Cible de démarrage ponctuelle
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C12 · Identifier et arrêter la charge
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C13 · Appliquer un profil TuneD
+
+Comparer profil actif, disponibilité et résultat de la vérification.
+
+~~~bash
+sudo systemctl enable --now tuned.service
+tuned-adm list
+sudo tuned-adm profile virtual-guest
+tuned-adm active
+sudo tuned-adm verify
+~~~
+
+### Recette EX08-C14 · Conserver un journal
+
+Émettre le marqueur du boot initial une fois. Au second boot, relire la référence précisée par l’énoncé.
+
+~~~bash
+logger -t EX08-cycle -- 'EX08 cycle'
+journalctl --list-boots
+journalctl -b -1 -t EX08-cycle --no-pager
+~~~
+
+### Recette EX08-C15 · Transférer sur le pair
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX08-C16 · Gérer les PV
+
+Pour pv, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX08-C17 · Créer et retirer un PV temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C18 · Gérer les LV
+
+Pour lv, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex08
+~~~
+
+### Recette EX08-C19 · Créer et retirer un LV temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C20 · Ajout non destructif et swap
+
+Pour swap, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX08-C21 · Accéder à un export NFS
+
+Ajouter la ligne à fstab. _netdev ordonne le montage après le réseau. Confirmer le point précis avant et après reboot.
+
+~~~bash
+# 10.200.20.10:/srv/ex200-nfs/ex08 /mnt/ex200-ex08-nfs nfs vers=4.2,hard,nodev,nosuid,_netdev 0 0
+sudo findmnt --verify
+sudo systemctl daemon-reload
+sudo mount -- /mnt/ex200-ex08-nfs
+cat -- /mnt/ex200-ex08-nfs/witness.txt
+~~~
+
+### Recette EX08-C22 · Automonter l’export
+
+Installer les deux cartes en root:root, 0644. Observer sans parcourir le répertoire, puis lire, attendre l’expiration et relire.
+
+~~~bash
+# /etc/auto.master.d/ex08.autofs
+# /mnt/ex200-ex08-auto /etc/auto.ex08 --timeout=30
+# /etc/auto.ex08
+# share -fstype=nfs,vers=4.2,hard,nodev,nosuid 10.200.20.10:/srv/ex200-nfs/ex08
+sudo systemctl enable --now autofs.service
+sudo systemctl reload autofs.service
+findmnt -t nfs,nfs4
+cat -- /mnt/ex200-ex08-auto/share/witness.txt
+# Fermer les accès, attendre la disparition dans findmnt et répéter la lecture.
+~~~
+
+### Recette EX08-C23 · Rétablir l’accès d’équipe
+
+Le mode est octal. Le SGID d’un répertoire transmet le groupe. Vérifier la traversée des parents sous les deux identités.
+
+~~~bash
+install -d -m 2770 -- /var/lib/ex200-work/EX08/shared
+sudo chgrp -- 46108 /var/lib/ex200-work/EX08/shared
+chmod 2770 -- /var/lib/ex200-work/EX08/shared
+stat -c '%a %U:%G %F' -- /var/lib/ex200-work/EX08/shared
+~~~
+
+### Recette EX08-C24 · Confirmer l’accès effectif
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C25 · Unité de contrôle automatique
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex08-check.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex08-check.service
+sudo journalctl -b -u ex200-ex08-check.service --no-pager
+~~~
+
+### Recette EX08-C26 · Synchroniser en réseau isolé
+
+Déclarer server 10.200.20.10 iburst dans chrony.conf. Vérifier la sélection et la convergence.
+
+~~~bash
+sudo chronyd -p
+sudo systemctl restart chronyd.service
+chronyc -n sources -v
+chronyc tracking
+~~~
+
+### Recette EX08-C27 · Transaction depuis fichiers
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+rpm -K "$rpm_dir/ex200-alpha-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-alpha-common-1.0-1.noarch.rpm"
+sudo dnf --disablerepo='*' install "$rpm_dir/ex200-alpha-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-alpha-common-1.0-1.noarch.rpm"
+rpm -q ex200-alpha-agent ex200-alpha-common
+rpm -V ex200-alpha-agent ex200-alpha-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX08-C28 · Mise à jour signée
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+sudo dnf --disablerepo='*' --enablerepo=ex200-ex08-updates upgrade ex200-alpha-agent
+rpm -q ex200-alpha-agent ex200-alpha-common
+rpm -V ex200-alpha-agent ex200-alpha-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX08-C29 · Atelier CDN distinct
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX08-C30 · Modifier un argument de boot
+
+Définir kernel par grubby et vérifier le snapshot avant le changement d’une seule entrée. Lire la dernière commande au démarrage suivant.
+
+~~~bash
+kernel=$(grubby --default-kernel)
+sudo grubby --info="$kernel"
+sudo grubby --update-kernel="$kernel" --args=ex200.intent=ex08
+sudo grubby --info="$kernel"
+cat /proc/cmdline
+~~~
+
+### Recette EX08-C31 · Résolution du nom
+
+Définir profile avec le nom du profil actif. Vérifier NSS et chaque réponse directe du DNS d’infra01.
+
+~~~bash
+sudo hostnamectl set-hostname ex08.lab.test
+nmcli con mod "$profile" ipv4.dns 10.200.20.10 ipv6.dns fd52:4853:4100:20::10
+nmcli con up "$profile"
+getent ahostsv4 ex08.lab.test
+dig @10.200.20.10 ex08.lab.test A +short
+dig @fd52:4853:4100:20::10 ex08.lab.test AAAA +short
+~~~
+
+### Recette EX08-C32 · Activation durable de SSH
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo sshd -t
+sudo systemctl daemon-reload
+sudo systemctl enable --now sshd.service
+sudo journalctl -b -u sshd.service --no-pager
+~~~
+
+### Recette EX08-C33 · Disponibilité SSH du pair
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX08-C34 · Vieillissement de mot de passe
+
+Saisir le mot de passe de lab interactivement. Observer uniquement l’âge et la politique.
+
+~~~bash
+sudo passwd operator08
+sudo chage -m 1 -M 60 -W 7 operator08
+sudo chage -l operator08
+~~~
+
+### Recette EX08-C35 · Groupe d’équipe
+
+Créer le GID annoncé et ajouter à la liste existante via -aG. Ouvrir une nouvelle session avant la mesure.
+
+~~~bash
+sudo groupadd -g 46108 atelier08
+sudo usermod -aG atelier08 operator08
+id -Gn operator08
+~~~
+
+### Recette EX08-C36 · Ouverture Web dédiée
+
+Confirmer la zone du profil. La commande sans --permanent modifie l’état courant. Le second appel prépare le boot suivant.
+
+~~~bash
+sudo firewall-cmd --zone=ex200-ex08 --add-port=18208/tcp
+sudo firewall-cmd --permanent --zone=ex200-ex08 --add-port=18208/tcp
+sudo firewall-cmd --get-active-zones
+~~~
+
+### Recette EX08-C37 · Enforcing et permissive
+
+Relever le mode courant et la valeur déclarée. Le passage permissif est réservé à la console isolée en présence de l’évaluateur.
+
+~~~bash
+getenforce
+grep -E '^SELINUX=' /etc/selinux/config
+sudo setenforce 1
+sestatus
+~~~
+
+### Recette EX08-C38 · Restaurer le contexte de chemin
+
+Comparer règle de chemin, processus et type réel. Corriger le type durable si la règle n’existe pas et appliquer restorecon.
+
+~~~bash
+ls -Zd -- /srv/ex200-ex08-web/probe.txt
+matchpathcon /srv/ex200-ex08-web/probe.txt
+ps -eZ | grep httpd_t
+sudo restorecon -v -- /srv/ex200-ex08-web/probe.txt
+~~~
+
+### Recette EX08-C39 · Port Apache confiné
+
+Vérifier les associations existantes avant d’ajouter une politique et garder le mode enforcing. Comparer les requêtes positives et le refus témoin.
+
+~~~bash
+sudo semanage port -a -t http_port_t -p tcp 18208
+sudo httpd -t
+sudo systemctl reload httpd.service
+getenforce
+curl --noproxy '*' -i http://10.200.20.21:18208/probe.txt
+~~~
+
+### Recette EX08-C40 · Observer le mode permissif transitoire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.

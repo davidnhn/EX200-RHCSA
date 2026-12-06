@@ -105,3 +105,161 @@ Identifier le snapshot et garder la console. Lire getenforce, puis effectuer le 
 | EX04-C12 | D10.07 | P24 |
 | EX04-C13 | D10.08 | P24 |
 | EX04-C14 | D10.04 | P23 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX04-C01 · Profil réseau persistant
+
+Définir nic par la console. never-default interdit de créer la route par défaut et la console garde l’accès si le nouveau profil échoue.
+
+~~~bash
+nmcli con add type ethernet ifname "$nic" con-name ex200-ex04 ipv4.method manual ipv4.addresses 10.200.20.21/24 ipv4.never-default yes ipv6.method manual ipv6.addresses fd52:4853:4100:20::21/64 ipv6.never-default yes
+nmcli con up id ex200-ex04
+ip -br address
+ip -4 route
+ip -6 route
+~~~
+
+### Recette EX04-C02 · Résolution du nom
+
+Définir profile avec le nom du profil actif. Vérifier NSS et chaque réponse directe du DNS d’infra01.
+
+~~~bash
+sudo hostnamectl set-hostname ex04.lab.test
+nmcli con mod "$profile" ipv4.dns 10.200.20.10 ipv6.dns fd52:4853:4100:20::10
+nmcli con up "$profile"
+getent ahostsv4 ex04.lab.test
+dig @10.200.20.10 ex04.lab.test A +short
+dig @fd52:4853:4100:20::10 ex04.lab.test AAAA +short
+~~~
+
+### Recette EX04-C03 · Activation durable de SSH
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo sshd -t
+sudo systemctl daemon-reload
+sudo systemctl enable --now sshd.service
+sudo journalctl -b -u sshd.service --no-pager
+~~~
+
+### Recette EX04-C04 · Disponibilité SSH du pair
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX04-C05 · Filtrage des deux sources
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX04-C06 · Ouverture Web dédiée
+
+Confirmer la zone du profil. La commande sans --permanent modifie l’état courant. Le second appel prépare le boot suivant.
+
+~~~bash
+sudo firewall-cmd --zone=ex200-ex04 --add-port=18204/tcp
+sudo firewall-cmd --permanent --zone=ex200-ex04 --add-port=18204/tcp
+sudo firewall-cmd --get-active-zones
+~~~
+
+### Recette EX04-C07 · Masque de création
+
+Placer umask 027 dans la configuration de connexion qui s’applique au compte. Vérifier uniquement dans une nouvelle session.
+
+~~~bash
+umask
+probe=$(mktemp -d)
+: >"$probe/file"
+mkdir "$probe/dir"
+stat -c "%a %F" "$probe/file" "$probe/dir"
+rmdir "$probe/dir"
+rm -- "$probe/file"
+rmdir "$probe"
+~~~
+
+### Recette EX04-C08 · Accès SSH par clé
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX04-C09 · Enforcing et permissive
+
+Relever le mode courant et la valeur déclarée. Le passage permissif est réservé à la console isolée en présence de l’évaluateur.
+
+~~~bash
+getenforce
+grep -E '^SELINUX=' /etc/selinux/config
+sudo setenforce 1
+sestatus
+~~~
+
+### Recette EX04-C10 · Identifier les types
+
+Comparer règle de chemin, processus et type réel. Corriger le type durable si la règle n’existe pas et appliquer restorecon.
+
+~~~bash
+ls -Zd -- /srv/ex200-ex04-web/probe.txt
+matchpathcon /srv/ex200-ex04-web/probe.txt
+ps -eZ | grep httpd_t
+matchpathcon -V /srv/ex200-ex04-web/probe.txt
+~~~
+
+### Recette EX04-C11 · Restaurer le contexte de chemin
+
+Comparer règle de chemin, processus et type réel. Corriger le type durable si la règle n’existe pas et appliquer restorecon.
+
+~~~bash
+ls -Zd -- /srv/ex200-ex04-web/probe.txt
+matchpathcon /srv/ex200-ex04-web/probe.txt
+ps -eZ | grep httpd_t
+sudo restorecon -v -- /srv/ex200-ex04-web/probe.txt
+~~~
+
+### Recette EX04-C12 · Port Apache confiné
+
+Vérifier les associations existantes avant d’ajouter une politique et garder le mode enforcing. Comparer les requêtes positives et le refus témoin.
+
+~~~bash
+sudo semanage port -a -t http_port_t -p tcp 18204
+sudo httpd -t
+sudo systemctl reload httpd.service
+getenforce
+curl --noproxy '*' -i http://10.200.20.21:18204/probe.txt
+~~~
+
+### Recette EX04-C13 · Relais inverse restreint
+
+Vérifier les associations existantes avant d’ajouter une politique et garder le mode enforcing. Comparer les requêtes positives et le refus témoin.
+
+~~~bash
+sudo setsebool -P httpd_can_network_relay on
+sudo httpd -t
+sudo systemctl reload httpd.service
+getenforce
+curl --noproxy '*' -i http://10.200.20.21:18204/relay/probe.txt
+~~~
+
+### Recette EX04-C14 · Observer le mode permissif transitoire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.

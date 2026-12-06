@@ -51,7 +51,7 @@ Contrôle · Écrire /var/lib/ex200-work/EX02/enumerate.sh. Pour au moins un arg
 
 Lire le contrat avant d’écrire. Valider le nombre d’arguments, citer les chemins et les expansions et restituer un code 64 quand la donnée ne permet pas de répondre. Tester fichiers sans LF, doublons, espaces, égalité au seuil et erreur indépendamment du correcteur.
 
-Contrôle · Écrire /var/lib/ex200-work/EX02/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide. [Projet P10](../../../projects/P10-admin-toolkit/README.md)
+Contrôle · Écrire /var/lib/ex200-work/EX02/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un appel invalide, un fichier absent ou une erreur de commande : code 64, stdout vide. [Projet P10](../../../projects/P10-admin-toolkit/README.md)
 
 ## EX02-C09 · Retrouver un événement
 
@@ -105,7 +105,7 @@ Contrôle · Installer localement ex200-charlie-agent 1.0-1 et la dépendance si
 
 Interroger RPM pour comparer Name, Version et Release. Vérifier la clé et effectuer la transaction complète avec DNF depuis les seules sources approuvées. Relire les dépendances, la valeur finale et dnf history.
 
-Contrôle · Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. [Projet P07](../../../projects/P07-rpm-repository/README.md)
+Contrôle · Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex02-updates. [Projet P07](../../../projects/P07-rpm-repository/README.md)
 
 ## EX02-C18 · Atelier CDN distinct
 
@@ -135,3 +135,179 @@ Contrôle · Hors chronomètre et hors segment d’examen, exécuter le complém
 | EX02-C16 | D07.05 | P07 |
 | EX02-C17 | D07.05 | P07 |
 | EX02-C18 | D07.05 | P07 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX02-C01 · Activer le dépôt RPM
+
+Écrire le fragment en root après avoir comparé la clé publique. Valider le dépôt isolément et conserver les deux contrôles GPG.
+
+~~~bash
+# /etc/yum.repos.d/EX02.repo
+# [ex200-ex02-base]
+# name=EX02 base
+# baseurl=http://10.200.20.10/lab/rpm/base
+# enabled=1
+# gpgcheck=1
+# repo_gpgcheck=1
+# gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ex200
+sudo dnf --disablerepo='*' --enablerepo=ex200-ex02-base --refresh makecache
+~~~
+
+### Recette EX02-C02 · Gérer le paquet d’exercice
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+rpm -K "$rpm_dir/ex200-bravo-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-bravo-common-1.0-1.noarch.rpm"
+sudo dnf --disablerepo='*' install "$rpm_dir/ex200-bravo-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-bravo-common-1.0-1.noarch.rpm"
+sudo dnf remove ex200-bravo-obsolete
+rpm -q ex200-bravo-agent ex200-bravo-common
+rpm -V ex200-bravo-agent ex200-bravo-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX02-C03 · Configurer la source Flatpak
+
+Définir ostree_key comme chemin de la clé publique approuvée. --system choisit la portée globale.
+
+~~~bash
+sudo flatpak remote-add --system --gpg-import="$ostree_key" ex200-ex02 http://10.200.20.10/lab/flatpak/v1
+ostree --repo=/var/lib/flatpak/repo remote gpg-list-keys ex200-ex02
+~~~
+
+### Recette EX02-C04 · Déployer une application Flatpak
+
+Vérifier la portée et l’origine. Désinstaller seulement le témoin et lancer l’application en compte ordinaire.
+
+~~~bash
+sudo flatpak install --system ex200-ex02 org.example.Ex200.Checklist//stable
+sudo flatpak uninstall --system org.example.Ex200.Relay
+flatpak info --system --show-origin --show-runtime org.example.Ex200.Checklist
+flatpak run --system org.example.Ex200.Checklist
+~~~
+
+### Recette EX02-C05 · Comparer un seuil
+
+Écrire sous le compte ordinaire à partir du programme complet D03.01 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX02/check.sh
+test -r /var/lib/ex200-work/EX02/check.sh
+~~~
+
+### Recette EX02-C06 · Parcourir des valeurs
+
+Écrire sous le compte ordinaire à partir du programme complet D03.02 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX02/sum.sh
+test -r /var/lib/ex200-work/EX02/sum.sh
+~~~
+
+### Recette EX02-C07 · Préserver les arguments
+
+Écrire sous le compte ordinaire à partir du programme complet D03.03 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX02/enumerate.sh
+test -r /var/lib/ex200-work/EX02/enumerate.sh
+~~~
+
+### Recette EX02-C08 · Réutiliser une sortie système
+
+Écrire sous le compte ordinaire à partir du programme complet D03.04 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX02/lines.sh
+test -r /var/lib/ex200-work/EX02/lines.sh
+~~~
+
+### Recette EX02-C09 · Retrouver un événement
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX02-C10 · Conserver un journal
+
+Émettre le marqueur du boot initial une fois. Au second boot, relire la référence précisée par l’énoncé.
+
+~~~bash
+logger -t EX02-cycle -- 'EX02 cycle'
+journalctl --list-boots
+journalctl -b -1 -t EX02-cycle --no-pager
+~~~
+
+### Recette EX02-C11 · Service de statut
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex02-status.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex02-status.service
+sudo journalctl -b -u ex200-ex02-status.service --no-pager
+~~~
+
+### Recette EX02-C12 · Travail ponctuel
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX02-C13 · Cron récurrent
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX02-C14 · Timer systemd
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex02-report.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex02-report.timer
+sudo journalctl -b -u ex200-ex02-report.timer --no-pager
+~~~
+
+### Recette EX02-C15 · Unité de contrôle automatique
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex02-check.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex02-check.service
+sudo journalctl -b -u ex200-ex02-check.service --no-pager
+~~~
+
+### Recette EX02-C16 · Transaction depuis fichiers
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+rpm -K "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+sudo dnf --disablerepo='*' install "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+rpm -q ex200-charlie-agent ex200-charlie-common
+rpm -V ex200-charlie-agent ex200-charlie-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX02-C17 · Mise à jour signée
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+sudo dnf --disablerepo='*' --enablerepo=ex200-ex02-updates upgrade ex200-charlie-agent
+rpm -q ex200-charlie-agent ex200-charlie-common
+rpm -V ex200-charlie-agent ex200-charlie-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX02-C18 · Atelier CDN distinct
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.

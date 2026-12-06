@@ -57,7 +57,7 @@ Contrôle · Écrire /var/lib/ex200-work/EX07/check.sh. Deux arguments décimaux
 
 Lire le contrat avant d’écrire. Valider le nombre d’arguments, citer les chemins et les expansions et restituer un code 64 quand la donnée ne permet pas de répondre. Tester fichiers sans LF, doublons, espaces, égalité au seuil et erreur indépendamment du correcteur.
 
-Contrôle · Écrire /var/lib/ex200-work/EX07/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide. [Projet P10](../../../projects/P10-admin-toolkit/README.md)
+Contrôle · Écrire /var/lib/ex200-work/EX07/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un appel invalide, un fichier absent ou une erreur de commande : code 64, stdout vide. [Projet P10](../../../projects/P10-admin-toolkit/README.md)
 
 ## EX07-C10 · Arrêt et démarrage ordonnés
 
@@ -135,7 +135,7 @@ Contrôle · Observer une lecture, une écriture et un démontage contrôlé, pu
 
 Distinguer média, ascendance, signature et état monté. Corréler UUID, port, by-id et capacité, puis vérifier restauration et état initial. Demander une confirmation séparée avant toute mutation. Après changement, lire les capacités des deux couches et relire le témoin.
 
-Contrôle · Agrandir le LV work de ex200-ex07 à 1920 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex07-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. [Projet P18](../../../projects/P18-lvm/README.md)
+Contrôle · Agrandir le LV work de ex200-ex07 à 1920 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex07-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension. [Projet P18](../../../projects/P18-lvm/README.md)
 
 ## EX07-C23 · Travail ponctuel
 
@@ -171,7 +171,7 @@ Contrôle · Installer localement ex200-charlie-agent 1.0-1 et la dépendance si
 
 Interroger RPM pour comparer Name, Version et Release. Vérifier la clé et effectuer la transaction complète avec DNF depuis les seules sources approuvées. Relire les dépendances, la valeur finale et dnf history.
 
-Contrôle · Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. [Projet P07](../../../projects/P07-rpm-repository/README.md)
+Contrôle · Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex07-updates. [Projet P07](../../../projects/P07-rpm-repository/README.md)
 
 ## EX07-C29 · Atelier CDN distinct
 
@@ -201,7 +201,7 @@ Contrôle · Livrer operator07 UID 46017, shell /bin/bash et home /home/operator
 
 Éditer une règle dédiée via visudo -f. Désigner commande absolue et arguments exacts. Vérifier visudo -c et sudo -l -U COMPTE sur commande positive et négative.
 
-Contrôle · Permettre à operator07 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. [Projet P04](../../../projects/P04-users-groups/README.md)
+Contrôle · Permettre à operator07 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator07 et à cette seule règle sudo. [Projet P04](../../../projects/P04-users-groups/README.md)
 
 ## EX07-C34 · Masque de création
 
@@ -268,3 +268,339 @@ Contrôle · Le chemin /relay/probe.txt du port 18207 doit relayer exclusivement
 | EX07-C35 | D10.03 | P22 |
 | EX07-C36 | D10.05 | P23 |
 | EX07-C37 | D10.08 | P24 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX07-C01 · Trace de session
+
+La redirection du shell écrit le fichier. Relire les octets et le saut final.
+
+~~~bash
+printf '%s\n' 'EX07 session' > /var/lib/ex200-work/EX07/shell.txt
+cat -- /var/lib/ex200-work/EX07/shell.txt
+~~~
+
+### Recette EX07-C02 · Extraire les incidents
+
+Comparer le champ du niveau. Le message peut lui-même contenir ERROR.
+
+~~~bash
+awk '$2 == "ERROR"' /srv/ex200-exam-input/EX07/events.log > /var/lib/ex200-work/EX07/errors.txt
+nl -ba /var/lib/ex200-work/EX07/errors.txt
+~~~
+
+### Recette EX07-C03 · Changer de compte
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C04 · Réorganiser la livraison
+
+Confirmer l’entrée avant déplacement et vérifier le contenu après.
+
+~~~bash
+cmp -- /var/lib/ex200-work/EX07/incoming.txt /srv/ex200-exam-input/EX07/source.txt
+mv -- /var/lib/ex200-work/EX07/incoming.txt /var/lib/ex200-work/EX07/outgoing.txt
+cmp -- /var/lib/ex200-work/EX07/outgoing.txt /srv/ex200-exam-input/EX07/source.txt
+~~~
+
+### Recette EX07-C05 · Appliquer des permissions
+
+Le mode est octal. Le SGID d’un répertoire transmet le groupe. Vérifier la traversée des parents sous les deux identités.
+
+~~~bash
+touch -- /var/lib/ex200-work/EX07/access.txt
+chmod 0640 -- /var/lib/ex200-work/EX07/access.txt
+stat -c '%a %U:%G %F' -- /var/lib/ex200-work/EX07/access.txt
+~~~
+
+### Recette EX07-C06 · Activer le dépôt RPM
+
+Écrire le fragment en root après avoir comparé la clé publique. Valider le dépôt isolément et conserver les deux contrôles GPG.
+
+~~~bash
+# /etc/yum.repos.d/EX07.repo
+# [ex200-ex07]
+# name=EX07 base
+# baseurl=http://10.200.20.10/lab/rpm/base
+# enabled=1
+# gpgcheck=1
+# repo_gpgcheck=1
+# gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ex200
+sudo dnf --disablerepo='*' --enablerepo=ex200-ex07 --refresh makecache
+~~~
+
+### Recette EX07-C07 · Configurer la source Flatpak
+
+Définir ostree_key comme chemin de la clé publique approuvée. --system choisit la portée globale.
+
+~~~bash
+sudo flatpak remote-add --system --gpg-import="$ostree_key" ex200-ex07 http://10.200.20.10/lab/flatpak/v1
+ostree --repo=/var/lib/flatpak/repo remote gpg-list-keys ex200-ex07
+~~~
+
+### Recette EX07-C08 · Comparer un seuil
+
+Écrire sous le compte ordinaire à partir du programme complet D03.01 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX07/check.sh
+test -r /var/lib/ex200-work/EX07/check.sh
+~~~
+
+### Recette EX07-C09 · Réutiliser une sortie système
+
+Écrire sous le compte ordinaire à partir du programme complet D03.04 de la référence commune. Rejouer syntaxe, arité, cas limites et espaces.
+
+~~~bash
+bash -n -- /var/lib/ex200-work/EX07/lines.sh
+test -r /var/lib/ex200-work/EX07/lines.sh
+~~~
+
+### Recette EX07-C10 · Arrêt et démarrage ordonnés
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C11 · Récupération d’accès
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C12 · Modifier la priorité
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C13 · Retrouver un événement
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C14 · Service de statut
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex07-status.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex07-status.service
+sudo journalctl -b -u ex200-ex07-status.service --no-pager
+~~~
+
+### Recette EX07-C15 · Partitionner GPT
+
+Pour gpt, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX07-C16 · Retirer la partition temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C17 · Composer le groupe
+
+Pour vg, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex07
+~~~
+
+### Recette EX07-C18 · Tracer l’ajout de B2
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C19 · Montage durable
+
+Pour persist, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX07-C20 · Monter trois formats
+
+Pour filesystems, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX07-C21 · Tester le cycle de montage
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C22 · Agrandir le LV et ext4
+
+Pour grow, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex07
+~~~
+
+### Recette EX07-C23 · Travail ponctuel
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C24 · Cron récurrent
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C25 · Timer systemd
+
+Installer l’unité du modèle commun, adapter son nom et vérifier sa syntaxe. Un oneshot sans RemainAfterExit peut revenir à inactive après succès.
+
+~~~bash
+sudo systemd-analyze verify /etc/systemd/system/ex200-ex07-report.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now ex200-ex07-report.timer
+sudo journalctl -b -u ex200-ex07-report.timer --no-pager
+~~~
+
+### Recette EX07-C26 · Choisir la cible durable
+
+Vérifier le défaut avant le changement. set-default ne transforme pas la session courante.
+
+~~~bash
+sudo systemctl set-default multi-user.target
+systemctl get-default
+systemctl is-active multi-user.target
+~~~
+
+### Recette EX07-C27 · Transaction depuis fichiers
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+rpm -K "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+sudo dnf --disablerepo='*' install "$rpm_dir/ex200-charlie-agent-1.0-1.noarch.rpm" "$rpm_dir/ex200-charlie-common-1.0-1.noarch.rpm"
+rpm -q ex200-charlie-agent ex200-charlie-common
+rpm -V ex200-charlie-agent ex200-charlie-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX07-C28 · Mise à jour signée
+
+Définir rpm_dir pour les fichiers originaux. Relire l’historique pour associer source, version et identifiant à la transaction.
+
+~~~bash
+sudo dnf --disablerepo='*' --enablerepo=ex200-ex07-updates upgrade ex200-charlie-agent
+rpm -q ex200-charlie-agent ex200-charlie-common
+rpm -V ex200-charlie-agent ex200-charlie-common
+sudo dnf history list
+test -n "$transaction_id" && sudo dnf history info "$transaction_id"
+~~~
+
+### Recette EX07-C29 · Atelier CDN distinct
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX07-C30 · Profil réseau persistant
+
+Définir nic par la console. never-default interdit de créer la route par défaut et la console garde l’accès si le nouveau profil échoue.
+
+~~~bash
+nmcli con add type ethernet ifname "$nic" con-name ex200-ex07 ipv4.method manual ipv4.addresses 10.200.20.21/24 ipv4.never-default yes ipv6.method manual ipv6.addresses fd52:4853:4100:20::21/64 ipv6.never-default yes
+nmcli con up id ex200-ex07
+ip -br address
+ip -4 route
+ip -6 route
+~~~
+
+### Recette EX07-C31 · Filtrage des deux sources
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX07-C32 · Cycle d’un compte local
+
+Confirmer l’identité obsolète et ses dépendances. -m crée le home et -s choisit le shell.
+
+~~~bash
+getent passwd obsolete-07
+sudo useradd -u 46017 -m -s /bin/bash operator07
+sudo userdel obsolete-07
+getent -s files passwd operator07
+~~~
+
+### Recette EX07-C33 · Délégation ciblée
+
+Éditer seulement le fragment de séance. Vérifier toute la politique et les groupes. L’option --no-pager écarte les fonctions interactives du pager.
+
+~~~bash
+sudo visudo -f /etc/sudoers.d/ex07-operator
+# operator07 ALL=(root) /usr/bin/systemctl --no-pager status sshd.service
+sudo visudo -c
+sudo -l -U operator07
+id -Gn -- operator07
+~~~
+
+### Recette EX07-C34 · Masque de création
+
+Placer umask 027 dans la configuration de connexion qui s’applique au compte. Vérifier uniquement dans une nouvelle session.
+
+~~~bash
+umask
+probe=$(mktemp -d)
+: >"$probe/file"
+mkdir "$probe/dir"
+stat -c "%a %F" "$probe/file" "$probe/dir"
+rmdir "$probe/dir"
+rm -- "$probe/file"
+rmdir "$probe"
+~~~
+
+### Recette EX07-C35 · Accès SSH par clé
+
+Travailler depuis le pair indiqué. Vérifier la clé d’hôte ou la source de l’accès, puis consigner résultat nominal et contrôle négatif dans deux familles.
+
+~~~bash
+ip -br address
+cat /proc/sys/kernel/random/boot_id
+# Pour un transfert, comparer sha256sum sur les deux rôles.
+~~~
+
+### Recette EX07-C36 · Identifier les types
+
+Comparer règle de chemin, processus et type réel. Corriger le type durable si la règle n’existe pas et appliquer restorecon.
+
+~~~bash
+ls -Zd -- /srv/ex200-ex07-web/probe.txt
+matchpathcon /srv/ex200-ex07-web/probe.txt
+ps -eZ | grep httpd_t
+matchpathcon -V /srv/ex200-ex07-web/probe.txt
+~~~
+
+### Recette EX07-C37 · Relais inverse restreint
+
+Vérifier les associations existantes avant d’ajouter une politique et garder le mode enforcing. Comparer les requêtes positives et le refus témoin.
+
+~~~bash
+sudo setsebool -P httpd_can_network_relay on
+sudo httpd -t
+sudo systemctl reload httpd.service
+getenforce
+curl --noproxy '*' -i http://10.200.20.21:18207/relay/probe.txt
+~~~

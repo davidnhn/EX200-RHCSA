@@ -10,8 +10,8 @@
 | 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | Conception revue, qualification des médias et recettes RHEL 10 en attente |
 | 6 | P21 à P25 | Réseau double pile, SSH, firewalld et SELinux évalués depuis des pairs isolés. Incidents transversaux documentés. | Artefacts livrés pour revue, recettes RHEL 10 en attente |
 | 7 | EX01 à EX08 | Huit sujets indépendants et bilingues, 300 points chacun, quatre simulations complètes de 180 minutes, notation commune et résultats séparés par critère. | Artefacts livrés pour revue, recettes RHEL 10 en attente |
-| 8 | Audit transversal | Correspondances vérifiées, outils statiques et tests de sûreté fonctionnels, anomalies du dépôt résolues ou documentées. | Après revue indépendante du lot 7 |
-| 9 | Validation réelle sur VM RHEL 10 | Exécutions nominales et négatives, redémarrages et restaurations consignés, anomalies corrigées puis rejouées. | Prévu |
+| 8 | Audit transversal | 62 objectifs, 26 projets et 221 critères relus. Correcteur, recettes et garde-fous consolidés. | Livré pour revue indépendante |
+| 9 | Validation réelle sur VM RHEL 10 | Exécutions nominales et négatives, redémarrages et restaurations consignés, anomalies corrigées puis rejouées. | Après revue indépendante du lot 8 et disponibilité du DVD |
 
 Réaliser les contrôles disponibles dans chaque lot. Accumuler les premières preuves VM dès qu’une fonctionnalité peut être essayée. Le lot 9 rejoue les parcours sur le socle qualifié et clôt les validations restantes.
 

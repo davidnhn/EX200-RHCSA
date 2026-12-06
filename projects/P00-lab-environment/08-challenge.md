@@ -1,0 +1,3 @@
+# Challenge de qualification du socle
+
+Sur une cible d’essai dédiée, choisir une seule configuration réseau de référence. L’évaluateur livre une observation de l’hyperviseur et un relevé de l’invité. Un seul des deux peut identifier une divergence. Reconstituer le trajet d’une requête des deux familles entre les rôles autorisés, puis montrer pourquoi une destination hors segment ne possède pas de route. Utiliser les consoles et un clone approuvé pour contrôler la restauration d’un témoin, sans modifier les VDI de la formation. Garder les rôles de formation et d’examen séparés, vérifier les snapshots et consigner les décisions de refus. Voir le [corrigé du socle](solutions/solution.md) après remise.

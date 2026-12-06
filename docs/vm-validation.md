@@ -46,10 +46,11 @@ Pour `rhel10_verified`, la section `evidence` contient plateforme RHEL, version 
 
 ### Capturer et comparer les démarrages
 
-Depuis la racine du dépôt dans l’invité, créer la preuve du premier démarrage. `boot-proof.sh` compare le rôle, le lab et l’UUID du paramètre à la marque protégée et au DMI effectivement lu par root. La redirection est effectuée par le shell apprenant. Garder les fichiers dans un emplacement local privé.
+Depuis la console de l’invité qualifié, créer la preuve du premier démarrage avec la copie revue. `boot-proof.sh` compare le rôle, le lab et l’UUID du paramètre à la marque protégée et au DMI effectivement lu par root. La redirection est effectuée par le shell apprenant. Garder les fichiers dans un emplacement local privé.
 
 ```bash
-sudo bash infrastructure/scripts/boot-proof.sh "$lab_id" server01 "$dmi" >"$before_file"
+sudo /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C /usr/bin/bash \
+    /usr/local/libexec/ex200/course/infrastructure/scripts/boot-proof.sh "$lab_id" server01 "$dmi" >"$before_file"
 ```
 
 Après redémarrage, utiliser la même commande vers `"$after_file"`. Depuis le dossier du projet, invoquer le script avec les deux lignes, citées pour conserver leurs tabulations, puis les arguments du validateur.
@@ -73,6 +74,6 @@ Pour P21 à P25, conserver séparément les résultats de la cible et des vrais 
 
 ### Format minimal du rapport
 
-Pour EX01 à EX08, utiliser le contexte attesté et les trois sorties du moteur commun. Une cible exam01, les pairs transférés vers rhcsa-exam et les deux médias dédiés requièrent une recette distincte de la formation. Copier les preuves de pair hors VM. Après remise, conserver le rapport initial puis refaire les contrôles après un vrai reboot. Pour les AVC, noter boot, fenêtre, chemin et inode. [Protocole d’examen](../mock-exams/protocol.md) · [Recette des booléens](../projects/P24-selinux-web-server/tests/boolean-recipe.md)
+Pour EX01 à EX08, établir la baseline, les fenêtres de phase et les boots des trois rôles. Une cible exam01, les pairs transférés vers rhcsa-exam et les deux médias dédiés requièrent une recette distincte de la formation. Copier les preuves de pair et les rapports hors de la VM avant toute reprise. Pour les AVC, noter boot, fenêtre, chemin et inode. [Protocole d’examen](../mock-exams/protocol.md) · [Recette des booléens](../projects/P24-selinux-web-server/tests/boolean-recipe.md)
 
 Pour chaque preuve, relever date, version ou commit du dépôt, lot, projet ou examen et identifiant d’objectif. Inclure contexte de VM, commandes ou gestes effectués, statut, code retour si pertinent, extrait anonymisé, limites et résultat du contre-test. Ajouter les identifiants de boot avant et après quand la preuve porte sur la persistance. Indiquer « non exécuté » avec le motif si le matériel ou la VM manque. Conserver les preuves brutes dans un emplacement local ignoré et publier les extraits relus.

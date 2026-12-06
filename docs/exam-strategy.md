@@ -20,3 +20,12 @@ Un service qui répond localement peut rester inaccessible au pair. Une entrée 
 Chaque sujet fixe les points de critères indépendants pour un total pédagogique de 300. Le correcteur collecte l’état courant à la remise puis contrôle les critères persistants après un vrai reboot, avant toute intervention. Les exercices de démarrage explicitement demandés pendant la séance restent au chronomètre.
 
 Le rapport donne par critère l’objectif, les points, le statut et les observations. La synthèse montre les points acquis, perdus et non évalués, le score sur le total évalué et l’intervalle possible. L’objectif personnel de 270/300 s’applique après évaluation complète. Les durées restent indicatives en attente des essais RHEL 10. [Catalogue](../mock-exams/README.md) · [Protocole des deux modes](../mock-exams/protocol.md)
+
+## Checklist de séance
+
+- [ ] Version de l’énoncé, graine et contexte cohérents avec la copie approuvée.
+- [ ] Console, deux rôles de pair et snapshot disponibles. Stockage qualifié si le sujet le demande.
+- [ ] Baseline acceptée et copie externe du témoin avant mutation.
+- [ ] Preuves intermédiaires, chronomètre et observations manuelles prêts avant de commencer.
+- [ ] Remettre, figer le rapport initial puis relever le nouveau boot sans action corrective.
+- [ ] Reporter séparément le score hors ligne et l’atelier CDN. Planifier les projets à reprendre.

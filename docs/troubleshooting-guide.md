@@ -15,4 +15,4 @@
 | Un timer n’exécute rien | Prochain déclenchement et journal de l’unité appelée | Vérifier ensuite calendrier, activation et résultat du service. |
 | Une application Flatpak ne s’installe pas | Portée, origine, runtime et branche | Vérifier contenu du dépôt local et signature avant d’étudier le démarrage de l’application. |
 
-Chaque projet décrira les symptômes et les preuves initiales dans `05-troubleshooting.md`. Les analyses détaillées et les remédiations seront disponibles dans son dossier `solutions/`.
+Les chapitres `05-troubleshooting.md` donnent les symptômes à reproduire. Dans les corrigés, commencer par le contrôle qui permet d’écarter une hypothèse. Si un résultat reste NOT_TESTED, résoudre son prérequis puis rejouer depuis le rôle prévu. Si la garde est refusée, revoir l’identité et le périmètre sur la console. [Guide de démarrage](demarrage.md) · [Catalogue des projets](../projects/README.md)

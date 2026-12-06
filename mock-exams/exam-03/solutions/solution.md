@@ -87,13 +87,13 @@ Contrôle · Monter 10.200.20.10:/srv/ex200-nfs/ex03 sur /mnt/ex200-ex03-nfs en 
 
 Comparer la source réelle et la version de protocole. Pour une carte indirecte, vérifier master, racine et clé, puis déclencher depuis l’identité autorisée. Un montage hard peut rester bloqué au noyau, utiliser la console et rétablir la source.
 
-Contrôle · Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. [Projet P20](../../../projects/P20-nfs-autofs/README.md)
+Contrôle · Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes. [Projet P20](../../../projects/P20-nfs-autofs/README.md)
 
 ## EX03-C15 · Agrandir le LV et ext4
 
 Distinguer média, ascendance, signature et état monté. Corréler UUID, port, by-id et capacité, puis vérifier restauration et état initial. Demander une confirmation séparée avant toute mutation. Après changement, lire les capacités des deux couches et relire le témoin.
 
-Contrôle · Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. [Projet P18](../../../projects/P18-lvm/README.md)
+Contrôle · Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension. [Projet P18](../../../projects/P18-lvm/README.md)
 
 ## EX03-C16 · Rétablir l’accès d’équipe
 
@@ -128,3 +128,160 @@ Contrôle · Un membre doit pouvoir écrire dans shared et un compte étranger d
 | EX03-C15 | D06.04 | P18 |
 | EX03-C16 | D06.05 | P05 |
 | EX03-C17 | D06.05 | P05 |
+
+## Mise en œuvre et contrôles
+
+Les exemples partent de la VM et du snapshot du sujet. Exécuter les tâches utilisateur sous le compte ordinaire. Le prévol de stockage précède toute mutation. Renseigner les variables du sujet depuis les données et consoles approuvées.
+
+[Programmes Bash, unités et opérations de stockage détaillés](../../solution-reference.md)
+
+### Recette EX03-C01 · Partitionner GPT
+
+Pour gpt, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX03-C02 · Retirer la partition temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX03-C03 · Gérer les PV
+
+Pour pv, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX03-C04 · Créer et retirer un PV temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX03-C05 · Composer le groupe
+
+Pour vg, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex03
+~~~
+
+### Recette EX03-C06 · Tracer l’ajout de B2
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX03-C07 · Gérer les LV
+
+Pour lv, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex03
+~~~
+
+### Recette EX03-C08 · Créer et retirer un LV temporaire
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX03-C09 · Montage durable
+
+Pour persist, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX03-C10 · Ajout non destructif et swap
+
+Pour swap, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX03-C11 · Monter trois formats
+
+Pour filesystems, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+findmnt --verify
+~~~
+
+### Recette EX03-C12 · Tester le cycle de montage
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.
+
+### Recette EX03-C13 · Accéder à un export NFS
+
+Ajouter la ligne à fstab. _netdev ordonne le montage après le réseau. Confirmer le point précis avant et après reboot.
+
+~~~bash
+# 10.200.20.10:/srv/ex200-nfs/ex03 /mnt/ex200-ex03-nfs nfs vers=4.2,hard,nodev,nosuid,_netdev 0 0
+sudo findmnt --verify
+sudo systemctl daemon-reload
+sudo mount -- /mnt/ex200-ex03-nfs
+cat -- /mnt/ex200-ex03-nfs/witness.txt
+~~~
+
+### Recette EX03-C14 · Automonter l’export
+
+Installer les deux cartes en root:root, 0644. Observer sans parcourir le répertoire, puis lire, attendre l’expiration et relire.
+
+~~~bash
+# /etc/auto.master.d/ex03.autofs
+# /mnt/ex200-ex03-auto /etc/auto.ex03 --timeout=30
+# /etc/auto.ex03
+# share -fstype=nfs,vers=4.2,hard,nodev,nosuid 10.200.20.10:/srv/ex200-nfs/ex03
+sudo systemctl enable --now autofs.service
+sudo systemctl reload autofs.service
+findmnt -t nfs,nfs4
+cat -- /mnt/ex200-ex03-auto/share/witness.txt
+# Fermer les accès, attendre la disparition dans findmnt et répéter la lecture.
+~~~
+
+### Recette EX03-C15 · Agrandir le LV et ext4
+
+Pour grow, appliquer le plan du sujet et la recette stockage de la référence. Définir A, B et les partitions depuis les seuls chemins approuvés. Relire identités et témoins avant la mutation.
+
+~~~bash
+sudo lsblk -o NAME,TYPE,SIZE,FSTYPE,PARTUUID,UUID,MOUNTPOINTS -- "$A" "$B"
+sudo pvs -o pv_name,pv_uuid,vg_name,vg_uuid
+sudo vgs -o vg_name,vg_uuid,pv_count,vg_free
+sudo lvs -o lv_name,lv_uuid,lv_size,devices ex200-ex03
+~~~
+
+### Recette EX03-C16 · Rétablir l’accès d’équipe
+
+Le mode est octal. Le SGID d’un répertoire transmet le groupe. Vérifier la traversée des parents sous les deux identités.
+
+~~~bash
+install -d -m 2770 -- /var/lib/ex200-work/EX03/shared
+sudo chgrp -- 46103 /var/lib/ex200-work/EX03/shared
+chmod 2770 -- /var/lib/ex200-work/EX03/shared
+stat -c '%a %U:%G %F' -- /var/lib/ex200-work/EX03/shared
+~~~
+
+### Recette EX03-C17 · Confirmer l’accès effectif
+
+Consigner le geste en cours d’exercice avec le rôle, l’heure, le boot et le témoin. Rejouer le contre-exemple du scénario.

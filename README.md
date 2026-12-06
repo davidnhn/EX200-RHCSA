@@ -2,7 +2,7 @@
 
 Parcours francophone d’administration système pour un profil DevOps ou réseau. Le programme prévoit un projet de mise en place, 25 projets pratiques et huit examens blancs. Les exercices partent de situations de travail et vérifient les résultats sur des VM RHEL 10, y compris après redémarrage quand la tâche exige de la persistance.
 
-**État du dépôt.** Les 62 objectifs disposent d’exercices et sont couverts par les quatre simulations complètes. Huit examens blancs bilingues et leur correcteur commun sont disponibles. La qualification des VM et des médias, les mesures post-reboot et l’atelier CDN restent en attente. [Rapport du lot 7](reports/lot-07.md)
+**État du dépôt.** L’audit du lot 8 couvre les 62 objectifs, les 26 projets et les 221 critères des huit examens. La qualification des VM et des médias, les mesures post-reboot et l’atelier CDN restent en attente. [Démarrer le parcours](docs/demarrage.md) · [Rapport du lot 8](reports/lot-08.md)
 
 ## Préparer le laboratoire
 
