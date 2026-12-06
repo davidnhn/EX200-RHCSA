@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "mode": "exam",
+  "profile": "rhcsa-exam",
+  "role": "exam01",
+  "lab_id": null,
+  "exam": "EX01",
+  "attempt": null,
+  "seed": null,
+  "policy": "exam",
+  "target": {
+    "ipv4": "10.200.20.21/24",
+    "ipv6": "fd52:4853:4100:20::21/64",
+    "interface": null,
+    "mac": null,
+    "dmi": null,
+    "snapshot": {
+      "name": "Cible à qualifier",
+      "uuid": null,
+      "verified": false
+    }
+  },
+  "peers": {
+    "infra01": {
+      "ipv4": "10.200.20.10/24",
+      "ipv6": "fd52:4853:4100:20::10/64",
+      "interface": null,
+      "mac": null,
+      "dmi": null,
+      "snapshot": {
+        "name": "Services du segment à qualifier",
+        "uuid": null,
+        "verified": false
+      }
+    },
+    "server02": {
+      "ipv4": "10.200.20.12/24",
+      "ipv6": "fd52:4853:4100:20::12/64",
+      "interface": null,
+      "mac": null,
+      "dmi": null,
+      "snapshot": {
+        "name": "Pair à qualifier",
+        "uuid": null,
+        "verified": false
+      }
+    }
+  },
+  "storage": null,
+  "rpm_fingerprint": null,
+  "flatpak_fingerprint": null
+}

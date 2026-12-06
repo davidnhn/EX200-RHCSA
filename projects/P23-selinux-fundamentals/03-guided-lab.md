@@ -13,7 +13,7 @@ curl --noproxy '*' -sS -o /dev/null -w '%{http_code}\n' --max-time 4 "$url"
 sudo ausearch --start boot -m AVC -i
 ```
 
-Définir witness au chemin exact du jeu. Relever la réponse 403 et l’AVC, puis utiliser le validateur --denied. Pour observer le contraste de politique, confirmer le snapshot, la console et le réseau isolé, puis lancer un court test local avec retour automatique à enforcing :
+Définir witness au chemin exact du jeu. Avant la requête, relever le boot avec `cat /proc/sys/kernel/random/boot_id` et le début avec `date +%s`. Relever la réponse 403 et l’AVC, puis exécuter `validate.sh LAB_ID UUID_DMI guided --denied BOOT_ID EPOCH_DEBUT` dans les 180 secondes. Conserver l’inode, le chemin complet, le domaine source, le type cible et le numéro d’événement. Pour observer le contraste de politique, confirmer le snapshot, la console et le réseau isolé, puis lancer un court test local avec retour automatique à enforcing.
 
 ```bash
 sudo bash -c 'set -e; trap "/usr/sbin/setenforce 1" EXIT; /usr/sbin/setenforce 0; /usr/sbin/getenforce; /usr/bin/curl --noproxy "*" --max-time 4 --fail "$1"' bash "$url"

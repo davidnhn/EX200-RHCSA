@@ -20,8 +20,8 @@ objectives:
     incidents: [P23-I01, P23-I02]
     assertions: [P23-A01, P23-A02]
     tests:
-      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
-      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
     manual: [P23-M01, P23-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P23-I01, P23-I02]
     assertions: [P23-A03, P23-A04, P23-A08]
     tests:
-      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
-      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
     manual: [P23-M01, P23-M02]
     solution: solutions/solution.md
     persistent: true
@@ -50,8 +50,8 @@ objectives:
     incidents: [P23-I01, P23-I02]
     assertions: [P23-A05, P23-A06, P23-A07, P23-A08]
     tests:
-      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
-      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot07.bats#T-EXAM-AVC']
     manual: [P23-M01, P23-M02]
     solution: solutions/solution.md
     persistent: true

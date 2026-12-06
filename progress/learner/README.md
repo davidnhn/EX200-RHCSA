@@ -1,5 +1,7 @@
 # Suivi personnel RHCSA
 
+Pour chaque examen, copier [attempts.example.csv](attempts.example.csv) en `attempts.local.csv` et [summary.example.md](summary.example.md) en `summary.local.md`. Relever la version du sujet, la graine, le temps réel, l’aide, les erreurs, le résultat après reboot et les projets à reprendre. Laisser le score sur 300 vide lorsque des points restent non évalués. Ces relevés locaux sont ignorés par Git. [Examens](../../mock-exams/README.md)
+
 Copier [objectives.example.csv](objectives.example.csv) en `objectives.local.csv`. Les fichiers `*.local.csv` sont ignorés par Git. Une ligne correspond à chaque objectif du registre public. Ce suivi décrit votre pratique individuelle, distincte de l’état du dépôt.
 
 | Champ | Valeurs suggérées |

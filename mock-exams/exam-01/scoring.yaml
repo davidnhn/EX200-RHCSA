@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "exam": "EX01",
+  "total": 300,
+  "criteria": [
+    {
+      "id": "EX01-C01",
+      "objective": "D01.01",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "shell.txt",
+        "text": "EX01 session\n"
+      },
+      "description": "Trace de session",
+      "description_en": "Shell session",
+      "desired": "Dans /var/lib/ex200-work/EX01, créer shell.txt contenant une seule ligne « EX01 session ». Le fichier se termine par un saut de ligne.",
+      "desired_en": "In /var/lib/ex200-work/EX01, create shell.txt with one line, “EX01 session”, ending with a newline.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C02",
+      "objective": "D01.02",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "redirected.txt",
+        "text": "EX01 · registre Atlas\n"
+      },
+      "description": "Capturer un flux",
+      "description_en": "Capture output",
+      "desired": "Enregistrer la sortie standard correspondant au contenu intégral de /srv/ex200-exam-input/EX01/source.txt dans /var/lib/ex200-work/EX01/redirected.txt. Préserver les octets et laisser la source en place.",
+      "desired_en": "Save standard output containing all of /srv/ex200-exam-input/EX01/source.txt to /var/lib/ex200-work/EX01/redirected.txt. Preserve the bytes and keep the source.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C03",
+      "objective": "D01.03",
+      "method": "local",
+      "probe": "text_report",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "errors.txt"
+      },
+      "description": "Extraire les incidents",
+      "description_en": "Extract incidents",
+      "desired": "Écrire dans /var/lib/ex200-work/EX01/errors.txt les lignes de /srv/ex200-exam-input/EX01/events.log dont le niveau est ERROR, dans l’ordre et sans modification. Les champs sont séparés par un espace.",
+      "desired_en": "Write the lines from /srv/ex200-exam-input/EX01/events.log whose level is ERROR to /var/lib/ex200-work/EX01/errors.txt, in order and without changing them. Fields are separated by a space.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C04",
+      "objective": "D01.04",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Session distante",
+      "description_en": "Remote session",
+      "desired": "Ouvrir une vraie session depuis server02 vers exam01 avec le compte exam-candidate. Confirmer l’empreinte hôte sur la console avant l’accès. Présenter le nom et l’UID obtenus.",
+      "desired_en": "Open a real session from server02 to exam01 as exam-candidate. Confirm the host fingerprint at the console before connecting. Show the resulting name and UID.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C05",
+      "objective": "D01.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Changer de compte",
+      "description_en": "Switch user",
+      "desired": "Depuis la console multi-utilisateur, passer au compte operator01 dans une session de ce compte et montrer l’UID, le groupe principal et le dossier personnel utilisés. L’observateur consigne le passage. Effectuer ce passage après la création du compte demandée par la tâche Identités.",
+      "desired_en": "At the multi-user console, switch into a session as operator01 and show its UID, primary group and home directory. The observer records the switch. Perform this after creating the account required by the identities task.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C06",
+      "objective": "D01.06",
+      "method": "local",
+      "probe": "archive",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "backup.tar.gz",
+        "compression": "gz"
+      },
+      "description": "Transmettre une archive",
+      "description_en": "Package files",
+      "desired": "Créer /var/lib/ex200-work/EX01/backup.tar.gz en compression gzip. L’archive contient exactement source.txt et events.log de /srv/ex200-exam-input/EX01, par leur nom simple et avec leurs octets intacts.",
+      "desired_en": "Create /var/lib/ex200-work/EX01/backup.tar.gz using gzip compression. Include exactly source.txt and events.log from /srv/ex200-exam-input/EX01, as plain member names with their bytes intact.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C07",
+      "objective": "D01.07",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "notice.txt",
+        "text": "EX01 admissible\n"
+      },
+      "description": "Éditer un fichier",
+      "description_en": "Edit a text file",
+      "desired": "Créer /var/lib/ex200-work/EX01/notice.txt avec la ligne « EX01 admissible » et un saut de ligne final.",
+      "desired_en": "Create /var/lib/ex200-work/EX01/notice.txt with the line “EX01 admissible” and its final newline.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C08",
+      "objective": "D01.08",
+      "method": "local",
+      "probe": "layout",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "outgoing.txt",
+        "absent": "incoming.txt",
+        "text": "EX01 · registre Atlas\n"
+      },
+      "description": "Réorganiser la livraison",
+      "description_en": "Organize files",
+      "desired": "Déplacer /var/lib/ex200-work/EX01/incoming.txt vers /var/lib/ex200-work/EX01/outgoing.txt, sans écraser d’autres données ni changer son contenu. Le chemin de départ doit disparaître.",
+      "desired_en": "Move /var/lib/ex200-work/EX01/incoming.txt to /var/lib/ex200-work/EX01/outgoing.txt without overwriting other data or changing the contents. The original path must disappear.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C09",
+      "objective": "D01.09",
+      "method": "local",
+      "probe": "links",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "links-source.txt",
+        "hard": "links-hard",
+        "symbolic": "links-symbolic"
+      },
+      "description": "Créer les liens",
+      "description_en": "Create links",
+      "desired": "Dans /var/lib/ex200-work/EX01, conserver links-source.txt. Créer links-hard comme lien physique vers ce fichier et links-symbolic comme lien symbolique relatif ciblant exactement links-source.txt.",
+      "desired_en": "In /var/lib/ex200-work/EX01, retain links-source.txt. Create links-hard as its hard link and links-symbolic as a relative symbolic link whose target is exactly links-source.txt.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C10",
+      "objective": "D01.10",
+      "method": "local",
+      "probe": "permissions",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "access.txt",
+        "mode": "0640"
+      },
+      "description": "Appliquer des permissions",
+      "description_en": "Set standard permissions",
+      "desired": "Rendre /var/lib/ex200-work/EX01/access.txt lisible et inscriptible par son propriétaire, lisible par son groupe et inaccessible aux autres. Le mode final du fichier est 0640.",
+      "desired_en": "Make /var/lib/ex200-work/EX01/access.txt readable and writable by its owner, readable by its group and inaccessible to others. Its final mode is 0640.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C11",
+      "objective": "D01.11",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Consulter la documentation locale",
+      "description_en": "Use system documentation",
+      "desired": "Retrouver hors ligne une référence pertinente dans man, info et /usr/share/doc. Expliquer une option de vérification de fichier et démontrer son effet dans la séance.",
+      "desired_en": "Find an applicable offline reference in man, info and /usr/share/doc. Explain a file verification option and demonstrate its effect during the session.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C12",
+      "objective": "D04.10",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Transférer sur le pair",
+      "description_en": "Transfer to the peer",
+      "desired": "Depuis exam01, transférer /srv/ex200-exam-input/EX01/source.txt vers le compte apprenant sur server02 sous le nom EX01-received.txt. Confirmer l’empreinte SSH indépendamment et obtenir sur le pair le même SHA-256 que l’original.",
+      "desired_en": "Transfer /srv/ex200-exam-input/EX01/source.txt from exam01 to the learner account on server02 as EX01-received.txt. Confirm the SSH fingerprint independently and obtain the same SHA-256 on the peer.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C13",
+      "objective": "D06.05",
+      "method": "local",
+      "probe": "permissions",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "shared",
+        "mode": "2770",
+        "kind": "dir",
+        "gid": 46101
+      },
+      "description": "Rétablir l’accès d’équipe",
+      "description_en": "Restore team access",
+      "desired": "Sous /var/lib/ex200-work/EX01, obtenir shared comme répertoire de groupe atelier01 (GID 46101) avec mode 2770. Un membre doit pouvoir écrire, un compte étranger doit être refusé.",
+      "desired_en": "In /var/lib/ex200-work/EX01, make shared a directory of group atelier01 (GID 46101) with mode 2770. A member must have write access and an unrelated account must be denied.",
+      "points": 16
+    },
+    {
+      "objective": "D06.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Confirmer l’accès effectif",
+      "description_en": "Verify effective access",
+      "desired": "Un membre doit pouvoir écrire dans shared et un compte étranger doit être refusé.",
+      "desired_en": "A member must be able to write in shared and an unrelated account must be denied.",
+      "id": "EX01-C14",
+      "points": 16
+    },
+    {
+      "id": "EX01-C15",
+      "objective": "D09.01",
+      "method": "local",
+      "probe": "account",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator01",
+        "uid": "46011",
+        "absent": "obsolete-01"
+      },
+      "description": "Cycle d’un compte local",
+      "description_en": "Local account lifecycle",
+      "desired": "Livrer operator01 UID 46011, shell /bin/bash et home /home/operator01. Retirer obsolete-01 et préserver les autres comptes.",
+      "desired_en": "Deliver operator01, UID 46011, with /bin/bash and home /home/operator01. Remove obsolete-01 and preserve all other accounts.",
+      "points": 16
+    },
+    {
+      "id": "EX01-C16",
+      "objective": "D09.02",
+      "method": "local",
+      "probe": "aging",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator01"
+      },
+      "description": "Vieillissement de mot de passe",
+      "description_en": "Password aging",
+      "desired": "Sous le compte operator01, configurer un mot de passe de séance actif, minimum 1 jour, maximum 60 et avertissement 7. Le secret reste privé.",
+      "desired_en": "Configure an active lab password for operator01, with minimum 1 day, maximum 60 and 7 days warning. Keep the password private.",
+      "points": 15
+    },
+    {
+      "id": "EX01-C17",
+      "objective": "D09.03",
+      "method": "local",
+      "probe": "group",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "atelier01",
+        "member": "operator01",
+        "gid": 46101
+      },
+      "description": "Groupe d’équipe",
+      "description_en": "Team group",
+      "desired": "Livrer atelier01 de GID 46101, avec operator01 comme seul membre supplémentaire déclaré de ce groupe local. Préserver les autres groupes.",
+      "desired_en": "Deliver atelier01, GID 46101, with operator01 as its only declared supplementary member. Preserve all other groups.",
+      "points": 15
+    },
+    {
+      "id": "EX01-C18",
+      "objective": "D09.04",
+      "method": "local",
+      "probe": "sudo_rules",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator01",
+        "unit": "sshd.service"
+      },
+      "description": "Délégation ciblée",
+      "description_en": "Bounded delegation",
+      "desired": "Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.",
+      "desired_en": "Allow operator01 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.",
+      "points": 15
+    },
+    {
+      "id": "EX01-C19",
+      "objective": "D10.02",
+      "method": "local",
+      "probe": "umask",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "value": "0027"
+      },
+      "description": "Masque de création",
+      "description_en": "Creation mask",
+      "desired": "Dans une nouvelle session de connexion exam-candidate, le masque par défaut est 0027. Vérifier l’effet sur un nouveau fichier et un nouveau répertoire sans toucher aux modes existants.",
+      "desired_en": "In a new exam-candidate login session, the default umask is 0027. Verify it on a newly created file and directory without changing existing permissions.",
+      "points": 15
+    }
+  ]
+}

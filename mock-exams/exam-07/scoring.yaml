@@ -1,0 +1,865 @@
+{
+  "schema": 1,
+  "exam": "EX07",
+  "total": 300,
+  "criteria": [
+    {
+      "id": "EX07-C01",
+      "objective": "D01.01",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "shell.txt",
+        "text": "EX07 session\n"
+      },
+      "description": "Trace de session",
+      "description_en": "Shell session",
+      "desired": "Dans /var/lib/ex200-work/EX07, créer shell.txt contenant une seule ligne « EX07 session ». Le fichier se termine par un saut de ligne.",
+      "desired_en": "In /var/lib/ex200-work/EX07, create shell.txt with one line, “EX07 session”, ending with a newline.",
+      "points": 9
+    },
+    {
+      "id": "EX07-C02",
+      "objective": "D01.03",
+      "method": "local",
+      "probe": "text_report",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "errors.txt"
+      },
+      "description": "Extraire les incidents",
+      "description_en": "Extract incidents",
+      "desired": "Écrire dans /var/lib/ex200-work/EX07/errors.txt les lignes de /srv/ex200-exam-input/EX07/events.log dont le niveau est ERROR, dans l’ordre et sans modification. Les champs sont séparés par un espace.",
+      "desired_en": "Write the lines from /srv/ex200-exam-input/EX07/events.log whose level is ERROR to /var/lib/ex200-work/EX07/errors.txt, in order and without changing them. Fields are separated by a space.",
+      "points": 9
+    },
+    {
+      "id": "EX07-C03",
+      "objective": "D01.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Changer de compte",
+      "description_en": "Switch user",
+      "desired": "Depuis la console multi-utilisateur, passer au compte operator07 dans une session de ce compte et montrer l’UID, le groupe principal et le dossier personnel utilisés. L’observateur consigne le passage. Effectuer ce passage après la création du compte demandée par la tâche Identités.",
+      "desired_en": "At the multi-user console, switch into a session as operator07 and show its UID, primary group and home directory. The observer records the switch. Perform this after creating the account required by the identities task.",
+      "points": 9
+    },
+    {
+      "id": "EX07-C04",
+      "objective": "D01.08",
+      "method": "local",
+      "probe": "layout",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "outgoing.txt",
+        "absent": "incoming.txt",
+        "text": "EX07 · registre Reprise de la plateforme Cuivre\n"
+      },
+      "description": "Réorganiser la livraison",
+      "description_en": "Organize files",
+      "desired": "Déplacer /var/lib/ex200-work/EX07/incoming.txt vers /var/lib/ex200-work/EX07/outgoing.txt, sans écraser d’autres données ni changer son contenu. Le chemin de départ doit disparaître.",
+      "desired_en": "Move /var/lib/ex200-work/EX07/incoming.txt to /var/lib/ex200-work/EX07/outgoing.txt without overwriting other data or changing the contents. The original path must disappear.",
+      "points": 9
+    },
+    {
+      "id": "EX07-C05",
+      "objective": "D01.10",
+      "method": "local",
+      "probe": "permissions",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "access.txt",
+        "mode": "0640"
+      },
+      "description": "Appliquer des permissions",
+      "description_en": "Set standard permissions",
+      "desired": "Rendre /var/lib/ex200-work/EX07/access.txt lisible et inscriptible par son propriétaire, lisible par son groupe et inaccessible aux autres. Le mode final du fichier est 0640.",
+      "desired_en": "Make /var/lib/ex200-work/EX07/access.txt readable and writable by its owner, readable by its group and inaccessible to others. Its final mode is 0640.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C06",
+      "objective": "D02.01",
+      "method": "local",
+      "probe": "repo",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "file": "EX07.repo",
+        "name": "ex200-ex07",
+        "key": "file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ex200"
+      },
+      "description": "Activer le dépôt RPM",
+      "description_en": "Configure an RPM repository",
+      "desired": "Configurer ex200-ex07 dans /etc/yum.repos.d/EX07.repo, activé, URI http://10.200.20.10/lab/rpm/base, clé /etc/pki/rpm-gpg/RPM-GPG-KEY-ex200 vérifiée. Le paquet et les métadonnées doivent rester soumis aux signatures.",
+      "desired_en": "Configure enabled ex200-ex07 in /etc/yum.repos.d/EX07.repo at http://10.200.20.10/lab/rpm/base, using the approved /etc/pki/rpm-gpg/RPM-GPG-KEY-ex200 key. Require signatures on both packages and metadata.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C07",
+      "objective": "D02.03",
+      "method": "local",
+      "probe": "flatpak_remote",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "remote": "ex200-ex07"
+      },
+      "description": "Configurer la source Flatpak",
+      "description_en": "Configure the Flatpak source",
+      "desired": "Rendre le remote système ex200-ex07 accessible sur http://10.200.20.10/lab/flatpak/v1. Il doit utiliser uniquement la clé approuvée de l’exercice et garder la vérification des signatures.",
+      "desired_en": "Make the system remote ex200-ex07 available from http://10.200.20.10/lab/flatpak/v1. It must use only the lab’s approved key and keep signature checking enabled.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C08",
+      "objective": "D03.01",
+      "method": "local",
+      "probe": "script_case",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "check.sh",
+        "objective": "D03.01"
+      },
+      "description": "Comparer un seuil",
+      "description_en": "Check a threshold",
+      "desired": "Écrire /var/lib/ex200-work/EX07/check.sh. Deux arguments décimaux non négatifs, mesure puis seuil. Écrire OK si la mesure atteint le seuil, LOW sinon, sur une ligne. Pour un appel invalide, code 64 et aucune sortie standard.",
+      "desired_en": "Write /var/lib/ex200-work/EX07/check.sh. Take two nonnegative decimal arguments, measurement then threshold. Print OK when the threshold is met, otherwise LOW, on one line. Invalid calls return 64 with no standard output.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C09",
+      "objective": "D03.04",
+      "method": "local",
+      "probe": "script_case",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "lines.sh",
+        "objective": "D03.04"
+      },
+      "description": "Réutiliser une sortie système",
+      "description_en": "Use command output",
+      "desired": "Écrire /var/lib/ex200-work/EX07/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide.",
+      "desired_en": "Write /var/lib/ex200-work/EX07/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For a missing file or command failure, return 64 with empty stdout.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C10",
+      "objective": "D04.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Arrêt et démarrage ordonnés",
+      "description_en": "Clean shutdown and boot",
+      "desired": "En console, arrêter normalement exam01, constater l’arrêt côté VirtualBox, puis redémarrer. Relever les identités et démontrer deux boots distincts. Observer les activités transitoires avant cet arrêt.",
+      "desired_en": "Use the console to shut down exam01 normally, confirm power-off in VirtualBox, then start it. Record the identities and show two distinct boots. Observe transient activities before the shutdown.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C11",
+      "objective": "D04.03",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Récupération d’accès",
+      "description_en": "Recover access",
+      "desired": "Sur un clone jetable et autorisé d’exam01, distinct de la tentative, regagner l’accès au compte fictif assigné par la console. Démontrer l’accès normal et SELinux enforcing après reprise, puis restaurer le clone.",
+      "desired_en": "On an authorized disposable clone of exam01 separate from the attempt, recover the assigned fictitious account at the console. Demonstrate normal access and SELinux enforcing after recovery, then restore the clone.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C12",
+      "objective": "D04.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Modifier la priorité",
+      "description_en": "Adjust scheduling priority",
+      "desired": "Porter le NI du worker CPU de la séance à 12 avant de l’arrêter. Relever l’identité du worker et la valeur effective pendant son exécution.",
+      "desired_en": "Set the session CPU worker’s nice value to 12 before stopping it. Record the worker identity and effective value while it is running.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C13",
+      "objective": "D04.07",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Retrouver un événement",
+      "description_en": "Locate a log event",
+      "desired": "Retrouver le message « EX07 diagnostic » de l’identifiant EX07-diag dans le boot courant. Montrer la priorité et l’horodatage au correcteur.",
+      "desired_en": "Locate “EX07 diagnostic” from identifier EX07-diag in the current boot. Show its priority and timestamp to the grader.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C14",
+      "objective": "D04.09",
+      "method": "local",
+      "probe": "service",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "unit": "ex200-ex07-status.service",
+        "marker": "EX07 status",
+        "port": 18407
+      },
+      "description": "Service de statut",
+      "description_en": "Network status service",
+      "desired": "Rendre ex200-ex07-status.service actif et joignable sur le port TCP 18407 d’exam01. GET /status.txt renvoie « EX07 status » suivi d’un saut de ligne. Démontrer un arrêt puis un démarrage observables.",
+      "desired_en": "Make ex200-ex07-status.service active and reachable on exam01 TCP port 18407. GET /status.txt returns “EX07 status” with a newline. Demonstrate an observable stop and start.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C15",
+      "objective": "D05.01",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "gpt",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            960
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            416
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1152
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            480
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex07-keep",
+          "exchange": "/mnt/ex200-ex07-exchange",
+          "data": "/mnt/ex200-ex07-data",
+          "lv": "/mnt/ex200-ex07-lv",
+          "nfs": "/mnt/ex200-ex07-nfs",
+          "auto": "/mnt/ex200-ex07-auto"
+        },
+        "group": "ex200-ex07",
+        "lv_mib": 1920
+      },
+      "description": "Partitionner GPT",
+      "description_en": "Partition GPT disks",
+      "desired": "Sur les deux VDI qualifiés seulement, livrer les partitions GPT numérotées du plan de stockage. Vérifier type et alignement au Mio.",
+      "desired_en": "On the two qualified VDI media only, deliver the numbered GPT partitions in the storage plan. Verify types and MiB alignment.",
+      "points": 8
+    },
+    {
+      "objective": "D05.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Retirer la partition temporaire",
+      "description_en": "Remove the temporary partition",
+      "desired": "Retirer une entrée temporaire vide de la séance et garder la preuve de son absence.",
+      "desired_en": "Remove an empty temporary partition from the session and record its absence.",
+      "id": "EX07-C16",
+      "points": 8
+    },
+    {
+      "id": "EX07-C17",
+      "objective": "D05.03",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "vg",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            960
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            416
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1152
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            480
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex07-keep",
+          "exchange": "/mnt/ex200-ex07-exchange",
+          "data": "/mnt/ex200-ex07-data",
+          "lv": "/mnt/ex200-ex07-lv",
+          "nfs": "/mnt/ex200-ex07-nfs",
+          "auto": "/mnt/ex200-ex07-auto"
+        },
+        "group": "ex200-ex07",
+        "lv_mib": 1920
+      },
+      "description": "Composer le groupe",
+      "description_en": "Build the volume group",
+      "desired": "Le groupe ex200-ex07 contient exactement B1 et B2, tous deux inventoriés. Vérifier le groupe après reboot.",
+      "desired_en": "Group ex200-ex07 contains exactly the inventoried B1 and B2. Verify the group after reboot.",
+      "points": 8
+    },
+    {
+      "objective": "D05.03",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Tracer l’ajout de B2",
+      "description_en": "Record addition of B2",
+      "desired": "Relever l’identité de B1 et B2 avant et après l’ajout de B2, ainsi que l’identité stable du groupe.",
+      "desired_en": "Record B1 and B2 identities before and after B2 is added and the stable group identity.",
+      "id": "EX07-C18",
+      "points": 8
+    },
+    {
+      "id": "EX07-C19",
+      "objective": "D05.05",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "persist",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            960
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            416
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1152
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            480
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex07-keep",
+          "exchange": "/mnt/ex200-ex07-exchange",
+          "data": "/mnt/ex200-ex07-data",
+          "lv": "/mnt/ex200-ex07-lv",
+          "nfs": "/mnt/ex200-ex07-nfs",
+          "auto": "/mnt/ex200-ex07-auto"
+        },
+        "group": "ex200-ex07",
+        "lv_mib": 1920
+      },
+      "description": "Montage durable",
+      "description_en": "Persistent local mount",
+      "desired": "Monter le FS ext4 d’A1 par son UUID de FS sur /mnt/ex200-ex07-keep avec nodev,nosuid. Préserver les autres entrées fstab et établir ce montage sans intervention après reboot.",
+      "desired_en": "Mount the ext4 filesystem on A1 by its filesystem UUID at /mnt/ex200-ex07-keep with nodev,nosuid. Preserve other fstab entries and establish this mount automatically after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C20",
+      "objective": "D06.01",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "kind": "filesystems",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            960
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            416
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1152
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            480
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex07-keep",
+          "exchange": "/mnt/ex200-ex07-exchange",
+          "data": "/mnt/ex200-ex07-data",
+          "lv": "/mnt/ex200-ex07-lv",
+          "nfs": "/mnt/ex200-ex07-nfs",
+          "auto": "/mnt/ex200-ex07-auto"
+        },
+        "group": "ex200-ex07",
+        "lv_mib": 1920
+      },
+      "description": "Monter trois formats",
+      "description_en": "Use three filesystem types",
+      "desired": "Livrer A2 VFAT, A1 ext4 et A3 XFS. Utiliser les points /mnt/ex200-ex07-exchange, /mnt/ex200-ex07-keep et /mnt/ex200-ex07-data avec rw,nodev,nosuid.",
+      "desired_en": "Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex07-exchange, /mnt/ex200-ex07-keep and /mnt/ex200-ex07-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.",
+      "points": 8
+    },
+    {
+      "objective": "D06.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Tester le cycle de montage",
+      "description_en": "Test the mount lifecycle",
+      "desired": "Observer une lecture, une écriture et un démontage contrôlé, puis remettre les montages de recette.",
+      "desired_en": "Observe a read, write and controlled unmount, then restore the acceptance mounts.",
+      "id": "EX07-C21",
+      "points": 8
+    },
+    {
+      "id": "EX07-C22",
+      "objective": "D06.04",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "grow",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            960
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            416
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1152
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            480
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex07-keep",
+          "exchange": "/mnt/ex200-ex07-exchange",
+          "data": "/mnt/ex200-ex07-data",
+          "lv": "/mnt/ex200-ex07-lv",
+          "nfs": "/mnt/ex200-ex07-nfs",
+          "auto": "/mnt/ex200-ex07-auto"
+        },
+        "group": "ex200-ex07",
+        "lv_mib": 1920
+      },
+      "description": "Agrandir le LV et ext4",
+      "description_en": "Grow the LV and ext4",
+      "desired": "Agrandir le LV work de ex200-ex07 à 1920 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex07-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.",
+      "desired_en": "Extend work LV in ex200-ex07 to 1920 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex07-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C23",
+      "objective": "D07.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Travail ponctuel",
+      "description_en": "One-time job",
+      "desired": "Planifier sous exam-candidate une seule écriture dans /var/lib/ex200-work/EX07/at.txt avec la ligne « EX07 at ». Présenter l’ID dans la file avant l’échéance puis l’événement réel après consommation.",
+      "desired_en": "Schedule one write as exam-candidate to /var/lib/ex200-work/EX07/at.txt containing “EX07 at”. Show the queue ID before its due time and the actual event after it runs.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C24",
+      "objective": "D07.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Cron récurrent",
+      "description_en": "Recurring cron job",
+      "desired": "Mettre en place sous exam-candidate une tâche cron toutes les minutes écrivant « EX07 cron » dans /var/lib/ex200-work/EX07/cron.txt. Corréler crontab, journal du lanceur et deux occurrences. Observer au boot suivant.",
+      "desired_en": "Schedule a once-per-minute cron job as exam-candidate that writes “EX07 cron” to /var/lib/ex200-work/EX07/cron.txt. Correlate the crontab, launcher journal and two occurrences. Observe it after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C25",
+      "objective": "D07.01",
+      "method": "local",
+      "probe": "timer",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "unit": "ex200-ex07-report",
+        "message": "EX07 timer",
+        "second": 17
+      },
+      "description": "Timer systemd",
+      "description_en": "systemd timer",
+      "desired": "Rendre ex200-ex07-report.timer actif et activé au boot, avec un service homonyme qui produit « EX07 timer » dans le journal. Prévoir une occurrence chaque minute UTC à la seconde 17.",
+      "desired_en": "Make ex200-ex07-report.timer active and enabled at boot. Its matching service writes “EX07 timer” to the journal. Run every UTC minute at second 17.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C26",
+      "objective": "D07.03",
+      "method": "local",
+      "probe": "boot_target",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "target": "multi-user.target"
+      },
+      "description": "Choisir la cible durable",
+      "description_en": "Set the persistent target",
+      "desired": "Régler multi-user.target comme cible par défaut. Prouver son état déclaré et atteindre cette cible après un vrai démarrage normal.",
+      "desired_en": "Set multi-user.target as the default. Show its configured state and reach this target after a normal reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C27",
+      "objective": "D07.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Transaction depuis fichiers",
+      "description_en": "Install from local files",
+      "desired": "Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis les fichiers fournis. Conserver le plan et l’identifiant d’historique avant et après.",
+      "desired_en": "Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local files. Retain the transaction plan and history ID before and after.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C28",
+      "objective": "D07.05",
+      "method": "local",
+      "probe": "installed",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "ex200-charlie-agent",
+        "version": "2.0-1",
+        "channel": "updates"
+      },
+      "description": "Mise à jour signée",
+      "description_en": "Update from a signed repository",
+      "desired": "Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.",
+      "desired_en": "Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C29",
+      "objective": "D07.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Atelier CDN distinct",
+      "description_en": "Separate CDN session",
+      "desired": "Hors chronomètre et hors segment d’examen, exécuter le complément CDN sur la seule VM autorisée par la souscription. L’observateur vérifie version et provenance. En absence de souscription, cette partie reste non évaluée.",
+      "desired_en": "Outside the timed attempt and exam network, complete the CDN supplement on the subscription-authorized VM only. The observer verifies version and origin. With no subscription, this criterion remains unevaluated.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C30",
+      "objective": "D08.01",
+      "method": "local",
+      "probe": "network",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "profile": "ex200-ex07"
+      },
+      "description": "Profil réseau persistant",
+      "description_en": "Persistent network profile",
+      "desired": "Livrer le profil actif ex200-ex07 sur la seule carte inventoriée. Adresses 10.200.20.21/24 et fd52:4853:4100:20::21/64, configuration manuelle et autoconnect. Aucune passerelle ni route extérieure. Vérifier après reboot.",
+      "desired_en": "Deliver active profile ex200-ex07 on the only inventoried adapter. Addresses 10.200.20.21/24 and fd52:4853:4100:20::21/64, manual addressing and autoconnect. No gateway or external route. Verify after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C31",
+      "objective": "D08.04",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02",
+        "infra01"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Filtrage des deux sources",
+      "description_en": "Restrict both source families",
+      "desired": "Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.",
+      "desired_en": "exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C32",
+      "objective": "D09.01",
+      "method": "local",
+      "probe": "account",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator07",
+        "uid": 46017,
+        "absent": "obsolete-07"
+      },
+      "description": "Cycle d’un compte local",
+      "description_en": "Local account lifecycle",
+      "desired": "Livrer operator07 UID 46017, shell /bin/bash et home /home/operator07. Retirer obsolete-07 et préserver les autres comptes.",
+      "desired_en": "Deliver operator07, UID 46017, with /bin/bash and home /home/operator07. Remove obsolete-07 and preserve all other accounts.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C33",
+      "objective": "D09.04",
+      "method": "local",
+      "probe": "sudo_rules",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator07",
+        "unit": "sshd.service"
+      },
+      "description": "Délégation ciblée",
+      "description_en": "Bounded delegation",
+      "desired": "Permettre à operator07 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.",
+      "desired_en": "Allow operator07 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C34",
+      "objective": "D10.02",
+      "method": "local",
+      "probe": "umask",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "value": "0027"
+      },
+      "description": "Masque de création",
+      "description_en": "Creation mask",
+      "desired": "Dans une nouvelle session de connexion exam-candidate, le masque par défaut est 0027. Vérifier l’effet sur un nouveau fichier et un nouveau répertoire sans toucher aux modes existants.",
+      "desired_en": "In a new exam-candidate login session, the default umask is 0027. Verify it on a newly created file and directory without changing existing permissions.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C35",
+      "objective": "D10.03",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Accès SSH par clé",
+      "description_en": "SSH key authentication",
+      "desired": "Depuis server02, atteindre exam-candidate avec la clé d’exercice approuvée et l’empreinte hôte vérifiée en console. Une autre clé doit être refusée sans repli vers le mot de passe, dans les deux familles.",
+      "desired_en": "From server02, reach exam-candidate with the approved exercise key and a console-verified host fingerprint. An unrelated key must be refused without password fallback in both families.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C36",
+      "objective": "D10.05",
+      "method": "local",
+      "probe": "selinux_context",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "/srv/ex200-ex07-web/probe.txt"
+      },
+      "description": "Identifier les types",
+      "description_en": "Identify contexts",
+      "desired": "Identifier le domaine httpd_t du véritable Apache et le type httpd_sys_content_t du fichier /srv/ex200-ex07-web/probe.txt. Conserver l’association au processus et au fichier du jeu.",
+      "desired_en": "Identify the real Apache process domain httpd_t and type httpd_sys_content_t on /srv/ex200-ex07-web/probe.txt. Preserve evidence linking the process and file to this exercise.",
+      "points": 8
+    },
+    {
+      "id": "EX07-C37",
+      "objective": "D10.08",
+      "method": "local",
+      "probe": "selinux_relay",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "port": 18207,
+        "backend": "EX07 backend"
+      },
+      "description": "Relais inverse restreint",
+      "description_en": "Restricted reverse proxy",
+      "desired": "Le chemin /relay/probe.txt du port 18207 doit relayer exclusivement le témoin « EX07 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403).",
+      "desired_en": "On port 18207, /relay/probe.txt must proxy only the “EX07 backend” fixture on infra01. Persist the specific relay boolean. Keep broad network connection permission off and /holdback.txt unavailable (HTTP 403).",
+      "points": 8
+    }
+  ]
+}

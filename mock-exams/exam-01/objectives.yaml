@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "exam": "EX01",
+  "version": "2026.12.06.1",
+  "title": "Outils, identités et permissions",
+  "duration_minutes": 60,
+  "format": "Thématique",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": false,
+  "infra_web": true,
+  "objective_ids": [
+    "D01.01",
+    "D01.02",
+    "D01.03",
+    "D01.04",
+    "D01.05",
+    "D01.06",
+    "D01.07",
+    "D01.08",
+    "D01.09",
+    "D01.10",
+    "D01.11",
+    "D04.10",
+    "D06.05",
+    "D09.01",
+    "D09.02",
+    "D09.03",
+    "D09.04",
+    "D10.02"
+  ],
+  "fixture": "Dossier des habilitations d’un site d’archives",
+  "reference_text": "EX01 · registre Atlas\n",
+  "witness": "EX01 witness departure\n",
+  "volume_witness": "EX01 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

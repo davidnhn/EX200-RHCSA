@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "exam": "EX04",
+  "version": "2026.12.06.1",
+  "title": "Réseau, SSH, pare-feu et SELinux",
+  "duration_minutes": 105,
+  "format": "Thématique",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": false,
+  "infra_web": true,
+  "objective_ids": [
+    "D08.01",
+    "D08.02",
+    "D08.03",
+    "D08.04",
+    "D10.01",
+    "D10.02",
+    "D10.03",
+    "D10.04",
+    "D10.05",
+    "D10.06",
+    "D10.07",
+    "D10.08"
+  ],
+  "fixture": "Accès au portail d’atelier",
+  "reference_text": "EX04 · registre Accès au portail d’atelier\n",
+  "witness": "EX04 witness departure\n",
+  "volume_witness": "EX04 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 18204,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Préparation et correction P25
 
-Préparer les événements sur des snapshots distincts et les attester depuis les consoles sur des objets fictifs. L’état nominal est celui de P21/P22/P24 du jeu, et du paquet alpha, bravo ou charlie dans le dépôt de P07. Conserver un relevé avant défaut. Pour autonomous et challenge, les règles de P22 limitent SSH à son pair et ajoutent exactement deux rich rules de port web, sources server02 /32 et /128, pour le seul 18182 ou 18183 du jeu. P25 compare cette zone combinée avec --web.
+Préparer les événements sur des snapshots distincts et les attester depuis les consoles sur des objets fictifs. L’état nominal est celui de P21/P22/P24 du jeu, et du paquet alpha, bravo ou charlie dans le dépôt de P07. Conserver un relevé avant défaut. Pour autonomous et challenge, les règles de P22 limitent SSH à son pair et ajoutent exactement deux rich rules de port web, sources server02 /32 et /128, pour le seul 18182 ou 18183 du jeu. P25 compare cette zone combinée avec --web. Appliquer les écarts fixes de la [recette d’état initial](../configs/initial-state.md) et utiliser la grille ci-dessous pour le diagnostic.
 
 | Jeu | Préparation réservée à l’évaluateur | Rétablissement |
 | --- | --- | --- |

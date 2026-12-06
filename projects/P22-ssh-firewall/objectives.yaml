@@ -20,8 +20,8 @@ objectives:
     incidents: [P22-I01, P22-I02]
     assertions: [P22-A01, P22-A02, P22-A08, P22-A09, P22-A10, P22-A11]
     tests:
-      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
-      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
     manual: [P22-M01, P22-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P22-I01, P22-I02]
     assertions: [P22-A01, P22-A02, P22-A03, P22-A04]
     tests:
-      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
-      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
     manual: [P22-M01, P22-M02]
     solution: solutions/solution.md
     persistent: true
@@ -50,8 +50,8 @@ objectives:
     incidents: [P22-I01, P22-I02]
     assertions: [P22-A05, P22-A06, P22-A07, P22-A08, P22-A09]
     tests:
-      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
-      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH', 'tests/integration/lot07.bats#T-P22-ENTRY']
     manual: [P22-M01, P22-M02]
     solution: solutions/solution.md
     persistent: true

@@ -49,27 +49,27 @@ journal_event() {
 lab_report_start
 if [[ $role == server02 && $# == 4 ]]; then
     if [[ $scenario == guided ]]; then
-        lab_expect P25-A01 'Réponse du service pédagogique depuis le pair' run_project P12-systemd-services "$1" "$role" "$3" guided
+        lab_expect_child P25-A01 'Réponse du service pédagogique depuis le pair' run_project P12-systemd-services "$1" "$role" "$3" guided
     else
-        lab_expect P25-A02 'Contenu Apache, relais et refus depuis le pair' run_project P24-selinux-web-server "$1" "$role" "$3" "$scenario"
+        lab_expect_child P25-A02 'Contenu Apache, relais et refus depuis le pair' run_project P24-selinux-web-server "$1" "$role" "$3" "$scenario"
         lab_not_tested P25-M02 'Rejouer les deux rôles de P22 pour les clés et le filtrage'
     fi
 elif [[ $role == server01 && $# -ge 7 ]]; then
-    lab_expect P25-A03 'Réseau prévu, NSS et DNS direct' run_project P21-network-configuration "${@:1:7}"
+    lab_expect_child P25-A03 'Réseau prévu, NSS et DNS direct' run_project P21-network-configuration "${@:1:7}"
     lab_expect P25-A04 'Dépôt interne joignable et métadonnée accessible' metadata
     lab_expect P25-A05 'Paquet de lab installé' rpm -q "$pkg"
     if [[ $scenario == guided ]]; then
-        lab_expect P25-A06 'Unité guidée rétablie et activée' run_project P12-systemd-services "$1" "$role" "$3" guided
+        lab_expect_child P25-A06 'Unité guidée rétablie et activée' run_project P12-systemd-services "$1" "$role" "$3" guided
     else
-        lab_expect P25-A07 'Règles de filtrage et accès SSH local cohérents' run_project P22-ssh-firewall "$1" "$role" "$3" "$scenario" "$5" "$7" --web
-        lab_expect P25-A08 'Apache confiné et configuration persistante' run_project P24-selinux-web-server "$1" "$role" "$3" "$scenario"
+        lab_expect_child P25-A07 'Règles de filtrage et accès SSH local cohérents' run_project P22-ssh-firewall "$1" "$role" "$3" "$scenario" "$5" "$7" --web
+        lab_expect_child P25-A08 'Apache confiné et configuration persistante' run_project P24-selinux-web-server "$1" "$role" "$3" "$scenario"
         if [[ $scenario == challenge ]]; then
-            lab_expect P25-A09 'Export NFS monté par la configuration prévue' run_project P20-nfs-autofs "$1" "$3" challenge persistent
+            lab_expect_child P25-A09 'Export NFS monté par la configuration prévue' run_project P20-nfs-autofs "$1" "$3" challenge persistent
             if [[ $# -ge 10 ]]; then
-                lab_expect P25-A10 'Stockage et données témoins conformes' run_project P19-mounts-swap "$1" "$3" challenge "$8"
+                lab_expect_child P25-A10 'Stockage et données témoins conformes' run_project P19-mounts-swap "$1" "$3" challenge "$8"
                 scheduler=()
                 [[ -z ${EX200_PREVIOUS_BOOT:-} ]] || scheduler=(after-reboot)
-                lab_expect P25-A11 'Tâches de la séance et état du timer' run_project P15-scheduled-maintenance "$1" "$3" challenge "$9" "${10}" "${scheduler[@]}"
+                lab_expect_child P25-A11 'Tâches de la séance et état du timer' run_project P15-scheduled-maintenance "$1" "$3" challenge "$9" "${10}" "${scheduler[@]}"
             else
                 lab_not_tested P25-M03 'Inventaire de stockage et fenêtre de planification non fournis'
             fi

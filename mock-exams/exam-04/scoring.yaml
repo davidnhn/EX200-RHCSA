@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "exam": "EX04",
+  "total": 300,
+  "criteria": [
+    {
+      "id": "EX04-C01",
+      "objective": "D08.01",
+      "method": "local",
+      "probe": "network",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "profile": "ex200-ex04"
+      },
+      "description": "Profil réseau persistant",
+      "description_en": "Persistent network profile",
+      "desired": "Livrer le profil actif ex200-ex04 sur la seule carte inventoriée. Adresses 10.200.20.21/24 et fd52:4853:4100:20::21/64, configuration manuelle et autoconnect. Aucune passerelle ni route extérieure. Vérifier après reboot.",
+      "desired_en": "Deliver active profile ex200-ex04 on the only inventoried adapter. Addresses 10.200.20.21/24 and fd52:4853:4100:20::21/64, manual addressing and autoconnect. No gateway or external route. Verify after reboot.",
+      "points": 24
+    },
+    {
+      "id": "EX04-C02",
+      "objective": "D08.02",
+      "method": "local",
+      "probe": "dns",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "ex04.lab.test"
+      },
+      "description": "Résolution du nom",
+      "description_en": "Host name resolution",
+      "desired": "Configurer le nom statique ex04.lab.test. Le DNS d’infra01, le résolveur configuré et NSS doivent renvoyer les adresses de l’examen. Aucune entrée locale ne doit masquer ce nom. Observer après reboot.",
+      "desired_en": "Set the static name ex04.lab.test. infra01 DNS, the configured resolver and NSS must return the exam addresses. No local hosts entry may mask this name. Observe after reboot.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C03",
+      "objective": "D08.03",
+      "method": "local",
+      "probe": "service",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "unit": "sshd.service",
+        "enabled": true
+      },
+      "description": "Activation durable de SSH",
+      "description_en": "Enable SSH at boot",
+      "desired": "Rendre sshd.service actif et activé au boot d’exam01.",
+      "desired_en": "Make sshd.service active and enabled at boot on exam01.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C04",
+      "objective": "D08.03",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Disponibilité SSH du pair",
+      "description_en": "SSH peer availability",
+      "desired": "Depuis server02, vérifier l’arrivée d’une bannière SSH d’exam01 sur IPv4 et IPv6, y compris au nouveau boot.",
+      "desired_en": "From server02, verify an exam01 SSH banner over IPv4 and IPv6, including after reboot.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C05",
+      "objective": "D08.04",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02",
+        "infra01"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Filtrage des deux sources",
+      "description_en": "Restrict both source families",
+      "desired": "Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.",
+      "desired_en": "exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C06",
+      "objective": "D10.01",
+      "method": "local",
+      "probe": "firewall",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "zone": "ex200-ex04",
+        "port": 18204
+      },
+      "description": "Ouverture Web dédiée",
+      "description_en": "Dedicated web opening",
+      "desired": "Dans la zone ex200-ex04 de la seule carte interne, rendre le port TCP 18204 autorisé en runtime et permanent. Conserver le filtrage SSH du jeu s’il est évalué et préserver les autres zones.",
+      "desired_en": "In zone ex200-ex04 on the sole internal adapter, allow TCP 18204 at runtime and permanently. Preserve the exercise SSH restrictions when assessed, and leave other zones intact.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C07",
+      "objective": "D10.02",
+      "method": "local",
+      "probe": "umask",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "value": "0027"
+      },
+      "description": "Masque de création",
+      "description_en": "Creation mask",
+      "desired": "Dans une nouvelle session de connexion exam-candidate, le masque par défaut est 0027. Vérifier l’effet sur un nouveau fichier et un nouveau répertoire sans toucher aux modes existants.",
+      "desired_en": "In a new exam-candidate login session, the default umask is 0027. Verify it on a newly created file and directory without changing existing permissions.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C08",
+      "objective": "D10.03",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Accès SSH par clé",
+      "description_en": "SSH key authentication",
+      "desired": "Depuis server02, atteindre exam-candidate avec la clé d’exercice approuvée et l’empreinte hôte vérifiée en console. Une autre clé doit être refusée sans repli vers le mot de passe, dans les deux familles.",
+      "desired_en": "From server02, reach exam-candidate with the approved exercise key and a console-verified host fingerprint. An unrelated key must be refused without password fallback in both families.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C09",
+      "objective": "D10.04",
+      "method": "local",
+      "probe": "selinux_mode",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Enforcing et permissive",
+      "description_en": "Enforcing and permissive modes",
+      "desired": "Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.",
+      "desired_en": "Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C10",
+      "objective": "D10.05",
+      "method": "local",
+      "probe": "selinux_context",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "/srv/ex200-ex04-web/probe.txt"
+      },
+      "description": "Identifier les types",
+      "description_en": "Identify contexts",
+      "desired": "Identifier le domaine httpd_t du véritable Apache et le type httpd_sys_content_t du fichier /srv/ex200-ex04-web/probe.txt. Conserver l’association au processus et au fichier du jeu.",
+      "desired_en": "Identify the real Apache process domain httpd_t and type httpd_sys_content_t on /srv/ex200-ex04-web/probe.txt. Preserve evidence linking the process and file to this exercise.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C11",
+      "objective": "D10.06",
+      "method": "local",
+      "probe": "selinux_context",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "/srv/ex200-ex04-web/probe.txt",
+        "policy": true
+      },
+      "description": "Restaurer le contexte de chemin",
+      "description_en": "Restore the path context",
+      "desired": "Rétablir le contexte httpd_sys_content_t attendu de /srv/ex200-ex04-web/probe.txt. La politique effective de chemin et le type réel doivent coïncider aussi après reboot.",
+      "desired_en": "Restore the expected httpd_sys_content_t context of /srv/ex200-ex04-web/probe.txt. The effective path policy must match the real type after reboot.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C12",
+      "objective": "D10.07",
+      "method": "local",
+      "probe": "selinux_port",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "port": 18204,
+        "marker": "EX04 web"
+      },
+      "description": "Port Apache confiné",
+      "description_en": "Confined Apache port",
+      "desired": "Publier /probe.txt sur le port TCP 18204 d’exam01 avec le vrai Apache en enforcing. Associer localement ce port à http_port_t. La réponse attendue est « EX04 web » suivie d’un saut de ligne et doit survivre au reboot.",
+      "desired_en": "Publish /probe.txt on exam01 TCP port 18204 using real Apache in enforcing mode. Assign that port locally to http_port_t. The expected response is “EX04 web” with a newline and must survive reboot.",
+      "points": 23
+    },
+    {
+      "id": "EX04-C13",
+      "objective": "D10.08",
+      "method": "local",
+      "probe": "selinux_relay",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "port": 18204,
+        "backend": "EX04 backend"
+      },
+      "description": "Relais inverse restreint",
+      "description_en": "Restricted reverse proxy",
+      "desired": "Le chemin /relay/probe.txt du port 18204 doit relayer exclusivement le témoin « EX04 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403).",
+      "desired_en": "On port 18204, /relay/probe.txt must proxy only the “EX04 backend” fixture on infra01. Persist the specific relay boolean. Keep broad network connection permission off and /holdback.txt unavailable (HTTP 403).",
+      "points": 23
+    }
+  ]
+}

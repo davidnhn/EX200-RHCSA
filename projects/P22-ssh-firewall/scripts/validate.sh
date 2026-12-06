@@ -75,8 +75,8 @@ if [[ $role == server01 ]]; then
     lab_expect P22-A06 'Clé autorisée, modes et compte de service' ssh_files
     lab_expect P22-A07 'Authentification publique effective sans mot de passe' sshd_policy
 elif [[ $role == "$peer" ]]; then
-    lab_expect P22-A08 'Clé attendue et clé témoin refusée en IPv4' python3 "$project/scripts/ssh-peer.py" auth "$scenario" 4 "5" "6" "7" "8"
-    lab_expect P22-A09 'Clé attendue et clé témoin refusée en IPv6' python3 "$project/scripts/ssh-peer.py" auth "$scenario" 6 "5" "6" "7" "8"
+    lab_expect P22-A08 'Clé attendue et clé témoin refusée en IPv4' python3 "$project/scripts/ssh-peer.py" auth "$scenario" 4 "$5" "$6" "$7" "$8"
+    lab_expect P22-A09 'Clé attendue et clé témoin refusée en IPv6' python3 "$project/scripts/ssh-peer.py" auth "$scenario" 6 "$5" "$6" "$7" "$8"
 else
     lab_expect P22-A10 'Source IPv4 routable sans ouverture SSH' python3 "$project/scripts/ssh-peer.py" denied "$role" 4
     lab_expect P22-A11 'Source IPv6 routable sans ouverture SSH' python3 "$project/scripts/ssh-peer.py" denied "$role" 6

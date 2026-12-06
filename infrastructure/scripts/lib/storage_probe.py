@@ -159,7 +159,7 @@ def concurrent_uses(exercise, mounts):
             continue
 
 
-def inspect(inventory, lab, dmi, idle):
+def observe_storage(inventory, lab, dmi, role="server01"):
     nodes, mounts = kernel_graph(), mounted()
     system_targets = {"/", "/boot", "/boot/efi", "/usr", "/var", "/home"}
     system = [row["devno"] for row in mounts if row["target"] in system_targets]
@@ -175,17 +175,23 @@ def inspect(inventory, lab, dmi, idle):
         nodes[devno].update(serial=props.get("ID_SERIAL_SHORT", ""), id_path=props.get("ID_PATH", ""))
 
     observed = {"nodes": nodes, "system": system, "by_id": aliases, "mounts": mounts}
-    devices, _, children = hardware(inventory, observed, lab, dmi)
+    devices, _, children = hardware(inventory, observed, lab, dmi, role)
     exercise = closure(devices.values(), children)
     for devno in exercise:
         nodes[devno]["signatures"] = signatures(nodes[devno]["path"])
     observed["pvs"], observed["vgs"], observed["lvs"] = lvm_reports()
     observed["swaps"] = swap_devices()
     concurrent_uses(exercise, mounts)
+    return observed, devices
+
+
+def inspect(inventory, lab, dmi, idle):
+    observed, _ = observe_storage(inventory, lab, dmi)
     result = validate(inventory, observed, lab, dmi, idle)
     for row in result.values():
         require(stable_device(row["path"]) == row["devno"], "Référence bloc modifiée durant la lecture")
-    require(mounted() == mounts and swap_devices() == observed["swaps"], "Montage ou swap modifié durant la lecture")
+    require(mounted() == observed["mounts"] and swap_devices() == observed["swaps"],
+            "Montage ou swap modifié durant la lecture")
     result["vgs"] = [row for row in observed["vgs"] if row["name"] in {v["name"] for v in inventory["stage"]["vgs"]}]
     result["pvs"] = inventory["stage"]["pvs"]
     result["objects"] = inventory["stage"]["objects"]

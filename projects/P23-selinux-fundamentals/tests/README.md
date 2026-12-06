@@ -3,7 +3,7 @@
 Les tests automatisés du [manifeste](../objectives.yaml) vérifient des comportements ciblés. Recueillir les preuves de fonctionnement depuis les VM avec le [protocole de validation](../../../docs/vm-validation.md). Lancer les points d’entrée de server01 en root depuis la copie revue. Les preuves de démarrage sont des lignes citées en arguments distincts et conservées localement.
 
 ```text
-bash scripts/validate.sh LAB_ID UUID_DMI SCENARIO [--denied]
+bash scripts/validate.sh LAB_ID UUID_DMI SCENARIO [--denied BOOT_ID EPOCH_DEBUT]
 bash scripts/validate-after-reboot.sh PREUVE_AVANT PREUVE_APRES LAB_ID UUID_DMI SCENARIO
 ```
 

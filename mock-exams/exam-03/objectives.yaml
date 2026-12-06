@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "exam": "EX03",
+  "version": "2026.12.06.1",
+  "title": "Stockage, montages et NFS",
+  "duration_minutes": 90,
+  "format": "Thématique",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": true,
+  "infra_web": true,
+  "objective_ids": [
+    "D05.01",
+    "D05.02",
+    "D05.03",
+    "D05.04",
+    "D05.05",
+    "D05.06",
+    "D06.01",
+    "D06.02",
+    "D06.03",
+    "D06.04",
+    "D06.05"
+  ],
+  "fixture": "Espace de production Mercure",
+  "reference_text": "EX03 · registre Espace de production Mercure\n",
+  "witness": "EX03 witness departure\n",
+  "volume_witness": "EX03 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

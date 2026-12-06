@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "exam": "EX02",
+  "version": "2026.12.06.1",
+  "title": "Logiciels, scripts et services",
+  "duration_minutes": 75,
+  "format": "Thématique",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": false,
+  "infra_web": true,
+  "objective_ids": [
+    "D02.01",
+    "D02.02",
+    "D02.03",
+    "D02.04",
+    "D03.01",
+    "D03.02",
+    "D03.03",
+    "D03.04",
+    "D04.07",
+    "D04.08",
+    "D04.09",
+    "D07.01",
+    "D07.02",
+    "D07.05"
+  ],
+  "fixture": "Relève du service de collecte",
+  "reference_text": "EX02 · registre Cobalt\n",
+  "witness": "EX02 witness departure\n",
+  "volume_witness": "EX02 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 18402,
+      "owner": "ex200-status"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

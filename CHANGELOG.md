@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-06 — Lot 7
+
+- Huit sujets originaux bilingues de 300 points, barèmes par critère et rapports JSON, CSV et Markdown.
+- Contexte d’examen isolé, contrôles de pair et de persistance, démarrage indépendant des corrections P22/P23/P25 et suivi privé des tentatives.
+- Audit de couverture et tests Linux sur fixtures. Durées et comportements RHEL 10 à qualifier. [Rapport du lot 7](reports/lot-07.md)
+
 ## 2026-12-06 — Lot 6
 
 - Ateliers P21 à P25 sur la double pile, la résolution, SSH, firewalld, SELinux, Apache et les incidents transversaux.

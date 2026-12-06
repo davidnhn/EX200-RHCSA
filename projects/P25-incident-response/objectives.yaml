@@ -18,5 +18,5 @@ reinforces: [D01.02, D01.10, D02.01, D02.02, D04.07, D04.08, D04.09, D05.05, D06
 post_reboot: scripts/validate-after-reboot.sh
 solution: solutions/solution.md
 tests:
-  positive: ['tests/integration/lot06.bats#T-LOT06-GUARDS', 'tests/integration/lot06.bats#T-P24-HTTP']
-  negative: ['tests/integration/lot06.bats#T-LOT06-GUARDS', 'tests/integration/lot06.bats#T-P24-HTTP']
+  positive: ['tests/integration/lot06.bats#T-LOT06-GUARDS', 'tests/integration/lot06.bats#T-P24-HTTP', 'tests/integration/lot07.bats#T-EXAM-CHILD']
+  negative: ['tests/integration/lot06.bats#T-LOT06-GUARDS', 'tests/integration/lot06.bats#T-P24-HTTP', 'tests/integration/lot07.bats#T-EXAM-CHILD']

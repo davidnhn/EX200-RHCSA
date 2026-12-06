@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "exam": "EX07",
+  "version": "2026.12.06.1",
+  "title": "Simulation complète C, rétablissement après incidents",
+  "duration_minutes": 180,
+  "format": "Complet",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": true,
+  "infra_web": true,
+  "objective_ids": [
+    "D01.01",
+    "D01.03",
+    "D01.05",
+    "D01.08",
+    "D01.10",
+    "D02.01",
+    "D02.03",
+    "D03.01",
+    "D03.04",
+    "D04.01",
+    "D04.03",
+    "D04.05",
+    "D04.07",
+    "D04.09",
+    "D05.01",
+    "D05.03",
+    "D05.05",
+    "D06.01",
+    "D06.04",
+    "D07.01",
+    "D07.03",
+    "D07.05",
+    "D08.01",
+    "D08.04",
+    "D09.01",
+    "D09.04",
+    "D10.02",
+    "D10.03",
+    "D10.05",
+    "D10.08"
+  ],
+  "fixture": "Reprise de la plateforme Cuivre",
+  "reference_text": "EX07 · registre Reprise de la plateforme Cuivre\n",
+  "witness": "EX07 witness departure\n",
+  "volume_witness": "EX07 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    },
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 18207,
+      "owner": "httpd"
+    },
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 18407,
+      "owner": "status"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

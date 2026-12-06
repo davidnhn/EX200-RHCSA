@@ -9,8 +9,8 @@
 | 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés avec reprises en VM. | Conception revue, recette RHEL 10 en attente |
 | 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | Conception revue, qualification des médias et recettes RHEL 10 en attente |
 | 6 | P21 à P25 | Réseau double pile, SSH, firewalld et SELinux évalués depuis des pairs isolés. Incidents transversaux documentés. | Artefacts livrés pour revue, recettes RHEL 10 en attente |
-| 7 | EX01 à EX08 | Huit sujets indépendants, 300 points chacun, quatre simulations complètes de 180 minutes, preuves hors ligne disponibles. | En attente de la revue indépendante du lot 6 |
-| 8 | Audit transversal | Correspondances vérifiées, outils statiques et tests de sûreté fonctionnels, anomalies du dépôt résolues ou documentées. | Prévu |
+| 7 | EX01 à EX08 | Huit sujets indépendants et bilingues, 300 points chacun, quatre simulations complètes de 180 minutes, notation commune et résultats séparés par critère. | Artefacts livrés pour revue, recettes RHEL 10 en attente |
+| 8 | Audit transversal | Correspondances vérifiées, outils statiques et tests de sûreté fonctionnels, anomalies du dépôt résolues ou documentées. | Après revue indépendante du lot 7 |
 | 9 | Validation réelle sur VM RHEL 10 | Exécutions nominales et négatives, redémarrages et restaurations consignés, anomalies corrigées puis rejouées. | Prévu |
 
 Réaliser les contrôles disponibles dans chaque lot. Accumuler les premières preuves VM dès qu’une fonctionnalité peut être essayée. Le lot 9 rejoue les parcours sur le socle qualifié et clôt les validations restantes.
@@ -37,7 +37,7 @@ EX200-RHCSA/
 └── .github/workflows/           # Contrôle statique, puis suites de tests
 ```
 
-Les répertoires de projet, d’examen et de tests sont ajoutés lors de la livraison de leur contenu. Les chemins complets figurent dans [le registre des projets](progress/projects.csv) et [le registre des examens](progress/exams.csv). Le [rapport du lot 2](reports/lot-02.md) détaille les preuves produites et les opérations P00 encore requises.
+Chaque dossier d’examen contient deux énoncés, une topologie, l’état initial réservé, les objectifs, le barème, les fixtures et les configurations, les scripts de préparation et de contrôle, le corrigé et les tests. Les contrats, le moteur et les recettes communes sont regroupés sous [mock-exams](mock-exams/README.md). Les registres [projets](progress/projects.csv) et [examens](progress/exams.csv) donnent les chemins complets.
 
 ## Structure d’un projet
 

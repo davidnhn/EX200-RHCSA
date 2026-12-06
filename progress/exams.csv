@@ -1,9 +1,9 @@
 id,directory,title,format,duration_minutes,max_score,status
-EX01,exam-01,"Outils, identités et permissions",Thématique,60,300,planned
-EX02,exam-02,"Logiciels, scripts et services",Thématique,75,300,planned
-EX03,exam-03,"Stockage, montages et NFS",Thématique,90,300,planned
-EX04,exam-04,"Réseau, SSH, pare-feu et SELinux",Thématique,105,300,planned
-EX05,exam-05,"Simulation complète A, mise en service",Complet,180,300,planned
-EX06,exam-06,"Simulation complète B, évolution d’un serveur",Complet,180,300,planned
-EX07,exam-07,"Simulation complète C, rétablissement après incidents",Complet,180,300,planned
-EX08,exam-08,"Simulation complète D, reprise et recette",Complet,180,300,planned
+EX01,exam-01,"Outils, identités et permissions",Thématique,60,300,partial
+EX02,exam-02,"Logiciels, scripts et services",Thématique,75,300,partial
+EX03,exam-03,"Stockage, montages et NFS",Thématique,90,300,partial
+EX04,exam-04,"Réseau, SSH, pare-feu et SELinux",Thématique,105,300,partial
+EX05,exam-05,"Simulation complète A, mise en service",Complet,180,300,partial
+EX06,exam-06,"Simulation complète B, évolution d’un serveur",Complet,180,300,partial
+EX07,exam-07,"Simulation complète C, rétablissement après incidents",Complet,180,300,partial
+EX08,exam-08,"Simulation complète D, reprise et recette",Complet,180,300,partial

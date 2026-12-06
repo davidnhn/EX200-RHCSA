@@ -58,8 +58,9 @@ def identifiers_unique(nodes, selected):
                 f"Identifiant {field} ambigu pour un périphérique de lab")
 
 
-def hardware(inventory, observed, lab, dmi):
-    require(inventory["schema"] == 1 and inventory["lab_id"] == lab and inventory["role"] == "server01"
+def hardware(inventory, observed, lab, dmi, role="server01"):
+    require(role in {"server01", "exam01"} and inventory["schema"] == 1
+            and inventory["lab_id"] == lab and inventory["role"] == role
             and uuid(inventory["dmi_uuid"]) == uuid(dmi), "Inventaire d’une autre instance ou version")
     disks, snapshot = inventory["disks"], inventory["snapshot"]
     require(set(disks) == set(DISKS), "Deux disques d’exercice inventoriés sont requis")
@@ -79,8 +80,9 @@ def hardware(inventory, observed, lab, dmi):
     device_ids = {}
     for ref, port in DISKS.items():
         disk = disks[ref]
-        link, devno = disk["by_id"], disk["devno"]
-        require(BY_ID.fullmatch(link) and MAJMIN.fullmatch(devno) and
+        link, recorded = disk["by_id"], disk["devno"]
+        devno = observed["by_id"].get(link, "") if role == "exam01" else recorded
+        require(BY_ID.fullmatch(link) and MAJMIN.fullmatch(recorded) and MAJMIN.fullmatch(devno) and
                 disk["controller"] == "SATA" and disk["port"] == port
                 and re.search(rf"-ata-{port + 1}(?:[.]0)?$", disk["id_path"])
                 and disk["serial"].strip() and disk["bytes"] == BYTES, "Inventaire de disque incomplet ou inattendu")

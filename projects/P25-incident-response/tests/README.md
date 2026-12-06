@@ -7,7 +7,7 @@ bash scripts/validate.sh LAB_ID ROLE UUID_DMI SCENARIO [INTERFACE MAC UUID_PROFI
 bash scripts/validate-after-reboot.sh PREUVE_AVANT PREUVE_APRES LAB_ID ROLE UUID_DMI SCENARIO [INTERFACE MAC UUID_PROFIL [INVENTAIRE TOKEN_TIMER EPOCH TOKEN_JOURNAL]]
 ```
 
-Les résultats 0 et 1 distinguent réussite et divergence. Le code 2 signale un appel invalide, 3 une cible ou preuve refusée et 4 une observation manquante si les assertions exécutées réussissent.
+Les résultats 0 et 1 distinguent réussite et divergence. Les codes 2, 3, 4, 5 et 6 désignent respectivement une entrée invalide, une garde refusée, un contrôle absent, une erreur d’infrastructure et une observation manuelle. Les lignes enfants restent visibles. Le [contrôle de départ](../configs/initial-state.md) distingue la préparation du rétablissement par le candidat.
 
 ## P25-M01
 

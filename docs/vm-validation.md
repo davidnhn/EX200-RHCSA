@@ -73,4 +73,6 @@ Pour P21 à P25, conserver séparément les résultats de la cible et des vrais 
 
 ### Format minimal du rapport
 
+Pour EX01 à EX08, utiliser le contexte attesté et les trois sorties du moteur commun. Une cible exam01, les pairs transférés vers rhcsa-exam et les deux médias dédiés requièrent une recette distincte de la formation. Copier les preuves de pair hors VM. Après remise, conserver le rapport initial puis refaire les contrôles après un vrai reboot. Pour les AVC, noter boot, fenêtre, chemin et inode. [Protocole d’examen](../mock-exams/protocol.md) · [Recette des booléens](../projects/P24-selinux-web-server/tests/boolean-recipe.md)
+
 Pour chaque preuve, relever date, version ou commit du dépôt, lot, projet ou examen et identifiant d’objectif. Inclure contexte de VM, commandes ou gestes effectués, statut, code retour si pertinent, extrait anonymisé, limites et résultat du contre-test. Ajouter les identifiants de boot avant et après quand la preuve porte sur la persistance. Indiquer « non exécuté » avec le motif si le matériel ou la VM manque. Conserver les preuves brutes dans un emplacement local ignoré et publier les extraits relus.

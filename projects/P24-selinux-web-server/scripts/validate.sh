@@ -37,7 +37,8 @@ policy_port() {
 }
 relay_enabled() {
     [[ $(getsebool httpd_can_network_relay) == 'httpd_can_network_relay --> on' &&
-    $(getsebool httpd_can_network_connect) == 'httpd_can_network_connect --> off' ]]
+    $(getsebool httpd_can_network_connect) == 'httpd_can_network_connect --> off' ]] &&
+        semanage boolean -l -C | grep -Eq '^httpd_can_network_relay[[:space:]]+\([[:space:]]*on[[:space:]]*,[[:space:]]*on[[:space:]]*\)'
 }
 blocked_content() {
     [[ -f $webroot/holdback.txt && ! -L $webroot/holdback.txt ]] &&
@@ -60,7 +61,7 @@ if [[ $role == server01 ]]; then
     lab_expect P24-A03 'Apache réel en domaine httpd_t' lab_httpd_domain
     lab_expect P24-A04 'Association locale permanente du port http_port_t/tcp' policy_port
     lab_expect P24-A05 'Fichier web correct et règle fcontext effective' lab_httpd_content "$webroot/probe.txt"
-    lab_expect P24-A06 'Booléen de relais actif et permission réseau générale éteinte' relay_enabled
+    lab_expect P24-A06 'Relais actif et persistant, permission réseau générale éteinte' relay_enabled
     lab_expect P24-A07 'Témoin de refus étiqueté selon sa règle persistante' blocked_content
     lab_expect P24-A08 'Apache activé au démarrage' test "$(systemctl is-enabled httpd.service)" = enabled
     lab_expect P24-A09 'Configuration Apache analysable' httpd -t

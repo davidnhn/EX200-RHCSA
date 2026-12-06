@@ -1,0 +1,772 @@
+{
+  "schema": 1,
+  "exam": "EX06",
+  "total": 300,
+  "criteria": [
+    {
+      "id": "EX06-C01",
+      "objective": "D01.02",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "redirected.txt",
+        "text": "EX06 · registre Extension de l’entrepôt Brume\n"
+      },
+      "description": "Capturer un flux",
+      "description_en": "Capture output",
+      "desired": "Enregistrer la sortie standard correspondant au contenu intégral de /srv/ex200-exam-input/EX06/source.txt dans /var/lib/ex200-work/EX06/redirected.txt. Préserver les octets et laisser la source en place.",
+      "desired_en": "Save standard output containing all of /srv/ex200-exam-input/EX06/source.txt to /var/lib/ex200-work/EX06/redirected.txt. Preserve the bytes and keep the source.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C02",
+      "objective": "D01.03",
+      "method": "local",
+      "probe": "text_report",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "errors.txt"
+      },
+      "description": "Extraire les incidents",
+      "description_en": "Extract incidents",
+      "desired": "Écrire dans /var/lib/ex200-work/EX06/errors.txt les lignes de /srv/ex200-exam-input/EX06/events.log dont le niveau est ERROR, dans l’ordre et sans modification. Les champs sont séparés par un espace.",
+      "desired_en": "Write the lines from /srv/ex200-exam-input/EX06/events.log whose level is ERROR to /var/lib/ex200-work/EX06/errors.txt, in order and without changing them. Fields are separated by a space.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C03",
+      "objective": "D01.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Changer de compte",
+      "description_en": "Switch user",
+      "desired": "Depuis la console multi-utilisateur, passer au compte operator06 dans une session de ce compte et montrer l’UID, le groupe principal et le dossier personnel utilisés. L’observateur consigne le passage.",
+      "desired_en": "At the multi-user console, switch into a session as operator06 and show its UID, primary group and home directory. The observer records the switch.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C04",
+      "objective": "D01.07",
+      "method": "local",
+      "probe": "exact_file",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "notice.txt",
+        "text": "EX06 admissible\n"
+      },
+      "description": "Éditer un fichier",
+      "description_en": "Edit a text file",
+      "desired": "Créer /var/lib/ex200-work/EX06/notice.txt avec la ligne « EX06 admissible » et un saut de ligne final.",
+      "desired_en": "Create /var/lib/ex200-work/EX06/notice.txt with the line “EX06 admissible” and its final newline.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C05",
+      "objective": "D01.09",
+      "method": "local",
+      "probe": "links",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "links-source.txt",
+        "hard": "links-hard",
+        "symbolic": "links-symbolic"
+      },
+      "description": "Créer les liens",
+      "description_en": "Create links",
+      "desired": "Dans /var/lib/ex200-work/EX06, conserver links-source.txt. Créer links-hard comme lien physique vers ce fichier et links-symbolic comme lien symbolique relatif ciblant exactement links-source.txt.",
+      "desired_en": "In /var/lib/ex200-work/EX06, retain links-source.txt. Create links-hard as its hard link and links-symbolic as a relative symbolic link whose target is exactly links-source.txt.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C06",
+      "objective": "D01.11",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Consulter la documentation locale",
+      "description_en": "Use system documentation",
+      "desired": "Retrouver hors ligne une référence pertinente dans man, info et /usr/share/doc. Expliquer une option de vérification de fichier et démontrer son effet dans la séance.",
+      "desired_en": "Find an applicable offline reference in man, info and /usr/share/doc. Explain a file verification option and demonstrate its effect during the session.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C07",
+      "objective": "D02.02",
+      "method": "local",
+      "probe": "installed",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "ex200-bravo-agent",
+        "version": "1.0-1",
+        "absent": "ex200-bravo-obsolete"
+      },
+      "description": "Gérer le paquet d’exercice",
+      "description_en": "Manage the exercise package",
+      "desired": "Installer le paquet ex200-bravo-agent en version 1.0-1 depuis les sources signées de la séance et retirer l’ancien composant ex200-bravo-obsolete s’il est présent. Conserver les dépendances requises.",
+      "desired_en": "Install ex200-bravo-agent version 1.0-1 from the session’s signed sources and remove ex200-bravo-obsolete if present. Retain all required dependencies.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C08",
+      "objective": "D02.04",
+      "method": "local",
+      "probe": "flatpak_app",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "app": "org.example.Ex200.Checklist",
+        "remove": "org.example.Ex200.Inventory",
+        "remote": "ex200-ex06"
+      },
+      "description": "Déployer une application Flatpak",
+      "description_en": "Deploy a Flatpak application",
+      "desired": "Rendre org.example.Ex200.Checklist et son runtime disponibles dans la portée système. Retirer org.example.Ex200.Inventory de cette portée et observer un lancement de l’application conservée.",
+      "desired_en": "Make org.example.Ex200.Checklist and its runtime available in system scope. Remove org.example.Ex200.Inventory from that scope and observe a launch of the retained application.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C09",
+      "objective": "D03.02",
+      "method": "local",
+      "probe": "script_case",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "sum.sh",
+        "objective": "D03.02"
+      },
+      "description": "Parcourir des valeurs",
+      "description_en": "Iterate through values",
+      "desired": "Écrire /var/lib/ex200-work/EX06/sum.sh. Un argument désigne un fichier d’entiers décimaux non négatifs, un par ligne. Écrire la somme sur une ligne, y compris si la dernière ligne est sans saut final. Entrée invalide ou absente : code 64, aucune sortie standard.",
+      "desired_en": "Write /var/lib/ex200-work/EX06/sum.sh. One argument names a file of nonnegative decimals, one per line. Print their sum on one line, including a final line without a newline. Missing or invalid input returns 64 and no standard output.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C10",
+      "objective": "D03.04",
+      "method": "local",
+      "probe": "script_case",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "lines.sh",
+        "objective": "D03.04"
+      },
+      "description": "Réutiliser une sortie système",
+      "description_en": "Use command output",
+      "desired": "Écrire /var/lib/ex200-work/EX06/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide.",
+      "desired_en": "Write /var/lib/ex200-work/EX06/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For a missing file or command failure, return 64 with empty stdout.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C11",
+      "objective": "D04.02",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Cible de démarrage ponctuelle",
+      "description_en": "One-time boot target",
+      "desired": "Depuis la console, démontrer un démarrage ponctuel en rescue.target puis un retour à la cible normale. Conserver le défaut déclaré avant et après. Utiliser uniquement le snapshot dédié.",
+      "desired_en": "At the console, demonstrate one boot into rescue.target and then return to the normal target. Record the configured default before and after. Use the dedicated snapshot only.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C12",
+      "objective": "D04.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Modifier la priorité",
+      "description_en": "Adjust scheduling priority",
+      "desired": "Porter le NI du worker CPU de la séance à 12 avant de l’arrêter. Relever l’identité du worker et la valeur effective pendant son exécution.",
+      "desired_en": "Set the session CPU worker’s nice value to 12 before stopping it. Record the worker identity and effective value while it is running.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C13",
+      "objective": "D04.07",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Retrouver un événement",
+      "description_en": "Locate a log event",
+      "desired": "Retrouver le message « EX06 diagnostic » de l’identifiant EX06-diag dans le boot courant. Montrer la priorité et l’horodatage au correcteur.",
+      "desired_en": "Locate “EX06 diagnostic” from identifier EX06-diag in the current boot. Show its priority and timestamp to the grader.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C14",
+      "objective": "D04.09",
+      "method": "local",
+      "probe": "service",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "unit": "ex200-ex06-status.service",
+        "marker": "EX06 status",
+        "port": 18406
+      },
+      "description": "Service de statut",
+      "description_en": "Network status service",
+      "desired": "Rendre ex200-ex06-status.service actif et joignable sur le port TCP 18406 d’exam01. GET /status.txt renvoie « EX06 status » suivi d’un saut de ligne. Démontrer un arrêt puis un démarrage observables.",
+      "desired_en": "Make ex200-ex06-status.service active and reachable on exam01 TCP port 18406. GET /status.txt returns “EX06 status” with a newline. Demonstrate an observable stop and start.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C15",
+      "objective": "D05.02",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "pv",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            896
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            384
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1088
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            448
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex06-keep",
+          "exchange": "/mnt/ex200-ex06-exchange",
+          "data": "/mnt/ex200-ex06-data",
+          "lv": "/mnt/ex200-ex06-lv",
+          "nfs": "/mnt/ex200-ex06-nfs",
+          "auto": "/mnt/ex200-ex06-auto"
+        },
+        "group": "ex200-ex06",
+        "lv_mib": 1792
+      },
+      "description": "Gérer les PV",
+      "description_en": "Manage physical volumes",
+      "desired": "Les partitions B1 et B2 désignées sont deux PV avec identités distinctes.",
+      "desired_en": "The designated B1 and B2 partitions are two PVs with distinct identities.",
+      "points": 9
+    },
+    {
+      "objective": "D05.02",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Créer et retirer un PV temporaire",
+      "description_en": "Create and remove a temporary PV",
+      "desired": "Lors d’un essai séparé du snapshot, créer et retirer le PV temporaire B3 vide hors VG, puis démontrer l’absence de signature du PV retiré.",
+      "desired_en": "In a separate snapshot exercise, create and remove empty temporary PV B3 outside any VG and show that its PV signature is gone.",
+      "id": "EX06-C16",
+      "points": 9
+    },
+    {
+      "id": "EX06-C17",
+      "objective": "D05.04",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "lv",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            896
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            384
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1088
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            448
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex06-keep",
+          "exchange": "/mnt/ex200-ex06-exchange",
+          "data": "/mnt/ex200-ex06-data",
+          "lv": "/mnt/ex200-ex06-lv",
+          "nfs": "/mnt/ex200-ex06-nfs",
+          "auto": "/mnt/ex200-ex06-auto"
+        },
+        "group": "ex200-ex06",
+        "lv_mib": 1792
+      },
+      "description": "Gérer les LV",
+      "description_en": "Manage logical volumes",
+      "desired": "Dans ex200-ex06, livrer le LV linéaire work de 1792 Mio.",
+      "desired_en": "Deliver linear LV work of 1792 MiB in ex200-ex06.",
+      "points": 9
+    },
+    {
+      "objective": "D05.04",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Créer et retirer un LV temporaire",
+      "description_en": "Create and remove a temporary LV",
+      "desired": "Démontrer la création et la suppression d’un LV temporaire vide du même groupe sans toucher aux volumes utilisés.",
+      "desired_en": "Demonstrate creation and removal of an empty temporary LV in the same group without affecting in-use volumes.",
+      "id": "EX06-C18",
+      "points": 9
+    },
+    {
+      "id": "EX06-C19",
+      "objective": "D05.06",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "swap",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            896
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            384
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1088
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            448
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex06-keep",
+          "exchange": "/mnt/ex200-ex06-exchange",
+          "data": "/mnt/ex200-ex06-data",
+          "lv": "/mnt/ex200-ex06-lv",
+          "nfs": "/mnt/ex200-ex06-nfs",
+          "auto": "/mnt/ex200-ex06-auto"
+        },
+        "group": "ex200-ex06",
+        "lv_mib": 1792
+      },
+      "description": "Ajout non destructif et swap",
+      "description_en": "Add storage and swap safely",
+      "desired": "Ajouter la swap sur A4 et la retrouver active après redémarrage. Vérifier le témoin de A1 sous /mnt/ex200-ex06-keep. L’état de référence du témoin doit rester inchangé au fil des ajouts.",
+      "desired_en": "Add swap on A4 and verify it is active after reboot. Verify the A1 witness at /mnt/ex200-ex06-keep. Preserve the initial witness throughout the changes.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C20",
+      "objective": "D06.02",
+      "method": "local",
+      "probe": "nfs",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "/mnt/ex200-ex06-nfs",
+        "kind": "mount",
+        "marker": "EX06 export"
+      },
+      "description": "Accéder à un export NFS",
+      "description_en": "Use an NFS export",
+      "desired": "Monter 10.200.20.10:/srv/ex200-nfs/ex06 sur /mnt/ex200-ex06-nfs en NFSv4.2, hard,nodev,nosuid. Lire le témoin « EX06 export ». Observer le démontage, puis restaurer la vue pour la correction.",
+      "desired_en": "Mount 10.200.20.10:/srv/ex200-nfs/ex06 at /mnt/ex200-ex06-nfs using NFSv4.2, hard,nodev,nosuid. Read the “EX06 export” witness. Observe the unmount, then restore the view for grading.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C21",
+      "objective": "D06.04",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "grow",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            896
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            384
+          ],
+          "data": [
+            "storage_a",
+            3,
+            1088
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            448
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex06-keep",
+          "exchange": "/mnt/ex200-ex06-exchange",
+          "data": "/mnt/ex200-ex06-data",
+          "lv": "/mnt/ex200-ex06-lv",
+          "nfs": "/mnt/ex200-ex06-nfs",
+          "auto": "/mnt/ex200-ex06-auto"
+        },
+        "group": "ex200-ex06",
+        "lv_mib": 1792
+      },
+      "description": "Agrandir le LV et ext4",
+      "description_en": "Grow the LV and ext4",
+      "desired": "Agrandir le LV work de ex200-ex06 à 1792 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex06-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.",
+      "desired_en": "Extend work LV in ex200-ex06 to 1792 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex06-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C22",
+      "objective": "D07.02",
+      "method": "local",
+      "probe": "service",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "unit": "ex200-ex06-check.service",
+        "oneshot": "/var/lib/ex200-work/EX06/ready.txt",
+        "value": "EX06 ready",
+        "enabled": true
+      },
+      "description": "Unité de contrôle automatique",
+      "description_en": "Automatic check service",
+      "desired": "Activer ex200-ex06-check.service au démarrage. Son exécution réussie produit /var/lib/ex200-work/EX06/ready.txt contenant « EX06 ready ». Arrêter et démarrer l’unité en séance puis confirmer l’effet après reboot.",
+      "desired_en": "Enable ex200-ex06-check.service at boot. Its successful run produces /var/lib/ex200-work/EX06/ready.txt containing “EX06 ready”. Stop and start it during the session, then confirm the effect after reboot.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C23",
+      "objective": "D07.04",
+      "method": "local",
+      "probe": "time_peer",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Synchroniser en réseau isolé",
+      "description_en": "Synchronize within the isolated network",
+      "desired": "Configurer Chrony pour sélectionner 10.200.20.10, référence de lab de stratum 10. Le client doit être synchronisé en stratum 11 et l’échantillon récent après reboot.",
+      "desired_en": "Configure Chrony to select 10.200.20.10, the lab’s stratum-10 source. The client must synchronize at stratum 11 with a recent sample after reboot.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C24",
+      "objective": "D07.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Transaction depuis fichiers",
+      "description_en": "Install from local files",
+      "desired": "Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis les fichiers fournis. Conserver le plan et l’identifiant d’historique avant et après.",
+      "desired_en": "Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local files. Retain the transaction plan and history ID before and after.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C25",
+      "objective": "D07.05",
+      "method": "local",
+      "probe": "installed",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "ex200-charlie-agent",
+        "version": "2.0-1",
+        "channel": "updates"
+      },
+      "description": "Mise à jour signée",
+      "description_en": "Update from a signed repository",
+      "desired": "Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.",
+      "desired_en": "Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C26",
+      "objective": "D07.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Atelier CDN distinct",
+      "description_en": "Separate CDN session",
+      "desired": "Hors chronomètre et hors segment d’examen, exécuter le complément CDN sur la seule VM autorisée par la souscription. L’observateur vérifie version et provenance. En absence de souscription, cette partie reste non évaluée.",
+      "desired_en": "Outside the timed attempt and exam network, complete the CDN supplement on the subscription-authorized VM only. The observer verifies version and origin. With no subscription, this criterion remains unevaluated.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C27",
+      "objective": "D08.02",
+      "method": "local",
+      "probe": "dns",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "ex06.lab.test"
+      },
+      "description": "Résolution du nom",
+      "description_en": "Host name resolution",
+      "desired": "Configurer le nom statique ex06.lab.test. Le DNS d’infra01, le résolveur configuré et NSS doivent renvoyer les adresses de l’examen. Aucune entrée locale ne doit masquer ce nom. Observer après reboot.",
+      "desired_en": "Set the static name ex06.lab.test. infra01 DNS, the configured resolver and NSS must return the exam addresses. No local hosts entry may mask this name. Observe after reboot.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C28",
+      "objective": "D08.04",
+      "method": "peer",
+      "probe": null,
+      "roles": [
+        "server02",
+        "infra01"
+      ],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Filtrage des deux sources",
+      "description_en": "Restrict both source families",
+      "desired": "Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.",
+      "desired_en": "exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.",
+      "points": 9
+    },
+    {
+      "id": "EX06-C29",
+      "objective": "D09.02",
+      "method": "local",
+      "probe": "aging",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator06"
+      },
+      "description": "Vieillissement de mot de passe",
+      "description_en": "Password aging",
+      "desired": "Sous le compte operator06, configurer un mot de passe de séance actif, minimum 1 jour, maximum 60 et avertissement 7. Le secret reste privé.",
+      "desired_en": "Configure an active lab password for operator06, with minimum 1 day, maximum 60 and 7 days warning. Keep the password private.",
+      "points": 8
+    },
+    {
+      "id": "EX06-C30",
+      "objective": "D09.04",
+      "method": "local",
+      "probe": "sudo_rules",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "name": "operator06",
+        "unit": "sshd.service"
+      },
+      "description": "Délégation ciblée",
+      "description_en": "Bounded delegation",
+      "desired": "Permettre à operator06 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.",
+      "desired_en": "Allow operator06 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.",
+      "points": 8
+    },
+    {
+      "id": "EX06-C31",
+      "objective": "D10.02",
+      "method": "local",
+      "probe": "umask",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "value": "0027"
+      },
+      "description": "Masque de création",
+      "description_en": "Creation mask",
+      "desired": "Dans une nouvelle session de connexion exam-candidate, le masque par défaut est 0027. Vérifier l’effet sur un nouveau fichier et un nouveau répertoire sans toucher aux modes existants.",
+      "desired_en": "In a new exam-candidate login session, the default umask is 0027. Verify it on a newly created file and directory without changing existing permissions.",
+      "points": 8
+    },
+    {
+      "id": "EX06-C32",
+      "objective": "D10.04",
+      "method": "local",
+      "probe": "selinux_mode",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {},
+      "description": "Enforcing et permissive",
+      "description_en": "Enforcing and permissive modes",
+      "desired": "Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.",
+      "desired_en": "Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.",
+      "points": 8
+    },
+    {
+      "id": "EX06-C33",
+      "objective": "D10.06",
+      "method": "local",
+      "probe": "selinux_context",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "/srv/ex200-ex06-web/probe.txt",
+        "policy": true
+      },
+      "description": "Restaurer le contexte de chemin",
+      "description_en": "Restore the path context",
+      "desired": "Rétablir le contexte httpd_sys_content_t attendu de /srv/ex200-ex06-web/probe.txt. La politique effective de chemin et le type réel doivent coïncider aussi après reboot.",
+      "desired_en": "Restore the expected httpd_sys_content_t context of /srv/ex200-ex06-web/probe.txt. The effective path policy must match the real type after reboot.",
+      "points": 8
+    },
+    {
+      "id": "EX06-C34",
+      "objective": "D10.08",
+      "method": "local",
+      "probe": "selinux_relay",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "port": 18206,
+        "backend": "EX06 backend"
+      },
+      "description": "Relais inverse restreint",
+      "description_en": "Restricted reverse proxy",
+      "desired": "Le chemin /relay/probe.txt du port 18206 doit relayer exclusivement le témoin « EX06 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403).",
+      "desired_en": "On port 18206, /relay/probe.txt must proxy only the “EX06 backend” fixture on infra01. Persist the specific relay boolean. Keep broad network connection permission off and /holdback.txt unavailable (HTTP 403).",
+      "points": 8
+    }
+  ]
+}

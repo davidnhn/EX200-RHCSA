@@ -5,6 +5,7 @@ import argparse
 import csv
 import os
 import re
+import runpy
 import sys
 import uuid
 from datetime import date
@@ -217,7 +218,8 @@ def scenario_coverage(root, base, project, manifest, owned):
     observations = documented_ids(base, manifest.get("observations"), project, "M", "tests")
     validator = artifact(base, manifest.get("validator"), ("scripts",), project)
     require(validator.suffix == ".sh", f"{project} — validateur exécutable requis")
-    executable = set(re.findall(rf"\blab_expect\s+({project}-A\d{{2}})\b", validator.read_text(encoding="utf-8")))
+    executable = set(re.findall(rf"\blab_expect(?:_child)?\s+({project}-A\d{{2}})\b",
+                                validator.read_text(encoding="utf-8")))
     result = {}
     for identifier, objective in owned.items():
         if objective["status"] == "planned":
@@ -311,8 +313,8 @@ def render_matrix(objectives, coverage):
         "les cibles de travail. Lire les statuts et leurs critères dans le [protocole de validation](vm-validation.md).",
         "",
         "Le premier projet de chaque ligne porte les exercices indiqués. Les autres projets "
-        "approfondissent ou réemploient la compétence. P00 prépare le socle. P25 combinera "
-        "des objectifs des dix domaines et publiera ses correspondances par incident. "
+        "approfondissent ou réemploient la compétence. P00 prépare le socle. P25 mobilise "
+        "des objectifs de plusieurs domaines selon les incidents. "
         "Voir le [catalogue](../projects/README.md) et les [examens blancs](../mock-exams/README.md).",
         "",
     ]
@@ -426,6 +428,9 @@ def check(root, write=False):
     projects = read_register(root, "projects", PROJECT_FIELDS, ("prerequisites",))
     exams = read_register(root, "exams", EXAM_FIELDS)
     validate_plan(objectives, projects, exams)
+    if any(row["status"] != "planned" for row in exams.values()):
+        check_exams = runpy.run_path(str(Path(__file__).with_name("check-exams.py")))["check"]
+        check_exams(root, objectives, exams)
     coverage = validate_artifacts(root, objectives, projects)
     check_learner_template(root, objectives)
     views = {

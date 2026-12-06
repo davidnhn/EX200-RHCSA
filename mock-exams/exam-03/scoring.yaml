@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "exam": "EX03",
+  "total": 300,
+  "criteria": [
+    {
+      "id": "EX03-C01",
+      "objective": "D05.01",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "gpt",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Partitionner GPT",
+      "description_en": "Partition GPT disks",
+      "desired": "Sur les deux VDI qualifiés seulement, livrer les partitions GPT numérotées du plan de stockage. Vérifier type et alignement au Mio.",
+      "desired_en": "On the two qualified VDI media only, deliver the numbered GPT partitions in the storage plan. Verify types and MiB alignment.",
+      "points": 18
+    },
+    {
+      "objective": "D05.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Retirer la partition temporaire",
+      "description_en": "Remove the temporary partition",
+      "desired": "Retirer une entrée temporaire vide de la séance et garder la preuve de son absence.",
+      "desired_en": "Remove an empty temporary partition from the session and record its absence.",
+      "id": "EX03-C02",
+      "points": 18
+    },
+    {
+      "id": "EX03-C03",
+      "objective": "D05.02",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "pv",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Gérer les PV",
+      "description_en": "Manage physical volumes",
+      "desired": "Les partitions B1 et B2 désignées sont deux PV avec identités distinctes.",
+      "desired_en": "The designated B1 and B2 partitions are two PVs with distinct identities.",
+      "points": 18
+    },
+    {
+      "objective": "D05.02",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Créer et retirer un PV temporaire",
+      "description_en": "Create and remove a temporary PV",
+      "desired": "Lors d’un essai séparé du snapshot, créer et retirer le PV temporaire B3 vide hors VG, puis démontrer l’absence de signature du PV retiré.",
+      "desired_en": "In a separate snapshot exercise, create and remove empty temporary PV B3 outside any VG and show that its PV signature is gone.",
+      "id": "EX03-C04",
+      "points": 18
+    },
+    {
+      "id": "EX03-C05",
+      "objective": "D05.03",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "vg",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Composer le groupe",
+      "description_en": "Build the volume group",
+      "desired": "Le groupe ex200-ex03 contient exactement B1 et B2, tous deux inventoriés. Vérifier le groupe après reboot.",
+      "desired_en": "Group ex200-ex03 contains exactly the inventoried B1 and B2. Verify the group after reboot.",
+      "points": 18
+    },
+    {
+      "objective": "D05.03",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Tracer l’ajout de B2",
+      "description_en": "Record addition of B2",
+      "desired": "Relever l’identité de B1 et B2 avant et après l’ajout de B2, ainsi que l’identité stable du groupe.",
+      "desired_en": "Record B1 and B2 identities before and after B2 is added and the stable group identity.",
+      "id": "EX03-C06",
+      "points": 18
+    },
+    {
+      "id": "EX03-C07",
+      "objective": "D05.04",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "lv",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Gérer les LV",
+      "description_en": "Manage logical volumes",
+      "desired": "Dans ex200-ex03, livrer le LV linéaire work de 1408 Mio.",
+      "desired_en": "Deliver linear LV work of 1408 MiB in ex200-ex03.",
+      "points": 18
+    },
+    {
+      "objective": "D05.04",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Créer et retirer un LV temporaire",
+      "description_en": "Create and remove a temporary LV",
+      "desired": "Démontrer la création et la suppression d’un LV temporaire vide du même groupe sans toucher aux volumes utilisés.",
+      "desired_en": "Demonstrate creation and removal of an empty temporary LV in the same group without affecting in-use volumes.",
+      "id": "EX03-C08",
+      "points": 18
+    },
+    {
+      "id": "EX03-C09",
+      "objective": "D05.05",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "persist",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Montage durable",
+      "description_en": "Persistent local mount",
+      "desired": "Monter le FS ext4 d’A1 par son UUID de FS sur /mnt/ex200-ex03-keep avec nodev,nosuid. Préserver les autres entrées fstab et établir ce montage sans intervention après reboot.",
+      "desired_en": "Mount the ext4 filesystem on A1 by its filesystem UUID at /mnt/ex200-ex03-keep with nodev,nosuid. Preserve other fstab entries and establish this mount automatically after reboot.",
+      "points": 18
+    },
+    {
+      "id": "EX03-C10",
+      "objective": "D05.06",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "swap",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Ajout non destructif et swap",
+      "description_en": "Add storage and swap safely",
+      "desired": "Ajouter la swap sur A4 et la retrouver active après redémarrage. Vérifier le témoin de A1 sous /mnt/ex200-ex03-keep. L’état de référence du témoin doit rester inchangé au fil des ajouts.",
+      "desired_en": "Add swap on A4 and verify it is active after reboot. Verify the A1 witness at /mnt/ex200-ex03-keep. Preserve the initial witness throughout the changes.",
+      "points": 18
+    },
+    {
+      "id": "EX03-C11",
+      "objective": "D06.01",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "kind": "filesystems",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Monter trois formats",
+      "description_en": "Use three filesystem types",
+      "desired": "Livrer A2 VFAT, A1 ext4 et A3 XFS. Utiliser les points /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep et /mnt/ex200-ex03-data avec rw,nodev,nosuid.",
+      "desired_en": "Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep and /mnt/ex200-ex03-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.",
+      "points": 18
+    },
+    {
+      "objective": "D06.01",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Tester le cycle de montage",
+      "description_en": "Test the mount lifecycle",
+      "desired": "Observer une lecture, une écriture et un démontage contrôlé, puis remettre les montages de recette.",
+      "desired_en": "Observe a read, write and controlled unmount, then restore the acceptance mounts.",
+      "id": "EX03-C12",
+      "points": 17
+    },
+    {
+      "id": "EX03-C13",
+      "objective": "D06.02",
+      "method": "local",
+      "probe": "nfs",
+      "roles": [],
+      "persistent": false,
+      "depends": [],
+      "parameters": {
+        "path": "/mnt/ex200-ex03-nfs",
+        "kind": "mount",
+        "marker": "EX03 export"
+      },
+      "description": "Accéder à un export NFS",
+      "description_en": "Use an NFS export",
+      "desired": "Monter 10.200.20.10:/srv/ex200-nfs/ex03 sur /mnt/ex200-ex03-nfs en NFSv4.2, hard,nodev,nosuid. Lire le témoin « EX03 export ». Observer le démontage, puis restaurer la vue pour la correction.",
+      "desired_en": "Mount 10.200.20.10:/srv/ex200-nfs/ex03 at /mnt/ex200-ex03-nfs using NFSv4.2, hard,nodev,nosuid. Read the “EX03 export” witness. Observe the unmount, then restore the view for grading.",
+      "points": 17
+    },
+    {
+      "id": "EX03-C14",
+      "objective": "D06.03",
+      "method": "local",
+      "probe": "nfs",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "/mnt/ex200-ex03-auto/share",
+        "kind": "autofs",
+        "marker": "EX03 export"
+      },
+      "description": "Automonter l’export",
+      "description_en": "Automount the export",
+      "desired": "Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot.",
+      "desired_en": "Provide 10.200.20.10:/srv/ex200-nfs/ex03 via an indirect map at /mnt/ex200-ex03-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot.",
+      "points": 17
+    },
+    {
+      "id": "EX03-C15",
+      "objective": "D06.04",
+      "method": "local",
+      "probe": "storage",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "kind": "grow",
+        "parts": {
+          "keep": [
+            "storage_a",
+            1,
+            704
+          ],
+          "exchange": [
+            "storage_a",
+            2,
+            288
+          ],
+          "data": [
+            "storage_a",
+            3,
+            896
+          ],
+          "swap": [
+            "storage_a",
+            4,
+            352
+          ],
+          "pv1": [
+            "storage_b",
+            1,
+            4096
+          ],
+          "pv2": [
+            "storage_b",
+            2,
+            1024
+          ]
+        },
+        "mounts": {
+          "keep": "/mnt/ex200-ex03-keep",
+          "exchange": "/mnt/ex200-ex03-exchange",
+          "data": "/mnt/ex200-ex03-data",
+          "lv": "/mnt/ex200-ex03-lv",
+          "nfs": "/mnt/ex200-ex03-nfs",
+          "auto": "/mnt/ex200-ex03-auto"
+        },
+        "group": "ex200-ex03",
+        "lv_mib": 1408
+      },
+      "description": "Agrandir le LV et ext4",
+      "description_en": "Grow the LV and ext4",
+      "desired": "Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.",
+      "desired_en": "Extend work LV in ex200-ex03 to 1408 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex03-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.",
+      "points": 17
+    },
+    {
+      "id": "EX03-C16",
+      "objective": "D06.05",
+      "method": "local",
+      "probe": "permissions",
+      "roles": [],
+      "persistent": true,
+      "depends": [],
+      "parameters": {
+        "path": "shared",
+        "mode": "2770",
+        "kind": "dir",
+        "gid": 46103
+      },
+      "description": "Rétablir l’accès d’équipe",
+      "description_en": "Restore team access",
+      "desired": "Sous /var/lib/ex200-work/EX03, obtenir shared comme répertoire de groupe atelier03 (GID 46103) avec mode 2770. Un membre doit pouvoir écrire, un compte étranger doit être refusé.",
+      "desired_en": "In /var/lib/ex200-work/EX03, make shared a directory of group atelier03 (GID 46103) with mode 2770. A member must have write access and an unrelated account must be denied.",
+      "points": 17
+    },
+    {
+      "objective": "D06.05",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Confirmer l’accès effectif",
+      "description_en": "Verify effective access",
+      "desired": "Un membre doit pouvoir écrire dans shared et un compte étranger doit être refusé.",
+      "desired_en": "A member must be able to write in shared and an unrelated account must be denied.",
+      "id": "EX03-C17",
+      "points": 17
+    }
+  ]
+}

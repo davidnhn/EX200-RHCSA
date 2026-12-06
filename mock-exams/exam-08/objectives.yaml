@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "exam": "EX08",
+  "version": "2026.12.06.1",
+  "title": "Simulation complète D, reprise et recette",
+  "duration_minutes": 180,
+  "format": "Complet",
+  "profile": "rhcsa-exam",
+  "target": "exam01",
+  "peers": [
+    "infra01",
+    "server02"
+  ],
+  "storage": true,
+  "infra_web": true,
+  "objective_ids": [
+    "D01.02",
+    "D01.04",
+    "D01.06",
+    "D01.07",
+    "D01.09",
+    "D01.11",
+    "D02.02",
+    "D02.04",
+    "D03.02",
+    "D03.03",
+    "D04.02",
+    "D04.04",
+    "D04.06",
+    "D04.08",
+    "D04.10",
+    "D05.02",
+    "D05.04",
+    "D05.06",
+    "D06.02",
+    "D06.03",
+    "D06.05",
+    "D07.02",
+    "D07.04",
+    "D07.05",
+    "D07.06",
+    "D08.02",
+    "D08.03",
+    "D09.02",
+    "D09.03",
+    "D10.01",
+    "D10.04",
+    "D10.06",
+    "D10.07"
+  ],
+  "fixture": "Passation du site Dune",
+  "reference_text": "EX08 · registre Passation du site Dune\n",
+  "witness": "EX08 witness departure\n",
+  "volume_witness": "EX08 witness lv original\n",
+  "resources": [
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 22,
+      "owner": "sshd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 80,
+      "owner": "httpd"
+    },
+    {
+      "role": "infra01",
+      "protocol": "tcp",
+      "port": 2049,
+      "owner": "nfs"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 53,
+      "owner": "dnsmasq"
+    },
+    {
+      "role": "infra01",
+      "protocol": "udp",
+      "port": 123,
+      "owner": "chronyd"
+    },
+    {
+      "role": "exam01",
+      "protocol": "tcp",
+      "port": 18208,
+      "owner": "httpd"
+    }
+  ],
+  "tests": {
+    "positive": [
+      "tests/integration/lot07.bats#T-EXAM-GRADE",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ],
+    "negative": [
+      "tests/integration/lot07.bats#T-EXAM-GUARDS",
+      "tests/integration/lot07.bats#T-EXAM-PROBES"
+    ]
+  }
+}

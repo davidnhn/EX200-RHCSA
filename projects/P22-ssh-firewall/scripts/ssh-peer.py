@@ -21,24 +21,28 @@ def private_file(path):
             and info.st_nlink == 1 and path.parent.resolve() == path.parent)
 
 
-def pin_matches(text, keygen, fingerprint):
+def pin_matches(text, keygen, fingerprint, targets=TARGETS):
     fields = text.split()
     records = keygen.splitlines()
     return (len(text.splitlines()) == 1 and len(fields) == 3 and fields[1] == "ssh-ed25519"
-            and len(fields[0].split(",")) == 2 and set(fields[0].split(",")) == set(TARGETS)
+            and len(fields[0].split(",")) == 2 and set(fields[0].split(",")) == set(targets)
             and len(records) == 1 and len(records[0].split()) >= 2
             and re.fullmatch(r"SHA256:[A-Za-z0-9+/]{43}", fingerprint) is not None
             and records[0].split()[1] == fingerprint)
 
 
 def auth(scenario, family, known, fingerprint, good, other):
+    uid = {"guided": 45221, "autonomous": 45222, "challenge": 45223}[scenario]
+    return auth_for(TARGETS, f"ex200-ssh-{scenario}", uid, family, known, fingerprint, good, other)
+
+
+def auth_for(targets, account, uid, family, known, fingerprint, good, other):
     known, good, other = (Path(os.path.abspath(p)) for p in (known, good, other))
     if len({known, good, other}) != 3 or not all(private_file(p) for p in (known, good, other)):
         return False
     if not pin_matches(known.read_text(encoding="ascii"), subprocess.check_output(
-            ["ssh-keygen", "-lf", str(known), "-E", "sha256"], text=True, timeout=5), fingerprint):
+            ["ssh-keygen", "-lf", str(known), "-E", "sha256"], text=True, timeout=5), fingerprint, targets):
         return False
-    account = f"ex200-ssh-{scenario}"
     opts = ("BatchMode=yes", "IdentitiesOnly=yes", "IdentityAgent=none", "StrictHostKeyChecking=yes",
             f"UserKnownHostsFile={known}", "GlobalKnownHostsFile=/dev/null", "PasswordAuthentication=no",
             "KbdInteractiveAuthentication=no", "PreferredAuthentications=publickey", "ConnectTimeout=3",
@@ -46,17 +50,19 @@ def auth(scenario, family, known, fingerprint, good, other):
     base = ["ssh", "-F", "/dev/null", "-" + family]
     for option in opts:
         base.extend(("-o", option))
-    args = ["-l", account, TARGETS[int(family == "6")], "id -un && id -u"]
+    args = ["-l", account, targets[int(family == "6")], "id -un && id -u"]
     accepted, refused = [subprocess.run([*base, "-i", str(key), *args], capture_output=True, timeout=8, text=True)
                          for key in (good, other)]
-    uid = {"guided": 45221, "autonomous": 45222, "challenge": 45223}[scenario]
     return (accepted.returncode == 0 and accepted.stdout.splitlines() == [account, str(uid)] and
             refused.returncode == 255 and "Permission denied (publickey)" in refused.stderr)
 
 
 def denied(role, family):
     index = int(family == "6")
-    source, target = PEERS[role][index], TARGETS[index]
+    return ssh_decision(PEERS[role][index], TARGETS[index], family, False)
+
+
+def ssh_decision(source, target, family, allow):
     routes = json.loads(subprocess.check_output(["ip", "-j", "-" + family, "route", "get", target], timeout=4))
     if len(routes) != 1 or routes[0].get("gateway") or not routes[0].get("dev"):
         return False
@@ -64,12 +70,18 @@ def denied(role, family):
     if not actual or ipaddress.ip_address(source) != ipaddress.ip_address(actual):
         return False
     try:
-        with socket.create_connection((target, 22), timeout=3, source_address=(source, 0)):
-            return False
+        connection = socket.create_connection((target, 22), timeout=3, source_address=(source, 0))
     except TimeoutError:
-        return True
+        return not allow
     except OSError:
         return False
+    with connection:
+        if not allow:
+            return False
+        try:
+            return connection.recv(512).startswith(b"SSH-2.0-")
+        except OSError:
+            return False
 
 
 if __name__ == "__main__":
