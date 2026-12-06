@@ -1,5 +1,7 @@
 # Recette P10
 
+Le validateur exécute aussi un cas généré au seuil et en dérive. Reproduire le cas avec `bash scripts/validate.sh NOM_WORKSPACE --seed 73120`. Utiliser un compte d’essai ordinaire dédié. [Limites du lanceur](../../../tests/README.md)
+
 Les cas automatisés sont identifiés dans le [manifeste](../objectives.yaml). Appliquer le [protocole de validation](../../../docs/vm-validation.md) sur RHEL 10 à part.
 
 ## P10-M01

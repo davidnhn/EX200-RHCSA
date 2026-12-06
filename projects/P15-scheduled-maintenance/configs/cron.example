@@ -1,0 +1,4 @@
+# Format /etc/cron.d : après les cinq champs temporels vient l'utilisateur.
+SHELL=/bin/bash
+PATH=/usr/bin:/bin
+* * * * * ex200schedule /usr/bin/bash /usr/local/libexec/ex200-p15-mark.sh guided cron 0000000000000000

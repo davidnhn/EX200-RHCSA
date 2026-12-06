@@ -17,12 +17,12 @@ Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md).
 | [P08 — Flatpak Application Management](P08-flatpak/README.md) | 3 | P06 | D02.03, D02.04 | Gérer remotes, applications et runtimes en contexte isolé. | Partiel |
 | [P09 — Bash Scripting Fundamentals](P09-bash-scripting/README.md) | 3 | P01 P02 | D03.01, D03.02, D03.03 | Écrire et corriger des scripts traitant des entrées variées. | Implémenté |
 | [P10 — System Administration Toolkit](P10-admin-toolkit/README.md) | 3 | P03 P04 P09 | D03.04 | Assembler des outils de contrôle et d’inventaire. | Implémenté |
-| P11 — Process and Performance Management | 4 | P01 | D04.04, D04.05, D04.06 | Piloter charges, priorités et profils TuneD. | Prévu |
-| P12 — Systemd Service Administration | 4 | P03 P06 | D04.09, D07.02 | Administrer unités et services joignables depuis un pair. | Prévu |
-| P13 — Linux Logging and Diagnostics | 4 | P02 P12 | D04.07, D04.08 | Interpréter et préserver les journaux de plusieurs boots. | Prévu |
-| P14 — Boot and System Recovery | 4 | P12 P13 | D04.01, D04.02, D04.03, D07.03, D07.06 | Travailler cibles, GRUB et récupération à la console. | Prévu |
-| P15 — Scheduled Maintenance | 4 | P09 P12 | D07.01 | Administrer at, cron et calendriers systemd. | Prévu |
-| P16 — Internal Time Synchronization | 4 | P12 | D07.04 | Synchroniser un client auprès d’une horloge isolée. | Prévu |
+| [P11 — Process and Performance Management](P11-process-performance/README.md) | 4 | P01 | D04.04, D04.05, D04.06 | Piloter charges, priorités et profils TuneD. | Partiel |
+| [P12 — Systemd Service Administration](P12-systemd-services/README.md) | 4 | P03 P06 | D04.09, D07.02 | Administrer unités et services joignables depuis un pair. | Partiel |
+| [P13 — Linux Logging and Diagnostics](P13-system-logging/README.md) | 4 | P02 P12 | D04.07, D04.08 | Interpréter et préserver les journaux de plusieurs boots. | Partiel |
+| [P14 — Boot and System Recovery](P14-boot-recovery/README.md) | 4 | P12 P13 | D04.01, D04.02, D04.03, D07.03, D07.06 | Travailler cibles, GRUB et récupération à la console. | Partiel |
+| [P15 — Scheduled Maintenance](P15-scheduled-maintenance/README.md) | 4 | P09 P12 | D07.01 | Administrer at, cron et calendriers systemd. | Partiel |
+| [P16 — Internal Time Synchronization](P16-time-synchronization/README.md) | 4 | P12 | D07.04 | Synchroniser un client auprès d’une horloge isolée. | Partiel |
 | P17 — Disk Partitioning and Filesystems | 5 | P01 | D05.01, D06.01 | Gérer partitions GPT, ext4, VFAT et XFS. | Prévu |
 | P18 — Logical Volume Management | 5 | P17 | D05.02, D05.03, D05.04, D06.04 | Construire et agrandir la topologie PV, VG et LV. | Prévu |
 | P19 — Persistent Mounts and Swap | 5 | P14 P18 | D05.05, D05.06 | Garantir montages et swap après redémarrage. | Prévu |

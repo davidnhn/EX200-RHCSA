@@ -17,7 +17,7 @@ objectives:
     independent: [P10-E01]
     challenge: P10-C01
     incidents: [P10-I01, P10-I02]
-    assertions: [P10-A01, P10-A02, P10-A03, P10-A04]
+    assertions: [P10-A01, P10-A02, P10-A03, P10-A04, P10-A05]
     tests:
       positive: ['tests/integration/lot03.bats#T-P10-AUDIT']
       negative: ['tests/integration/lot03.bats#T-P10-AUDIT']

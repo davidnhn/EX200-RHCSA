@@ -1,0 +1,22 @@
+[Unit]
+Description=EX200 P12 HTTP %i
+Wants=network-online.target
+Requires=ex200-p12-ready@%i.service
+After=network-online.target ex200-p12-ready@%i.service
+
+[Service]
+Type=exec
+User=ex200p12
+Group=ex200p12
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/libexec/ex200-p12.py serve %i
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

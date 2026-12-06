@@ -1,0 +1,13 @@
+[Unit]
+Description=EX200 P15 intervention programmée (guided)
+
+[Service]
+Type=oneshot
+User=ex200schedule
+Group=ex200schedule
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ex200-p15/guided
+# Remplacer le marqueur pédagogique avant installation.
+ExecStart=/usr/bin/bash /usr/local/libexec/ex200-p15-mark.sh guided timer 0000000000000000

@@ -1,0 +1,45 @@
+schema: 2
+project: P13
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P13-G01: 03-guided-lab.md
+  P13-E01: 04-independent-lab.md
+  P13-C01: 08-challenge.md
+incidents:
+  P13-I01: 05-troubleshooting.md
+  P13-I02: 05-troubleshooting.md
+observations:
+  P13-M01: tests/README.md
+  P13-M02: tests/README.md
+objectives:
+  D04.07:
+    guided: P13-G01
+    independent: [P13-E01]
+    challenge: P13-C01
+    incidents: [P13-I01, P13-I02]
+    assertions: [P13-A01, P13-A02]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P13-JOURNAL']
+      negative: ['tests/integration/lot04.bats#T-P13-JOURNAL']
+    manual: [P13-M01, P13-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Conserver puis relire un journal réel à travers un reboot RHEL 10.
+    evidence: []
+  D04.08:
+    guided: P13-G01
+    independent: [P13-E01]
+    challenge: P13-C01
+    incidents: [P13-I01, P13-I02]
+    assertions: [P13-A02, P13-A03]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P13-JOURNAL']
+      negative: ['tests/integration/lot04.bats#T-P13-JOURNAL']
+    manual: [P13-M01, P13-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Conserver puis relire un journal réel à travers un reboot RHEL 10.
+    evidence: []

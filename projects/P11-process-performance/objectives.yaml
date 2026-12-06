@@ -1,0 +1,58 @@
+schema: 2
+project: P11
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P11-G01: 03-guided-lab.md
+  P11-E01: 04-independent-lab.md
+  P11-C01: 08-challenge.md
+incidents:
+  P11-I01: 05-troubleshooting.md
+  P11-I02: 05-troubleshooting.md
+observations:
+  P11-M01: tests/README.md
+  P11-M02: tests/README.md
+objectives:
+  D04.04:
+    guided: P11-G01
+    independent: [P11-E01]
+    challenge: P11-C01
+    incidents: [P11-I01, P11-I02]
+    assertions: [P11-A01]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+      negative: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+    manual: [P11-M01, P11-M02]
+    solution: solutions/solution.md
+    persistent: false
+    verification_pending: Processus, priorités et TuneD à observer sous RHEL 10.
+    evidence: []
+  D04.05:
+    guided: P11-G01
+    independent: [P11-E01]
+    challenge: P11-C01
+    incidents: [P11-I01, P11-I02]
+    assertions: [P11-A01]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+      negative: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+    manual: [P11-M01, P11-M02]
+    solution: solutions/solution.md
+    persistent: false
+    verification_pending: Processus, priorités et TuneD à observer sous RHEL 10.
+    evidence: []
+  D04.06:
+    guided: P11-G01
+    independent: [P11-E01]
+    challenge: P11-C01
+    incidents: [P11-I01, P11-I02]
+    assertions: [P11-A02, P11-A03, P11-A04, P11-A05]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+      negative: ['tests/integration/lot04.bats#T-P11-IDENTITY']
+    manual: [P11-M01, P11-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Processus, priorités et TuneD à observer sous RHEL 10.
+    evidence: []

@@ -1,0 +1,30 @@
+schema: 2
+project: P15
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P15-G01: 03-guided-lab.md
+  P15-E01: 04-independent-lab.md
+  P15-C01: 08-challenge.md
+incidents:
+  P15-I01: 05-troubleshooting.md
+  P15-I02: 05-troubleshooting.md
+observations:
+  P15-M01: tests/README.md
+  P15-M02: tests/README.md
+objectives:
+  D07.01:
+    guided: P15-G01
+    independent: [P15-E01]
+    challenge: P15-C01
+    incidents: [P15-I01, P15-I02]
+    assertions: [P15-A01, P15-A02, P15-A03, P15-A04, P15-A05, P15-A06, P15-A07]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P15-WINDOW']
+      negative: ['tests/integration/lot04.bats#T-P15-WINDOW']
+    manual: [P15-M01, P15-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer les trois déclenchements réels, le rattrapage et le nouveau boot.
+    evidence: []

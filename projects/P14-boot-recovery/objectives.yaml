@@ -1,0 +1,98 @@
+schema: 2
+project: P14
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P14-G01: 03-guided-lab.md
+  P14-G02: 03-guided-lab.md
+  P14-G03: 03-guided-lab.md
+  P14-G04: 03-guided-lab.md
+  P14-G05: 03-guided-lab.md
+  P14-E01: 04-independent-lab.md
+  P14-E02: 04-independent-lab.md
+  P14-E03: 04-independent-lab.md
+  P14-E04: 04-independent-lab.md
+  P14-E05: 04-independent-lab.md
+  P14-C01: 08-challenge.md
+incidents:
+  P14-I01: 05-troubleshooting.md
+  P14-I02: 05-troubleshooting.md
+observations:
+  P14-M01: tests/README.md
+  P14-M02: tests/README.md
+objectives:
+  D04.01:
+    guided: P14-G01
+    independent: [P14-E01]
+    challenge: P14-C01
+    incidents: [P14-I01, P14-I02]
+    assertions: [P14-A01, P14-A03]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+      negative: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+    manual: [P14-M01, P14-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer démarrages, récupération du clone et restauration réelles depuis la console RHEL 10.
+    evidence: []
+  D04.02:
+    guided: P14-G02
+    independent: [P14-E02]
+    challenge: P14-C01
+    incidents: [P14-I01, P14-I02]
+    assertions: [P14-A02, P14-A03]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+      negative: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+    manual: [P14-M01, P14-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer démarrages, récupération du clone et restauration réelles depuis la console RHEL 10.
+    evidence: []
+  D04.03:
+    guided: P14-G03
+    independent: [P14-E03]
+    challenge: P14-C01
+    incidents: [P14-I01, P14-I02]
+    assertions: [P14-A03, P14-A06]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+      negative: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+    manual: [P14-M01, P14-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer démarrages, récupération du clone et restauration réelles depuis la console RHEL 10.
+    evidence: []
+  D07.03:
+    guided: P14-G04
+    independent: [P14-E04]
+    challenge: P14-C01
+    incidents: [P14-I01, P14-I02]
+    assertions: [P14-A02, P14-A03]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+      negative: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+    manual: [P14-M01, P14-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer démarrages, récupération du clone et restauration réelles depuis la console RHEL 10.
+    evidence: []
+  D07.06:
+    guided: P14-G05
+    independent: [P14-E05]
+    challenge: P14-C01
+    incidents: [P14-I01, P14-I02]
+    assertions: [P14-A04, P14-A05]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+      negative: ['tests/integration/lot04.bats#T-P14-CMDLINE']
+    manual: [P14-M01, P14-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer démarrages, récupération du clone et restauration réelles depuis la console RHEL 10.
+    evidence: []

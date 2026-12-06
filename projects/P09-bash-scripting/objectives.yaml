@@ -17,7 +17,7 @@ objectives:
     independent: [P09-E01]
     challenge: P09-C01
     incidents: [P09-I02]
-    assertions: [P09-A01, P09-A05, P09-A06, P09-A07]
+    assertions: [P09-A01, P09-A05, P09-A06, P09-A07, P09-A09]
     tests:
       positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
       negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']
@@ -30,7 +30,7 @@ objectives:
     independent: [P09-E01]
     challenge: P09-C01
     incidents: [P09-I01, P09-I02]
-    assertions: [P09-A01, P09-A02, P09-A03, P09-A07, P09-A08]
+    assertions: [P09-A01, P09-A02, P09-A03, P09-A07, P09-A08, P09-A09, P09-A10]
     tests:
       positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
       negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']
@@ -43,7 +43,7 @@ objectives:
     independent: [P09-E01]
     challenge: P09-C01
     incidents: [P09-I01]
-    assertions: [P09-A02, P09-A04, P09-A05]
+    assertions: [P09-A02, P09-A04, P09-A05, P09-A10]
     tests:
       positive: ['tests/integration/lot03.bats#T-P09-PROGRAM']
       negative: ['tests/integration/lot03.bats#T-P09-PROGRAM']

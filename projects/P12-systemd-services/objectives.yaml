@@ -1,0 +1,45 @@
+schema: 2
+project: P12
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P12-G01: 03-guided-lab.md
+  P12-E01: 04-independent-lab.md
+  P12-C01: 08-challenge.md
+incidents:
+  P12-I01: 05-troubleshooting.md
+  P12-I02: 05-troubleshooting.md
+observations:
+  P12-M01: tests/README.md
+  P12-M02: tests/README.md
+objectives:
+  D04.09:
+    guided: P12-G01
+    independent: [P12-E01]
+    challenge: P12-C01
+    incidents: [P12-I01, P12-I02]
+    assertions: [P12-A01, P12-A03, P12-A05, P12-A06, P12-A07, P12-A08]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P12-HTTP']
+      negative: ['tests/integration/lot04.bats#T-P12-HTTP']
+    manual: [P12-M01, P12-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Réaliser les transactions systemd et les sondes d’arrêt et de reprise entre les invités.
+    evidence: []
+  D07.02:
+    guided: P12-G01
+    independent: [P12-E01]
+    challenge: P12-C01
+    incidents: [P12-I01, P12-I02]
+    assertions: [P12-A02, P12-A03, P12-A04, P12-A06, P12-A07, P12-A08]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P12-HTTP']
+      negative: ['tests/integration/lot04.bats#T-P12-HTTP']
+    manual: [P12-M01, P12-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Réaliser les transactions systemd et les sondes d’arrêt et de reprise entre les invités.
+    evidence: []

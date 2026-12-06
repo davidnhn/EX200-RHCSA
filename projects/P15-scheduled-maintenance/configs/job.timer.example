@@ -1,0 +1,11 @@
+[Unit]
+Description=EX200 P15 calendrier (guided)
+
+[Timer]
+OnCalendar=*-*-* *:*:20 UTC
+AccuracySec=1s
+Persistent=true
+Unit=ex200-p15-guided.service
+
+[Install]
+WantedBy=timers.target

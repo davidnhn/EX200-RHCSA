@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-06 — Lot 4
+
+- P11 à P16 couvrent processus et TuneD, services systemd, journaux durables, démarrage et récupération, at/cron/timers et Chrony.
+- Diagnostic Flatpak par couche et portée, recette DNF avec inventaires avant/après, cas Bash générés à graine et nouveau relevé du laboratoire.
+- Matrice et catalogue mis à jour. [Rapport du lot 4](reports/lot-04.md)
+
 ## 2026-12-05 — Lot 3
 
 - Projets P06 à P08 sur les paquets RPM, les dépôts DNF et les remotes Flatpak. Sources originales, constructeurs de dépôts signés, procédures hors ligne et ateliers de dépannage.

@@ -1,0 +1,14 @@
+[Unit]
+Description=EX200 P12 prepare %i
+
+[Service]
+Type=oneshot
+User=ex200p12
+Group=ex200p12
+RuntimeDirectory=ex200-p12-%i
+RuntimeDirectoryMode=0755
+ExecStart=/usr/bin/python3 /usr/local/libexec/ex200-p12.py prepare %i
+RemainAfterExit=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes

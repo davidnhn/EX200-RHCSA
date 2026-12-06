@@ -1,0 +1,30 @@
+schema: 2
+project: P16
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P16-G01: 03-guided-lab.md
+  P16-E01: 04-independent-lab.md
+  P16-C01: 08-challenge.md
+incidents:
+  P16-I01: 05-troubleshooting.md
+  P16-I02: 05-troubleshooting.md
+observations:
+  P16-M01: tests/README.md
+  P16-M02: tests/README.md
+objectives:
+  D07.04:
+    guided: P16-G01
+    independent: [P16-E01]
+    challenge: P16-C01
+    incidents: [P16-I01, P16-I02]
+    assertions: [P16-A01, P16-A02, P16-A03, P16-A04]
+    tests:
+      positive: ['tests/integration/lot04.bats#T-P16-SOURCES']
+      negative: ['tests/integration/lot04.bats#T-P16-SOURCES']
+    manual: [P16-M01, P16-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Mesurer l’acquisition NTP et la reprise de service sur les VM RHEL 10.
+    evidence: []

@@ -11,8 +11,8 @@ source "$lib/workspace.sh"
 source "$lib/assertions.sh"
 # shellcheck source=/dev/null
 source "$lib/script-testing.sh"
-[[ $# == 1 ]] || {
-    lab_usage "$0 NOM_WORKSPACE"
+[[ $# == 1 || ($# == 3 && $2 == --seed && $3 =~ ^[0-9]{1,9}$) ]] || {
+    lab_usage "$0 NOM_WORKSPACE [--seed GRAINE]"
     exit 2
 }
 lab_open_workspace "$project" "$1" || {
@@ -47,6 +47,17 @@ probe() {
     lab_regular_artifact "$WORK" "$script" || return 1
     lab_script_case "$WORK/$script" /usr/bin:/bin "$@"
 }
+probe_generated() (
+    local stage generated_threshold generated_label
+    stage=$(mktemp -d -- /tmp/ex200-p09.XXXXXXXX) || return 1
+    trap 'rm -f -- "$stage"/{stock,expected,filtered,invalid,threshold,label}; rmdir -- "$stage" || exit 1' EXIT
+    python3 "$project/scripts/generate-case.py" "$1" "$SCENARIO" "$stage" || return 1
+    generated_threshold=$(<"$stage/threshold")
+    generated_label=$(<"$stage/label")
+    probe 0 "$(<"$stage/expected")"$'\n' '' "$generated_threshold" "$stage/stock" &&
+        probe 0 "$(<"$stage/filtered")"$'\n' '' "$generated_threshold" "$stage/stock" "$generated_label" "$generated_label" 'hors liste' &&
+        probe 65 '' DATA "$generated_threshold" "$stage/invalid" "$generated_label"
+)
 for file in stock.tsv invalid.tsv empty.tsv; do
     lab_regular_artifact "$WORK" "$file" || {
         lab_log REFUS 'Fixture absente ou redirigée'
@@ -62,4 +73,7 @@ lab_expect P09-A05 'Argument numérique invalide' probe 64 '' USAGE '7z' "$WORK/
 lab_expect P09-A06 'Fichier absent et code entrée' probe 66 '' INPUT "$threshold" "$WORK/absent.tsv"
 lab_expect P09-A07 'Donnée invalide et sortie atomique' probe 65 '' DATA "$threshold" "$WORK/invalid.tsv"
 lab_expect P09-A08 'Aucun label correspondant' probe 0 '' '' "$threshold" "$WORK/stock.tsv" 'nom non présent'
+seed=${3:-37261}
+lab_expect P09-A09 'Jeu généré, ordre, doublons, limites et code de données' probe_generated "$seed"
+lab_expect P09-A10 'Autre seuil et filtre avec données indépendantes' probe_generated "$((10#$seed + 44682))"
 lab_report_end
