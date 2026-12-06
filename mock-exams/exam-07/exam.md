@@ -157,7 +157,7 @@ Livrer le profil actif ex200-ex07 sur la seule carte inventoriée. Adresses 10.2
 
 ### EX07-C31 — Filtrage des deux sources (8 pts)
 
-Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.
+Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot.
 
 ## EX07-T09 — Utilisateurs et groupes
 

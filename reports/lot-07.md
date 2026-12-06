@@ -25,7 +25,7 @@ Les quatre simulations complètes couvrent les 62 objectifs. D07.05 distingue l�
 | A02 | Contrat commun pour les rôles, profils, adresses, snapshots et preuves. L’observation des médias d’exam01 applique son propre inventaire. Les tests refusent les mélanges de profils et d’identités. |
 | A03 | P25 remonte les assertions enfants et leur statut typé. La notation distingue les pertes observées des éléments encore non évalués. |
 | A04 | Trois états initiaux P25 sélectionnés par scénario. Le contrôle observe les écarts bornés et demande un relevé de pair. Seul l’arrêt guidé peut être injecté automatiquement. |
-| A05 | P23 filtre la fenêtre, le boot et le chemin/inode liés à l’événement. P24 et le moteur contrôlent le caractère persistant du booléen et documentent la recette différentielle. |
+| A05 | P23 filtre la fenêtre, le boot et le chemin/inode liés à l’événement. EX04, EX06 et EX08 prévoient un relevé manuel distinct pour le passage permissif et le retour à enforcing. P24 et le moteur contrôlent le caractère persistant du booléen et documentent la recette différentielle. |
 | A06 | Vérification des correspondances bilingues, ports de rôle, périmètres, dépendances et états initiaux distincts. Les conditions de reprise et les preuves intermédiaires sont propres aux scénarios. |
 | A07 | Wrappers installés sous la copie revue. Fichiers privés lus en JSON, scripts de candidat exécutés en compte ordinaire et preuves externes conservées par l’évaluateur. |
 

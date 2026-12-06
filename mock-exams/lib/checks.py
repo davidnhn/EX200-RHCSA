@@ -134,8 +134,9 @@ def links(state, p):
 
 def permissions(state, p):
     props = info(state.work, p["path"])
+    expected_type = stat.S_ISDIR if p.get("kind") == "dir" else stat.S_ISREG
     return (stat.S_IMODE(props.st_mode) == int(p["mode"], 8)
-            and (p.get("kind") != "dir" or stat.S_ISDIR(props.st_mode))
+            and expected_type(props.st_mode)
             and (p.get("gid") is None or props.st_gid == p["gid"]))
 
 

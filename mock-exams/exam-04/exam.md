@@ -26,7 +26,7 @@ Depuis server02, vérifier l’arrivée d’une bannière SSH d’exam01 sur IPv
 
 ### EX04-C05 — Filtrage des deux sources (23 pts)
 
-Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.
+Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot.
 
 ## EX04-T10 — Sécurité
 
@@ -42,7 +42,7 @@ Dans une nouvelle session de connexion exam-candidate, le masque par défaut est
 
 Depuis server02, atteindre exam-candidate avec la clé d’exercice approuvée et l’empreinte hôte vérifiée en console. Une autre clé doit être refusée sans repli vers le mot de passe, dans les deux familles.
 
-### EX04-C09 — Enforcing et permissive (23 pts)
+### EX04-C09 — Enforcing et permissive (12 pts)
 
 Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.
 
@@ -61,3 +61,7 @@ Publier /probe.txt sur le port TCP 18204 d’exam01 avec le vrai Apache en enfor
 ### EX04-C13 — Relais inverse restreint (23 pts)
 
 Le chemin /relay/probe.txt du port 18204 doit relayer exclusivement le témoin « EX04 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403).
+
+### EX04-C14 — Observer le mode permissif transitoire (11 pts)
+
+En console sur la VM isolée et avec l’évaluateur, observer brièvement le mode permissif puis rétablir enforcing dans le même boot. Conserver les deux lectures avec leur heure et le boot ID. Achever les tests Web en enforcing.

@@ -157,7 +157,7 @@ Deliver active profile ex200-ex07 on the only inventoried adapter. Addresses 10.
 
 ### EX07-C31 — Restrict both source families (8 pts)
 
-exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.
+exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective firewalld policy. Repeat after reboot.
 
 ## EX07-T09 — Users and groups
 

@@ -781,7 +781,7 @@
       "description_en": "Enforcing and permissive modes",
       "desired": "Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.",
       "desired_en": "Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.",
-      "points": 7
+      "points": 4
     },
     {
       "id": "EX08-C38",
@@ -818,6 +818,23 @@
       "desired": "Publier /probe.txt sur le port TCP 18208 d’exam01 avec le vrai Apache en enforcing. Associer localement ce port à http_port_t. La réponse attendue est « EX08 web » suivie d’un saut de ligne et doit survivre au reboot.",
       "desired_en": "Publish /probe.txt on exam01 TCP port 18208 using real Apache in enforcing mode. Assign that port locally to http_port_t. The expected response is “EX08 web” with a newline and must survive reboot.",
       "points": 7
+    },
+    {
+      "id": "EX08-C40",
+      "objective": "D10.04",
+      "method": "manual",
+      "probe": null,
+      "roles": [
+        "exam01"
+      ],
+      "persistent": false,
+      "depends": [],
+      "parameters": {},
+      "description": "Observer le mode permissif transitoire",
+      "description_en": "Observe temporary permissive mode",
+      "desired": "En console sur la VM isolée et avec l’évaluateur, observer brièvement le mode permissif puis rétablir enforcing dans le même boot. Conserver les deux lectures avec leur heure et le boot ID. Achever les tests Web en enforcing.",
+      "desired_en": "At the isolated VM console with the assessor, briefly observe permissive mode and restore enforcing in the same boot. Record both readings with their times and boot ID. Complete web tests in enforcing mode.",
+      "points": 3
     }
   ]
 }

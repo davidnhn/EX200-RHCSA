@@ -145,7 +145,7 @@ Set the static name ex06.lab.test. infra01 DNS, the configured resolver and NSS 
 
 ### EX06-C28 — Restrict both source families (9 pts)
 
-exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.
+exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective firewalld policy. Repeat after reboot.
 
 ## EX06-T09 — Users and groups
 
@@ -163,7 +163,7 @@ Allow operator06 to run “/usr/bin/systemctl status sshd.service” with sudo. 
 
 In a new exam-candidate login session, the default umask is 0027. Verify it on a newly created file and directory without changing existing permissions.
 
-### EX06-C32 — Enforcing and permissive modes (8 pts)
+### EX06-C32 — Enforcing and permissive modes (4 pts)
 
 Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.
 
@@ -174,3 +174,7 @@ Restore the expected httpd_sys_content_t context of /srv/ex200-ex06-web/probe.tx
 ### EX06-C34 — Restricted reverse proxy (8 pts)
 
 On port 18206, /relay/probe.txt must proxy only the “EX06 backend” fixture on infra01. Persist the specific relay boolean. Keep broad network connection permission off and /holdback.txt unavailable (HTTP 403).
+
+### EX06-C35 — Observe temporary permissive mode (4 pts)
+
+At the isolated VM console with the assessor, briefly observe permissive mode and restore enforcing in the same boot. Record both readings with their times and boot ID. Complete web tests in enforcing mode.

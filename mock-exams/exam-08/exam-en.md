@@ -183,7 +183,7 @@ Deliver atelier08, GID 46108, with operator08 as its only declared supplementary
 
 In zone ex200-ex08 on the sole internal adapter, allow TCP 18208 at runtime and permanently. Preserve the exercise SSH restrictions when assessed, and leave other zones intact.
 
-### EX08-C37 — Enforcing and permissive modes (7 pts)
+### EX08-C37 — Enforcing and permissive modes (4 pts)
 
 Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.
 
@@ -194,3 +194,7 @@ Restore the expected httpd_sys_content_t context of /srv/ex200-ex08-web/probe.tx
 ### EX08-C39 — Confined Apache port (7 pts)
 
 Publish /probe.txt on exam01 TCP port 18208 using real Apache in enforcing mode. Assign that port locally to http_port_t. The expected response is “EX08 web” with a newline and must survive reboot.
+
+### EX08-C40 — Observe temporary permissive mode (3 pts)
+
+At the isolated VM console with the assessor, briefly observe permissive mode and restore enforcing in the same boot. Record both readings with their times and boot ID. Complete web tests in enforcing mode.

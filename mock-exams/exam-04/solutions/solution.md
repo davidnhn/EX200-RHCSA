@@ -33,7 +33,7 @@ Contrôle · Depuis server02, vérifier l’arrivée d’une bannière SSH d’e
 
 Vérifier réseau, rôle et preuve du pair. Faire le test depuis la source prévue et relever la décision et sa raison. Pour SSH, vérifier le pin en console, sélectionner la clé attendue et interdire tout repli. Distinguer identité, refus réseau et refus d’authentification.
 
-Contrôle · Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot. [Projet P22](../../../projects/P22-ssh-firewall/README.md)
+Contrôle · Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot. [Projet P22](../../../projects/P22-ssh-firewall/README.md)
 
 ## EX04-C06 · Ouverture Web dédiée
 
@@ -83,6 +83,10 @@ Confronter le backend direct et le relais. Après le refus name_connect attribu�
 
 Contrôle · Le chemin /relay/probe.txt du port 18204 doit relayer exclusivement le témoin « EX04 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403). [Projet P24](../../../projects/P24-selinux-web-server/README.md)
 
+## EX04-C14 · Observer le mode permissif transitoire
+
+Identifier le snapshot et garder la console. Lire getenforce, puis effectuer le passage temporaire sous le regard de l’évaluateur. Utiliser setenforce 0 pour le mode courant permissif et setenforce 1 pour reprendre enforcing. Le fichier /etc/selinux/config fixe le défaut du prochain boot. Observer le résultat du service seulement après le retour à enforcing. [Recette P23](../../../projects/P23-selinux-fundamentals/03-guided-lab.md)
+
 ## Grille de révision
 
 | Critère | Objectif | Projet |
@@ -100,3 +104,4 @@ Contrôle · Le chemin /relay/probe.txt du port 18204 doit relayer exclusivement
 | EX04-C11 | D10.06 | P23 |
 | EX04-C12 | D10.07 | P24 |
 | EX04-C13 | D10.08 | P24 |
+| EX04-C14 | D10.04 | P23 |

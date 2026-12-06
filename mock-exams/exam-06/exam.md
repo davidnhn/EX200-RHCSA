@@ -145,7 +145,7 @@ Configurer le nom statique ex06.lab.test. Le DNS d’infra01, le résolveur conf
 
 ### EX06-C28 — Filtrage des deux sources (9 pts)
 
-Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.
+Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot.
 
 ## EX06-T09 — Utilisateurs et groupes
 
@@ -163,7 +163,7 @@ Permettre à operator06 de consulter avec sudo « /usr/bin/systemctl status sshd
 
 Dans une nouvelle session de connexion exam-candidate, le masque par défaut est 0027. Vérifier l’effet sur un nouveau fichier et un nouveau répertoire sans toucher aux modes existants.
 
-### EX06-C32 — Enforcing et permissive (8 pts)
+### EX06-C32 — Enforcing et permissive (4 pts)
 
 Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.
 
@@ -174,3 +174,7 @@ Rétablir le contexte httpd_sys_content_t attendu de /srv/ex200-ex06-web/probe.t
 ### EX06-C34 — Relais inverse restreint (8 pts)
 
 Le chemin /relay/probe.txt du port 18206 doit relayer exclusivement le témoin « EX06 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403).
+
+### EX06-C35 — Observer le mode permissif transitoire (4 pts)
+
+En console sur la VM isolée et avec l’évaluateur, observer brièvement le mode permissif puis rétablir enforcing dans le même boot. Conserver les deux lectures avec leur heure et le boot ID. Achever les tests Web en enforcing.

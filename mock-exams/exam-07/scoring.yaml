@@ -751,8 +751,8 @@
       "parameters": {},
       "description": "Filtrage des deux sources",
       "description_en": "Restrict both source families",
-      "desired": "Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot.",
-      "desired_en": "exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.",
+      "desired": "Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot.",
+      "desired_en": "exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective firewalld policy. Repeat after reboot.",
       "points": 8
     },
     {

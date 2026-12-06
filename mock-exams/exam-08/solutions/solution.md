@@ -239,6 +239,10 @@ Choisir le port libre prévu, observer le refus de liaison puis étiqueter local
 
 Contrôle · Publier /probe.txt sur le port TCP 18208 d’exam01 avec le vrai Apache en enforcing. Associer localement ce port à http_port_t. La réponse attendue est « EX08 web » suivie d’un saut de ligne et doit survivre au reboot. [Projet P24](../../../projects/P24-selinux-web-server/README.md)
 
+## EX08-C40 · Observer le mode permissif transitoire
+
+Identifier le snapshot et garder la console. Lire getenforce, puis effectuer le passage temporaire sous le regard de l’évaluateur. Utiliser setenforce 0 pour le mode courant permissif et setenforce 1 pour reprendre enforcing. Le fichier /etc/selinux/config fixe le défaut du prochain boot. Observer le résultat du service seulement après le retour à enforcing. [Recette P23](../../../projects/P23-selinux-fundamentals/03-guided-lab.md)
+
 ## Grille de révision
 
 | Critère | Objectif | Projet |
@@ -282,3 +286,4 @@ Contrôle · Publier /probe.txt sur le port TCP 18208 d’exam01 avec le vrai Ap
 | EX08-C37 | D10.04 | P23 |
 | EX08-C38 | D10.06 | P23 |
 | EX08-C39 | D10.07 | P24 |
+| EX08-C40 | D10.04 | P23 |

@@ -183,7 +183,7 @@ Livrer atelier08 de GID 46108, avec operator08 comme seul membre supplémentaire
 
 Dans la zone ex200-ex08 de la seule carte interne, rendre le port TCP 18208 autorisé en runtime et permanent. Conserver le filtrage SSH du jeu s’il est évalué et préserver les autres zones.
 
-### EX08-C37 — Enforcing et permissive (7 pts)
+### EX08-C37 — Enforcing et permissive (4 pts)
 
 Observer le passage contrôlé au mode permissif et le retour immédiat à enforcing sur le snapshot autorisé. Le mode courant et la configuration pour le prochain boot doivent être enforcing.
 
@@ -194,3 +194,7 @@ Rétablir le contexte httpd_sys_content_t attendu de /srv/ex200-ex08-web/probe.t
 ### EX08-C39 — Port Apache confiné (7 pts)
 
 Publier /probe.txt sur le port TCP 18208 d’exam01 avec le vrai Apache en enforcing. Associer localement ce port à http_port_t. La réponse attendue est « EX08 web » suivie d’un saut de ligne et doit survivre au reboot.
+
+### EX08-C40 — Observer le mode permissif transitoire (3 pts)
+
+En console sur la VM isolée et avec l’évaluateur, observer brièvement le mode permissif puis rétablir enforcing dans le même boot. Conserver les deux lectures avec leur heure et le boot ID. Achever les tests Web en enforcing.

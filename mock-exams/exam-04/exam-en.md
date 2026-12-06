@@ -26,7 +26,7 @@ From server02, verify an exam01 SSH banner over IPv4 and IPv6, including after r
 
 ### EX04-C05 — Restrict both source families (23 pts)
 
-exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective policy. Repeat after reboot.
+exam01 SSH port 22 accepts server02 and denies infra01 over both IPv4 and IPv6. Correlate the outcomes with source routing, the real service and effective firewalld policy. Repeat after reboot.
 
 ## EX04-T10 — Security
 
@@ -42,7 +42,7 @@ In a new exam-candidate login session, the default umask is 0027. Verify it on a
 
 From server02, reach exam-candidate with the approved exercise key and a console-verified host fingerprint. An unrelated key must be refused without password fallback in both families.
 
-### EX04-C09 — Enforcing and permissive modes (23 pts)
+### EX04-C09 — Enforcing and permissive modes (12 pts)
 
 Observe the controlled permissive transition and the immediate return to enforcing on the authorized snapshot. Both the current mode and the next-boot configuration must be enforcing.
 
@@ -61,3 +61,7 @@ Publish /probe.txt on exam01 TCP port 18204 using real Apache in enforcing mode.
 ### EX04-C13 — Restricted reverse proxy (23 pts)
 
 On port 18204, /relay/probe.txt must proxy only the “EX04 backend” fixture on infra01. Persist the specific relay boolean. Keep broad network connection permission off and /holdback.txt unavailable (HTTP 403).
+
+### EX04-C14 — Observe temporary permissive mode (11 pts)
+
+At the isolated VM console with the assessor, briefly observe permissive mode and restore enforcing in the same boot. Record both readings with their times and boot ID. Complete web tests in enforcing mode.

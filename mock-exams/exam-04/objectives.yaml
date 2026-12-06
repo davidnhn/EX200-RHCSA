@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX04",
-  "version": "2026.12.06.1",
+  "version": "2026.12.06.2",
   "title": "Réseau, SSH, pare-feu et SELinux",
   "duration_minutes": 105,
   "format": "Thématique",

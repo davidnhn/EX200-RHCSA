@@ -102,8 +102,13 @@ def guards():
     row = dict(criterion="EX04-C01", role="server02", status="PASS", observation="fixture", observed_at=int(time.time()),
                observed_dmi=exam["peers"]["server02"]["dmi"], observed_boot=identity(23))
     state.receipts = dict(binding=state.binding, target_boot=state.boot, items=[row])
-    item = dict(id="EX04-C01", method="peer", roles=["server02"])
+    item = dict(id="EX04-C01", objective="D08.03", method="peer", roles=["server02"])
     assert state.observe(item)["status"] == "PASS"
+    filtering = {**item, "objective": "D08.04"}
+    with patch.object(checks, "command", return_value=SimpleNamespace(returncode=0, stdout="running\n")):
+        assert state.observe(filtering)["status"] == "PASS"
+    with patch.object(checks, "command", return_value=SimpleNamespace(returncode=1, stdout="not running\n")):
+        assert state.observe(filtering)["status"] == "FAIL"
     state.receipts["target_boot"] = identity(22)
     assert state.observe(item)["status"] == "GUARD_REFUSED"
 
@@ -163,6 +168,10 @@ def probes():
         assert checks.permissions(state, modes)
         exact.chmod(0o666)
         assert not checks.permissions(state, modes)
+        lookalike = state.work / "directory"
+        lookalike.mkdir()
+        lookalike.chmod(0o640)
+        assert not checks.permissions(state, {"path": "directory", "mode": "0640"})
         fs = exact.stat().st_dev
         dev = f"{os.major(fs)}:{os.minor(fs)}"
         fingerprint = hashlib.sha256(b"fixture\n").hexdigest()

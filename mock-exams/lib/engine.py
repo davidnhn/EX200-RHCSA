@@ -157,7 +157,12 @@ class State:
             if self.domain and not item["objective"].startswith(self.domain + "."):
                 return result("NOT_TESTED", "Hors de la tâche d’apprentissage sélectionnée")
             if item["method"] in {"manual", "peer"}:
-                return self.evidence(item)
+                observation = self.evidence(item)
+                if item["objective"] == "D08.04" and observation["status"] == "PASS":
+                    firewall = checks.command("firewall-cmd", "--state")
+                    if firewall.returncode != 0 or firewall.stdout.strip() != "running":
+                        return result("FAIL", "Filtrage relevé par les pairs sans firewalld actif", observation["observations"])
+                return observation
             probe = item["probe"]
             if probe in {"dns", "nfs", "repo", "time_peer", "network"} and not self.network_safe:
                 raise GuardError("Réseau isolé non confirmé pour cette observation")

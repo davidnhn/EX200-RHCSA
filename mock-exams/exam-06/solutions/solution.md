@@ -171,7 +171,7 @@ Contrôle · Configurer le nom statique ex06.lab.test. Le DNS d’infra01, le r�
 
 Vérifier réseau, rôle et preuve du pair. Faire le test depuis la source prévue et relever la décision et sa raison. Pour SSH, vérifier le pin en console, sélectionner la clé attendue et interdire tout repli. Distinguer identité, refus réseau et refus d’authentification.
 
-Contrôle · Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective. Rejouer après reboot. [Projet P22](../../../projects/P22-ssh-firewall/README.md)
+Contrôle · Le port SSH 22 d’exam01 accepte server02 et refuse infra01 en IPv4 et IPv6. Confronter les décisions à la route source, au vrai service et à la règle effective de firewalld. Rejouer après reboot. [Projet P22](../../../projects/P22-ssh-firewall/README.md)
 
 ## EX06-C29 · Vieillissement de mot de passe
 
@@ -208,6 +208,10 @@ Contrôle · Rétablir le contexte httpd_sys_content_t attendu de /srv/ex200-ex0
 Confronter le backend direct et le relais. Après le refus name_connect attribué au vrai processus et à l’instant, tester httpd_can_network_relay puis sa persistance. Contrôler la portée, la réponse et le maintien de l’autre refus.
 
 Contrôle · Le chemin /relay/probe.txt du port 18206 doit relayer exclusivement le témoin « EX06 backend » d’infra01. Rendre persistant le booléen de relais ciblé. Garder la permission générale de connexion à off et /holdback.txt inaccessible (HTTP 403). [Projet P24](../../../projects/P24-selinux-web-server/README.md)
+
+## EX06-C35 · Observer le mode permissif transitoire
+
+Identifier le snapshot et garder la console. Lire getenforce, puis effectuer le passage temporaire sous le regard de l’évaluateur. Utiliser setenforce 0 pour le mode courant permissif et setenforce 1 pour reprendre enforcing. Le fichier /etc/selinux/config fixe le défaut du prochain boot. Observer le résultat du service seulement après le retour à enforcing. [Recette P23](../../../projects/P23-selinux-fundamentals/03-guided-lab.md)
 
 ## Grille de révision
 
@@ -247,3 +251,4 @@ Contrôle · Le chemin /relay/probe.txt du port 18206 doit relayer exclusivement
 | EX06-C32 | D10.04 | P23 |
 | EX06-C33 | D10.06 | P23 |
 | EX06-C34 | D10.08 | P24 |
+| EX06-C35 | D10.04 | P23 |
