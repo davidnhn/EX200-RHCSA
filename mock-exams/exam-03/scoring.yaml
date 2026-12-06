@@ -481,7 +481,7 @@
       "description": "Monter trois formats",
       "description_en": "Use three filesystem types",
       "desired": "Livrer A2 VFAT, A1 ext4 et A3 XFS. Utiliser les points /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep et /mnt/ex200-ex03-data avec rw,nodev,nosuid.",
-      "desired_en": "Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep and /mnt/ex200-ex03-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.",
+      "desired_en": "Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep and /mnt/ex200-ex03-data with rw,nodev,nosuid.",
       "points": 18
     },
     {
@@ -531,12 +531,13 @@
       "parameters": {
         "path": "/mnt/ex200-ex03-auto/share",
         "kind": "autofs",
-        "marker": "EX03 export"
+        "marker": "EX03 export",
+        "timeout": 30
       },
       "description": "Automonter l’export",
       "description_en": "Automount the export",
-      "desired": "Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot.",
-      "desired_en": "Provide 10.200.20.10:/srv/ex200-nfs/ex03 via an indirect map at /mnt/ex200-ex03-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot.",
+      "desired": "Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes.",
+      "desired_en": "Provide 10.200.20.10:/srv/ex200-nfs/ex03 via an indirect map at /mnt/ex200-ex03-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot. Set the map expiry timeout to 30 seconds.",
       "points": 17
     },
     {
@@ -594,8 +595,8 @@
       },
       "description": "Agrandir le LV et ext4",
       "description_en": "Grow the LV and ext4",
-      "desired": "Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.",
-      "desired_en": "Extend work LV in ex200-ex03 to 1408 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex03-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.",
+      "desired": "Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension.",
+      "desired_en": "Extend work LV in ex200-ex03 to 1408 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex03-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot. Have the identities, size and witness checksum recorded before extending.",
       "points": 17
     },
     {

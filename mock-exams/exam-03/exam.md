@@ -79,11 +79,11 @@ Monter 10.200.20.10:/srv/ex200-nfs/ex03 sur /mnt/ex200-ex03-nfs en NFSv4.2, hard
 
 ### EX03-C14 — Automonter l’export (17 pts)
 
-Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot.
+Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex03 disponible par une carte indirecte sous /mnt/ex200-ex03-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes.
 
 ### EX03-C15 — Agrandir le LV et ext4 (17 pts)
 
-Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.
+Agrandir le LV work de ex200-ex03 à 1408 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex03-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension.
 
 ### EX03-C16 — Rétablir l’accès d’équipe (17 pts)
 

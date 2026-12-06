@@ -10,7 +10,9 @@ p04_groups_match() {
 
 p04_sudo_list_matches() {
     # Le format C impose une seule entrée effective et le tag NOPASSWD.
-    printf '%s\n' "$1" | awk -v user="$2" -v command="$3" '
+    local password=nopasswd
+    [[ $# != 4 ]] || password=$4
+    printf '%s\n' "$1" | awk -v user="$2" -v command="$3" -v password="$password" '
         index($0, "User " user " may run the following commands on ") == 1 && /:$/ {
             headers++; in_list=1; next
         }
@@ -18,7 +20,8 @@ p04_sudo_list_matches() {
             entries++
             sub(/^[[:space:]]+/, "")
             sub(/[[:space:]]+$/, "")
-            if ($0 == "(root) NOPASSWD: " command) valid++
+            if ($0 == "(root) NOPASSWD: " command ||
+                (password == "either" && ($0 == "(root) " command || $0 == "(root) PASSWD: " command))) valid++
         }
         END { exit !(headers == 1 && entries == 1 && valid == 1) }'
 }

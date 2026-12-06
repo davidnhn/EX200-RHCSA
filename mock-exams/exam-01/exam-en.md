@@ -84,7 +84,7 @@ Deliver atelier01, GID 46101, with operator01 as its only declared supplementary
 
 ### EX01-C18 — Bounded delegation (15 pts)
 
-Allow operator01 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.
+Allow operator01 to run “/usr/bin/systemctl --no-pager status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations. Limit this identity to groups operator01, atelier01 and this single sudo rule.
 
 ## EX01-T10 — Security
 

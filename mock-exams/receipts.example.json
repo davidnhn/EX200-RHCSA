@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "session": null,
+  "items": [
+    {
+      "criterion": null,
+      "role": "exam01",
+      "observed_dmi": null,
+      "observed_boot": null,
+      "observed_at": null,
+      "status": "NOT_TESTED",
+      "observation": "Indiquer le geste, le résultat et la référence externe.",
+      "details": {}
+    }
+  ]
+}

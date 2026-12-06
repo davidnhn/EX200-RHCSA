@@ -109,7 +109,7 @@ Mount the ext4 filesystem on A1 by its filesystem UUID at /mnt/ex200-ex05-keep w
 
 ### EX05-C20 — Use three filesystem types (7 pts)
 
-Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex05-exchange, /mnt/ex200-ex05-keep and /mnt/ex200-ex05-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.
+Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex05-exchange, /mnt/ex200-ex05-keep and /mnt/ex200-ex05-data with rw,nodev,nosuid.
 
 ### EX05-C21 — Test the mount lifecycle (7 pts)
 
@@ -117,7 +117,7 @@ Observe a read, write and controlled unmount, then restore the acceptance mounts
 
 ### EX05-C22 — Automount the export (7 pts)
 
-Provide 10.200.20.10:/srv/ex200-nfs/ex05 via an indirect map at /mnt/ex200-ex05-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot.
+Provide 10.200.20.10:/srv/ex200-nfs/ex05 via an indirect map at /mnt/ex200-ex05-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot. Set the map expiry timeout to 30 seconds.
 
 ### EX05-C23 — Restore team access (7 pts)
 
@@ -151,7 +151,7 @@ Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local 
 
 ### EX05-C30 — Update from a signed repository (7 pts)
 
-Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.
+Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version. Record the DNF transaction ID and the ex200-ex05-updates origin.
 
 ### EX05-C31 — Separate CDN session (7 pts)
 

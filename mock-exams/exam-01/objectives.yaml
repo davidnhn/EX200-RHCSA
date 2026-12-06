@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX01",
-  "version": "2026.12.06.1",
+  "version": "2026.12.06.3",
   "title": "Outils, identités et permissions",
   "duration_minutes": 60,
   "format": "Thématique",
@@ -72,11 +72,23 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-SUDO"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-SUDO"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [],
+    "http": [],
+    "infra_tcp": [],
+    "storage": null
   }
 }

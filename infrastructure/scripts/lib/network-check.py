@@ -72,22 +72,42 @@ def snapshot(*args):
 
 
 def main(argv):
+    classify = argv[:1] == ["--classify"]
+    if classify:
+        argv = argv[1:]
     if len(argv) != 4:
         return 2
     interface, mac, ipv4, ipv6 = argv
     try:
         verify_links(snapshot("link", "show"), interface, mac)
+        networks = []
         for version, value in ((4, ipv4), (6, ipv6)):
             address = ipaddress.ip_interface(value)
             require(address.version == version, f"Adresse de profil IPv{version} invalide")
-            verify_addresses(snapshot(f"-{version}", "address", "show", "dev", interface), address)
             verify_rules(snapshot(f"-{version}", "rule", "show"), version)
-            verify_routes(snapshot(f"-{version}", "route", "show", "table", "all"), interface, address)
+            routes = snapshot(f"-{version}", "route", "show", "table", "all")
+            require(not any(row.get("dst", "default") == "default" or
+                            {"gateway", "via", "multipath", "nhid", "encap"} & row.keys() for row in routes),
+                    f"IPv{version} : défaut, passerelle ou route indirecte")
+            networks.append((version, address, routes))
         # Le noyau expose aussi les deux états de routage de paquets entrants.
         for key in ("ipv4/ip_forward", "ipv6/conf/all/forwarding", f"ipv6/conf/{interface}/forwarding"):
             with open(f"/proc/sys/net/{key}", encoding="ascii") as control:
                 require(control.read().strip() == "0", "transfert IP actif")
-    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        for version, address, routes in networks:
+            interfaces = snapshot(f"-{version}", "address", "show", "dev", interface)
+            try:
+                verify_addresses(interfaces, address)
+            except ValueError as error:
+                if classify:
+                    print(f"FAIL réseau : {error}", file=sys.stderr)
+                    return 1
+                raise
+            verify_routes(routes, interface, address)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError, KeyError, TypeError) as error:
+        print(f"INFRA réseau : {error}", file=sys.stderr)
+        return 5 if classify else 3
+    except ValueError as error:
         print(f"REFUS réseau : {error}", file=sys.stderr)
         return 3
     return 0

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX03",
-  "version": "2026.12.06.1",
+  "version": "2026.12.06.3",
   "title": "Stockage, montages et NFS",
   "duration_minutes": 90,
   "format": "Thématique",
@@ -65,11 +65,33 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [],
+    "http": [],
+    "infra_tcp": [
+      2049
+    ],
+    "storage": {
+      "partitions": [
+        "keep"
+      ],
+      "pvs": [],
+      "initial_lv": false
+    }
   }
 }

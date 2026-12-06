@@ -84,7 +84,7 @@ Livrer atelier01 de GID 46101, avec operator01 comme seul membre supplémentaire
 
 ### EX01-C18 — Délégation ciblée (15 pts)
 
-Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.
+Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator01, atelier01 et à cette seule règle sudo.
 
 ## EX01-T10 — Sécurité
 

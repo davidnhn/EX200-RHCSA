@@ -117,7 +117,7 @@ Monter 10.200.20.10:/srv/ex200-nfs/ex08 sur /mnt/ex200-ex08-nfs en NFSv4.2, hard
 
 ### EX08-C22 — Automonter l’export (8 pts)
 
-Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex08 disponible par une carte indirecte sous /mnt/ex200-ex08-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot.
+Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex08 disponible par une carte indirecte sous /mnt/ex200-ex08-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes.
 
 ### EX08-C23 — Rétablir l’accès d’équipe (8 pts)
 
@@ -143,7 +143,7 @@ Installer localement ex200-alpha-agent 1.0-1 et la dépendance signée depuis le
 
 ### EX08-C28 — Mise à jour signée (7 pts)
 
-Mettre à jour ex200-alpha-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.
+Mettre à jour ex200-alpha-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex08-updates.
 
 ### EX08-C29 — Atelier CDN distinct (7 pts)
 

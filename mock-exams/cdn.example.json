@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "binding": null,
+  "criterion": null,
+  "status": "NOT_TESTED",
+  "observed_at": null,
+  "connected_boot": null,
+  "observation": "Indiquer la référence de transaction sans information RHSM.",
+  "package": null,
+  "version": null,
+  "repository": null
+}

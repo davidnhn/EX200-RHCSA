@@ -40,7 +40,7 @@ Rendre org.example.Ex200.Checklist et son runtime disponibles dans la portée sy
 
 ### EX02-C08 — Réutiliser une sortie système (17 pts)
 
-Écrire /var/lib/ex200-work/EX02/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide.
+Écrire /var/lib/ex200-work/EX02/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un appel invalide, un fichier absent ou une erreur de commande : code 64, stdout vide.
 
 ## EX02-T04 — Exploitation
 
@@ -80,7 +80,7 @@ Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis 
 
 ### EX02-C17 — Mise à jour signée (16 pts)
 
-Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.
+Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex02-updates.
 
 ### EX02-C18 — Atelier CDN distinct (16 pts)
 

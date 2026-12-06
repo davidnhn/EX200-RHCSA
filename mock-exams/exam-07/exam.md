@@ -59,7 +59,7 @@ Rendre le remote système ex200-ex07 accessible sur http://10.200.20.10/lab/flat
 
 ### EX07-C09 — Réutiliser une sortie système (8 pts)
 
-Écrire /var/lib/ex200-work/EX07/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide.
+Écrire /var/lib/ex200-work/EX07/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un appel invalide, un fichier absent ou une erreur de commande : code 64, stdout vide.
 
 ## EX07-T04 — Exploitation
 
@@ -117,7 +117,7 @@ Observer une lecture, une écriture et un démontage contrôlé, puis remettre l
 
 ### EX07-C22 — Agrandir le LV et ext4 (8 pts)
 
-Agrandir le LV work de ex200-ex07 à 1920 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex07-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.
+Agrandir le LV work de ex200-ex07 à 1920 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex07-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension.
 
 ## EX07-T07 — Maintenance
 
@@ -143,7 +143,7 @@ Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis 
 
 ### EX07-C28 — Mise à jour signée (8 pts)
 
-Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.
+Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex07-updates.
 
 ### EX07-C29 — Atelier CDN distinct (8 pts)
 
@@ -167,7 +167,7 @@ Livrer operator07 UID 46017, shell /bin/bash et home /home/operator07. Retirer o
 
 ### EX07-C33 — Délégation ciblée (8 pts)
 
-Permettre à operator07 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.
+Permettre à operator07 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator07 et à cette seule règle sudo.
 
 ## EX07-T10 — Sécurité
 

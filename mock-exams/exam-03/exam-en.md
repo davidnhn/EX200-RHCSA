@@ -67,7 +67,7 @@ Add swap on A4 and verify it is active after reboot. Verify the A1 witness at /m
 
 ### EX03-C11 — Use three filesystem types (18 pts)
 
-Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep and /mnt/ex200-ex03-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.
+Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex03-exchange, /mnt/ex200-ex03-keep and /mnt/ex200-ex03-data with rw,nodev,nosuid.
 
 ### EX03-C12 — Test the mount lifecycle (17 pts)
 
@@ -79,11 +79,11 @@ Mount 10.200.20.10:/srv/ex200-nfs/ex03 at /mnt/ex200-ex03-nfs using NFSv4.2, har
 
 ### EX03-C14 — Automount the export (17 pts)
 
-Provide 10.200.20.10:/srv/ex200-nfs/ex03 via an indirect map at /mnt/ex200-ex03-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot.
+Provide 10.200.20.10:/srv/ex200-nfs/ex03 via an indirect map at /mnt/ex200-ex03-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot. Set the map expiry timeout to 30 seconds.
 
 ### EX03-C15 — Grow the LV and ext4 (17 pts)
 
-Extend work LV in ex200-ex03 to 1408 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex03-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.
+Extend work LV in ex200-ex03 to 1408 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex03-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot. Have the identities, size and witness checksum recorded before extending.
 
 ### EX03-C16 — Restore team access (17 pts)
 

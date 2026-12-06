@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-lib=$project/../../infrastructure/scripts/lib
+project=$(cd -- "$(/usr/bin/dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+course=$(cd -- "$project/../.." && pwd -P)
+lib=$course/infrastructure/scripts/lib
+if ((EUID == 0)); then
+    [[ $course == /usr/local/libexec/ex200/course ]] || exit 3
+    # shellcheck source=/dev/null
+    source "$lib/trusted-root.sh"
+    lab_require_trusted_code "$course" || exit 3
+fi
 # shellcheck source=/dev/null
 source "$lib/common.sh"
 # shellcheck source=/dev/null

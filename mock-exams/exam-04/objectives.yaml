@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX04",
-  "version": "2026.12.06.2",
+  "version": "2026.12.06.3",
   "title": "Réseau, SSH, pare-feu et SELinux",
   "duration_minutes": 105,
   "format": "Thématique",
@@ -72,11 +72,32 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-NETWORK",
+      "tests/integration/lot08.bats#T-LOT08-SETUP"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-NETWORK",
+      "tests/integration/lot08.bats#T-LOT08-SETUP"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [
+      "EX04-C09",
+      "EX04-C10"
+    ],
+    "http": [
+      [
+        "infra01",
+        80,
+        "/ex200-ex04-backend/probe.txt"
+      ]
+    ],
+    "infra_tcp": [],
+    "storage": null
   }
 }

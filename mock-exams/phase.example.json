@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "binding": null,
+  "phase": "before",
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "target_boot": null,
+  "peer_boots": {
+    "infra01": null,
+    "server02": null
+  }
+}

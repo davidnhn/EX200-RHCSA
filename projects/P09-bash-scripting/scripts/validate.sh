@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+((EUID != 0)) || exit 3
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 lib=$project/../../infrastructure/scripts/lib

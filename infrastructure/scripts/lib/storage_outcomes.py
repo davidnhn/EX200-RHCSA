@@ -127,7 +127,7 @@ def fstab_mount_matches(row, source, kind):
             and not opts & {"noauto", "ro", "x-systemd.automount"})
 
 
-def preserved_fstab(baseline, current, targets, swap_source):
+def preserved_fstab(baseline, current, targets, swap_source, *, baseline_has_lab=False):
     def entries(document, ignore_lab):
         result = []
         for line in document.splitlines():
@@ -140,7 +140,7 @@ def preserved_fstab(baseline, current, targets, swap_source):
                 continue
             result.append(fields)
         return result
-    return entries(baseline, False) == entries(current, True)
+    return entries(baseline, baseline_has_lab) == entries(current, True)
 
 
 def load_fstab_baseline(path):

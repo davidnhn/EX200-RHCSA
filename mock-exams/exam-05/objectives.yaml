@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX05",
-  "version": "2026.12.06.1",
+  "version": "2026.12.06.3",
   "title": "Simulation complète A, mise en service",
   "duration_minutes": 180,
   "format": "Complet",
@@ -92,11 +92,67 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-NETWORK",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-NETWORK",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [
+      "EX05-C40"
+    ],
+    "http": [
+      [
+        "infra01",
+        80,
+        "/lab/flatpak/v1/summary"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/base/repodata/repomd.xml"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/base/repodata/repomd.xml.asc"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml.asc"
+      ]
+    ],
+    "infra_tcp": [
+      2049
+    ],
+    "storage": {
+      "partitions": [
+        "keep"
+      ],
+      "pvs": [],
+      "initial_lv": false
+    }
   }
 }

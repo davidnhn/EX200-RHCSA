@@ -63,7 +63,7 @@ Rendre org.example.Ex200.Checklist et son runtime disponibles dans la portée sy
 
 ### EX06-C10 — Réutiliser une sortie système (9 pts)
 
-Écrire /var/lib/ex200-work/EX06/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un fichier absent ou une erreur de commande : code 64, stdout vide.
+Écrire /var/lib/ex200-work/EX06/lines.sh. Un argument désigne un fichier texte. Consommer le compte produit par une commande système et écrire seulement le nombre de caractères de nouvelle ligne suivi d’un saut de ligne. Pour un appel invalide, un fichier absent ou une erreur de commande : code 64, stdout vide.
 
 ## EX06-T04 — Exploitation
 
@@ -113,7 +113,7 @@ Monter 10.200.20.10:/srv/ex200-nfs/ex06 sur /mnt/ex200-ex06-nfs en NFSv4.2, hard
 
 ### EX06-C21 — Agrandir le LV et ext4 (9 pts)
 
-Agrandir le LV work de ex200-ex06 à 1792 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex06-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot.
+Agrandir le LV work de ex200-ex06 à 1792 Mio et le FS ext4 jusqu’à sa capacité disponible. Conserver le témoin initial à /mnt/ex200-ex06-lv/witness.txt, monter avec nodev,nosuid et vérifier intégrité, taille et disponibilité après reboot. Faire relever les identités, la taille et l’empreinte du témoin avant extension.
 
 ## EX06-T07 — Maintenance
 
@@ -131,7 +131,7 @@ Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis 
 
 ### EX06-C25 — Mise à jour signée (9 pts)
 
-Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.
+Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex06-updates.
 
 ### EX06-C26 — Atelier CDN distinct (9 pts)
 
@@ -155,7 +155,7 @@ Sous le compte operator06, configurer un mot de passe de séance actif, minimum 
 
 ### EX06-C30 — Délégation ciblée (8 pts)
 
-Permettre à operator06 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.
+Permettre à operator06 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator06 et à cette seule règle sudo.
 
 ## EX06-T10 — Sécurité
 

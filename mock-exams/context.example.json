@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "mode": "exam",
   "profile": "rhcsa-exam",
   "role": "exam01",
@@ -48,5 +48,11 @@
   },
   "storage": null,
   "rpm_fingerprint": null,
-  "flatpak_fingerprint": null
+  "flatpak_fingerprint": null,
+  "subject_version": "2026.12.06.3",
+  "course_commit": null,
+  "window": {
+    "start": null,
+    "end": null
+  }
 }

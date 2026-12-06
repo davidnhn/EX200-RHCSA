@@ -318,12 +318,16 @@
       "depends": [],
       "parameters": {
         "name": "operator01",
-        "unit": "sshd.service"
+        "unit": "sshd.service",
+        "groups": [
+          "operator01",
+          "atelier01"
+        ]
       },
       "description": "Délégation ciblée",
       "description_en": "Bounded delegation",
-      "desired": "Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes.",
-      "desired_en": "Allow operator01 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.",
+      "desired": "Permettre à operator01 de consulter avec sudo « /usr/bin/systemctl --no-pager status sshd.service ». L’exécution de /usr/bin/id sous sudo doit être refusée. Préserver les délégations existantes. Limiter cette identité aux groupes operator01, atelier01 et à cette seule règle sudo.",
+      "desired_en": "Allow operator01 to run “/usr/bin/systemctl --no-pager status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations. Limit this identity to groups operator01, atelier01 and this single sudo rule.",
       "points": 15
     },
     {

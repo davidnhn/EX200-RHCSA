@@ -59,7 +59,7 @@ Write /var/lib/ex200-work/EX07/check.sh. Take two nonnegative decimal arguments,
 
 ### EX07-C09 — Use command output (8 pts)
 
-Write /var/lib/ex200-work/EX07/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For a missing file or command failure, return 64 with empty stdout.
+Write /var/lib/ex200-work/EX07/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For an invalid call, missing file or command failure, return 64 with empty stdout.
 
 ## EX07-T04 — Operating systems
 
@@ -109,7 +109,7 @@ Mount the ext4 filesystem on A1 by its filesystem UUID at /mnt/ex200-ex07-keep w
 
 ### EX07-C20 — Use three filesystem types (8 pts)
 
-Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex07-exchange, /mnt/ex200-ex07-keep and /mnt/ex200-ex07-data with rw,nodev,nosuid. Observe a read, write and controlled unmount, then restore the mounts for grading.
+Deliver VFAT on A2, ext4 on A1 and XFS on A3. Use /mnt/ex200-ex07-exchange, /mnt/ex200-ex07-keep and /mnt/ex200-ex07-data with rw,nodev,nosuid.
 
 ### EX07-C21 — Test the mount lifecycle (8 pts)
 
@@ -117,7 +117,7 @@ Observe a read, write and controlled unmount, then restore the acceptance mounts
 
 ### EX07-C22 — Grow the LV and ext4 (8 pts)
 
-Extend work LV in ex200-ex07 to 1920 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex07-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.
+Extend work LV in ex200-ex07 to 1920 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex07-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot. Have the identities, size and witness checksum recorded before extending.
 
 ## EX07-T07 — Maintenance
 
@@ -143,7 +143,7 @@ Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local 
 
 ### EX07-C28 — Update from a signed repository (8 pts)
 
-Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.
+Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version. Record the DNF transaction ID and the ex200-ex07-updates origin.
 
 ### EX07-C29 — Separate CDN session (8 pts)
 
@@ -167,7 +167,7 @@ Deliver operator07, UID 46017, with /bin/bash and home /home/operator07. Remove 
 
 ### EX07-C33 — Bounded delegation (8 pts)
 
-Allow operator07 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.
+Allow operator07 to run “/usr/bin/systemctl --no-pager status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations. Limit this identity to groups operator07 and this single sudo rule.
 
 ## EX07-T10 — Security
 

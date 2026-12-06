@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX06",
-  "version": "2026.12.06.2",
+  "version": "2026.12.06.3",
   "title": "Simulation complète B, évolution d’un serveur",
   "duration_minutes": 180,
   "format": "Complet",
@@ -96,11 +96,65 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE",
+      "tests/integration/lot08.bats#T-LOT08-SUDO"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-AUTOFS",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP",
+      "tests/integration/lot08.bats#T-LOT08-STORAGE",
+      "tests/integration/lot08.bats#T-LOT08-SUDO"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [
+      "EX06-C32"
+    ],
+    "http": [
+      [
+        "infra01",
+        80,
+        "/ex200-ex06-backend/probe.txt"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/flatpak/v1/summary"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml.asc"
+      ]
+    ],
+    "infra_tcp": [
+      2049
+    ],
+    "storage": {
+      "partitions": [
+        "keep",
+        "pv1"
+      ],
+      "pvs": [
+        "pv1"
+      ],
+      "initial_lv": true
+    }
   }
 }

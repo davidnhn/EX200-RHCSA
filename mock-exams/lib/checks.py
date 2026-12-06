@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import random
 import re
+import shutil
+import socket
 import stat
 import subprocess
 import tarfile
@@ -16,9 +18,14 @@ import tempfile
 ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"}
 DRILL_USER = "exam-candidate"
 LIMIT = 128 * 1024
+COURSE = Path(__file__).resolve().parents[2]
 
 
 class InfraError(RuntimeError):
+    pass
+
+
+class CandidateError(ValueError):
     pass
 
 
@@ -36,9 +43,71 @@ def output(*args):
     return status.stdout
 
 
-def actor(*command_args):
-    return command("/usr/sbin/runuser", "-u", DRILL_USER, "--", "/usr/bin/timeout", "-k", "1s", "5s", *command_args,
-                   deadline=9)
+def actor(*command_args, isolated=False):
+    namespace = ("/usr/bin/unshare", "--net", "--") if isolated else ()
+    drop = ("/usr/bin/setpriv", "--no-new-privs", "--") if isolated else ()
+    args = (*namespace, "/usr/sbin/runuser", "-u", DRILL_USER, "--",
+            *drop, "/usr/bin/prlimit", f"--fsize={LIMIT}:{LIMIT}", "/usr/bin/timeout", "-k", "1s", "5s", *command_args)
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        try:
+            completed = subprocess.run(args, env=ENV, timeout=9, stdout=stdout, stderr=stderr)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise InfraError("Exécution sous le compte ordinaire indisponible") from error
+        stdout.seek(0)
+        stderr.seek(0)
+        out, err = (stream.read(LIMIT + 1).decode("utf-8", errors="replace") for stream in (stdout, stderr))
+    if isolated and err.startswith(("unshare:", "runuser:", "setpriv:", "prlimit:")):
+        raise InfraError("Confinement de la sonde Bash indisponible")
+    return subprocess.CompletedProcess(args, completed.returncode, out, err)
+
+
+def dependencies(state):
+    families = {row["probe"] for row in state.rubric["criteria"]}
+    tools = {
+        "repo": ("gpg", "rpm", "dnf"), "installed": ("rpm", "dnf", "gpg"), "flatpak_remote": ("flatpak", "ostree"),
+        "flatpak_app": ("flatpak",), "network": ("nmcli", "ip"), "dns": ("dig", "getent", "hostnamectl"),
+        "storage": ("findmnt", "lsblk", "pvs", "vgs", "lvs", "wipefs", "udevadm", "dumpe2fs"),
+        "nfs": ("findmnt", "mount.nfs"), "time_peer": ("chronyc",), "tune": ("tuned-adm",),
+        "kernel_arg": ("grubby",), "firewall": ("firewall-cmd",), "sudo_rules": ("sudo", "visudo"),
+        "selinux_port": ("semanage", "getenforce"), "selinux_relay": ("semanage", "getsebool"),
+        "script_case": ("unshare", "runuser", "setpriv", "prlimit", "bash"),
+    }
+    missing = {tool for family, commands in tools.items() if family in families for tool in commands
+               if shutil.which(tool, path=ENV["PATH"]) is None}
+    if "D06.03" in state.spec["objective_ids"] and shutil.which("automount", path=ENV["PATH"]) is None:
+        missing.add("automount")
+    if missing:
+        raise InfraError("Outils du socle absents : " + ", ".join(sorted(missing)))
+    for role, port, path in state.spec["baseline"]["http"]:
+        status, _ = state.http(role, 4, port, path, max_bytes=65536)
+        if status != 200:
+            raise InfraError(f"Dépendance HTTP de préparation absente : {path}")
+    for port in state.spec["baseline"]["infra_tcp"]:
+        try:
+            with socket.create_connection((state.ip("infra01", 4), port), timeout=3):
+                pass
+        except OSError as error:
+            raise InfraError(f"Service de préparation infra01 TCP {port} indisponible") from error
+
+
+def passive_final_already_present(state, item):
+    p = item["parameters"]
+    probe = item["probe"]
+    if probe == "script_case":
+        try:
+            info(state.work, p["path"])
+        except FileNotFoundError:
+            return False
+        return True
+    if probe == "installed":
+        query = command("rpm", "-q", "--queryformat", "%{NAME}|%{VERSION}-%{RELEASE}\\n", p["name"])
+        return query.returncode == 0 and rpm_matches(query.stdout, p["name"], p["version"])
+    if probe == "flatpak_app":
+        return command("flatpak", "info", "--system", "--show-ref", p["app"]).returncode == 0
+    if probe == "nfs":
+        from storage_checks import live_mounts
+        return any(row["target"] == p["path"] for row in live_mounts())
+    return False
 
 
 def choices(context, parameters, objective):
@@ -70,10 +139,10 @@ def read_payload(root, relative):
         with os.fdopen(fd, "rb") as stream:
             info = os.fstat(stream.fileno())
             if not stat.S_ISREG(info.st_mode) or info.st_size > LIMIT:
-                raise ValueError("Objet de travail non ordinaire ou trop volumineux")
+                raise CandidateError("Objet de travail non ordinaire ou trop volumineux")
             payload = stream.read(LIMIT + 1)
             if len(payload) > LIMIT:
-                raise ValueError("Objet de travail trop volumineux")
+                raise CandidateError("Objet de travail trop volumineux")
             return payload
 
 
@@ -177,8 +246,23 @@ def group(_state, p):
 
 
 def sudo_rules(_state, p):
-    accept = command("sudo", "-n", "-l", "-U", p["name"], "--", "/usr/bin/systemctl", "status", p["unit"])
-    refuse = command("sudo", "-n", "-l", "-U", p["name"], "--", "/usr/bin/id")
+    user = p["name"]
+    groups = command("id", "-Gn", "--", user)
+    if groups.returncode != 0:
+        return False
+    if command("visudo", "-c", "-q").returncode != 0:
+        return False
+    policy = COURSE / "projects/P04-users-groups/scripts/policy.sh"
+    listing = command("sudo", "-n", "-l", "-U", user)
+    delegate = ["/usr/bin/systemctl", "--no-pager", "status", p["unit"]]
+    verified = command("/usr/bin/bash", "--noprofile", "--norc", "-c",
+                       'source "$1"; groups=$2; list=$3; user=$4; delegate=$5; shift 5; '
+                       'p04_groups_match "$groups" "$@" && p04_sudo_list_matches "$list" "$user" "$delegate" either',
+                       "bash", str(policy), groups.stdout.strip(), listing.stdout, user, " ".join(delegate), *p["groups"])
+    if listing.returncode or verified.returncode:
+        return False
+    accept = command("sudo", "-n", "-l", "-U", user, "--", *delegate)
+    refuse = command("sudo", "-n", "-l", "-U", user, "--", "/usr/bin/id")
     return accept.returncode == 0 and refuse.returncode == 1
 
 
@@ -186,7 +270,7 @@ def umask(_state, p):
     command_line = ("set -e; temp=$(/usr/bin/mktemp -d); trap '/usr/bin/rm -r -- \"$temp\"' EXIT; "
                     ": >\"$temp/file\"; /usr/bin/mkdir -- \"$temp/dir\"; umask; "
                     "/usr/bin/stat -c '%a' -- \"$temp/file\" \"$temp/dir\"")
-    active = actor("/usr/bin/bash", "--login", "-c", command_line)
+    active = actor("/usr/bin/bash", "--login", "-c", command_line, isolated=True)
     return active.returncode == 0 and active.stdout.splitlines() == [p["value"], "640", "750"]
 
 
@@ -196,41 +280,61 @@ def script_case(state, p):
     path = state.work / p["path"]
     if not stat.S_ISREG(info(state.work, p["path"]).st_mode):
         return False
-    values = choices(state.context, p, objective)
-    alternative = [0, 12, 12, 19, 60, 2]
-    for iteration, (values, threshold) in enumerate(((values, 20 + state.context["seed"] % 20), (alternative, 12))):
-        if objective == "D03.01":
-            for value in (values[0], threshold, max(0, threshold - 1)):
-                expect = "OK" if value >= threshold else "LOW"
-                out = actor("/usr/bin/bash", "--noprofile", "--norc", str(path), str(value), str(threshold))
-                if out.returncode != 0 or out.stdout != expect + "\n":
-                    return False
-        elif objective == "D03.03":
-            words = [f"part {values[0]}", f"zone {values[-1]}", "état", "part final"]
-            out = actor("/usr/bin/bash", "--noprofile", "--norc", str(path), *words)
-            if out.returncode or out.stdout != "".join(f"{n}:{word}\n" for n, word in enumerate(words, 1)):
+    with tempfile.TemporaryDirectory(prefix="ex200-bash-") as directory_name:
+        directory_path = Path(directory_name)
+        directory_path.chmod(0o711)
+        for args, code, expected in script_inputs(state.context, p, objective, directory_path):
+            out = actor("/usr/bin/bash", "--noprofile", "--norc", str(path), *args, isolated=True)
+            if out.returncode != code or out.stdout != expected:
                 return False
-        else:
-            with tempfile.NamedTemporaryFile(mode="w", encoding="ascii") as fixture:
-                final_newline = iteration == 0
-                fixture.write("\n".join(map(str, values)) + ("\n" if final_newline else ""))
-                fixture.flush()
-                os.fchmod(fixture.fileno(), 0o644)
-                out = actor("/usr/bin/bash", "--noprofile", "--norc", str(path), fixture.name)
-                expect = str(sum(values)) if objective == "D03.02" else str(len(values) - int(not final_newline))
-                if out.returncode or out.stdout != expect + "\n":
-                    return False
-    invalid = {"D03.01": ["non-numeric", "12"], "D03.02": ["/missing-ex200-data"], "D03.03": [],
-               "D03.04": ["/missing-ex200-data"]}[objective]
-    invalid_call = actor("/usr/bin/bash", "--noprofile", "--norc", str(path), *invalid)
-    return invalid_call.returncode == 64 and not invalid_call.stdout
+    return True
+
+
+def script_inputs(context, p, objective, root):
+    seeds = (context["seed"], context["seed"] ^ 0x5D1CA, 4012)
+    vectors = [choices({**context, "seed": seed}, p, objective) for seed in seeds]
+    if objective == "D03.01":
+        for seed, vector in zip(seeds, vectors):
+            threshold = 1 + seed % 50
+            for value in (threshold - 1, threshold, max(vector[0], threshold + 1), 0):
+                yield [str(value), str(threshold)], 0, "OK\n" if value >= threshold else "LOW\n"
+        yield ["0", "0"], 0, "OK\n"
+        yield ["08", "009"], 0, "LOW\n"
+        for invalid in ([], ["5"], ["1", "3", "7"], ["-1", "3"], ["1", "-3"], ["", "2"], ["2", ""],
+                        ["2 3", "5"], ["z", "3"], ["4", "z"]):
+            yield invalid, 64, ""
+        return
+    if objective == "D03.03":
+        yield [], 64, ""
+        for vector in vectors:
+            words = [f"part {vector[0]}", "", "  bord  ", "état", "--", "a\tb", str(vector[-1])]
+            yield words, 0, "".join(f"{n}:{word}\n" for n, word in enumerate(words, 1))
+        return
+    filename = root / "jeu avec espaces.txt"
+    for index, vector in enumerate(vectors):
+        body = "\n".join(map(str, vector)) + ("\n" if index % 2 == 0 else "")
+        filename.write_text(body, encoding="ascii")
+        filename.chmod(0o644)
+        expected = sum(vector) if objective == "D03.02" else body.count("\n")
+        yield [str(filename)], 0, f"{expected}\n"
+    if objective == "D03.04":
+        for body in ("", "a  b\nc \t d\nfin", "\n"):
+            filename.write_text(body, encoding="ascii")
+            yield [str(filename)], 0, f"{body.count(chr(10))}\n"
+    for invalid in ([], [str(filename), "extra"], [""], [str(root / "absent")], [str(root)]):
+        yield invalid, 64, ""
+    if objective == "D03.02":
+        for body in ("1\n-3\n", "1\nx\n", "1\n3 4\n", "1\n\n3\n"):
+            filename.write_text(body, encoding="ascii")
+            yield [str(filename)], 64, ""
 
 
 def rpm_matches(output_text, name, version):
     return output_text.splitlines() == [f"{name}|{version}"]
 
 
-def installed(_state, p):
+def installed(state, p):
+    from grading import result
     query = command("rpm", "-q", "--queryformat", "%{NAME}|%{VERSION}-%{RELEASE}\\n", p["name"])
     if query.returncode != 0:
         return False
@@ -238,8 +342,85 @@ def installed(_state, p):
         return False
     companion = p["name"].removesuffix("-agent") + "-common"
     common = command("rpm", "-q", "--queryformat", "%{NAME}|%{VERSION}-%{RELEASE}\\n", companion)
-    return (common.returncode == 0 and rpm_matches(common.stdout, companion, p["version"])
-            and ("absent" not in p or command("rpm", "-q", p["absent"]).returncode == 1))
+    if (common.returncode != 0 or not rpm_matches(common.stdout, companion, p["version"]) or
+            ("absent" in p and command("rpm", "-q", p["absent"]).returncode != 1)):
+        return False
+    expected = state.context.get("rpm_fingerprint")
+    if not expected or not re.fullmatch(r"[A-F0-9]{40}", expected):
+        raise InfraError("Empreinte RPM de préparation absente")
+    records = output("rpm", "-q", "--queryformat", "%{RSAHEADER:pgpsig}\\n", p["name"], companion)
+    if not installed_signatures(records, expected) or command("rpm", "-V", p["name"], companion).returncode:
+        return result("FAIL", "Signature de l’en-tête ou intégrité des fichiers RPM divergente")
+    if p.get("channel"):
+        observed = state.receipts.get(p["criterion"], {}).get("exam01")
+        if not observed:
+            return result("NOT_TESTED", "Identifiant de transaction DNF et observation externe requis")
+        if not state.network_safe:
+            return result("NOT_TESTED", "Validation du dépôt de provenance omise car réseau hors profil")
+        reference = {"file": f"{state.spec['exam']}-updates.repo", "name": p["repository"],
+                     "key": "file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ex200", "channel": p["channel"]}
+        if not repo(state, reference):
+            return result("FAIL", "Le dépôt de provenance ne pointe pas vers la source signée demandée")
+        return transaction_evidence(state, observed, p["name"], p["version"], p["repository"], "Upgrade")
+    return True
+
+
+def installed_signatures(records, fingerprint):
+    rows = records.splitlines()
+    return len(rows) == 2 and all(
+        re.search(r"\bKey ID " + re.escape(fingerprint[-16:]) + r"$", line, re.IGNORECASE) for line in rows)
+
+
+def dnf_transaction_matches(text, transaction, name, version, repository, action):
+    info = {}
+    altered = []
+    package_table = False
+    for line in text.splitlines():
+        if re.fullmatch(r"\s*Packages Altered:\s*", line):
+            package_table = True
+            continue
+        if package_table:
+            fields = line.strip().split()
+            if len(fields) == 3:
+                altered.append(tuple(fields))
+        elif ":" in line:
+            label, _, value = line.partition(":")
+            label = label.strip()
+            if label in {"Transaction ID", "Return-Code"}:
+                if label in info:
+                    return False
+                info[label] = value.strip()
+    package_names = (name, name.removesuffix("-agent") + "-common")
+    expected = {(action, f"{package}-{version}.noarch", f"@{repository}") for package in package_names}
+    matched = [row for row in altered if row[1].removeprefix("0:") in {record[1] for record in expected}]
+    normalized = [(act, pkg.removeprefix("0:"), repo) for act, pkg, repo in matched]
+    return (info == {"Transaction ID": str(transaction), "Return-Code": "Success"} and
+            len(normalized) == 2 and set(normalized) == expected)
+
+
+def transaction_evidence(state, row, name, version, repository, action):
+    from grading import result
+    if row["status"] != "PASS":
+        return result(row["status"], row["observation"])
+    details = row["details"]
+    transaction = details.get("transaction_id")
+    if (type(transaction) is not int or not 1 <= transaction < 2**31 or set(details) != {"transaction_id", "artifact_signatures"}
+            or details["artifact_signatures"] != "verified"):
+        return result("INVALID_INPUT", "Relevé de transaction ou vérification préalable des fichiers manquants")
+    if state.baseline and transaction <= state.baseline["rpm_history"]:
+        return result("FAIL", "Transaction antérieure à la baseline externe")
+    status = command("dnf", "-C", "--noplugins", "--disablerepo=*", "history", "info", str(transaction))
+    if status.returncode != 0:
+        raise InfraError("Historique DNF illisible pour la transaction attestée")
+    if not dnf_transaction_matches(status.stdout, transaction, name, version, repository, action):
+        return result("FAIL", "Action, origine ou transaction DNF divergente")
+    return result("PASS", "Transaction et origine DNF confirmées", [f"Transaction {transaction} · {repository}"])
+
+
+def latest_transaction():
+    history = output("dnf", "-C", "--noplugins", "--disablerepo=*", "history", "list")
+    ids = [int(value) for value in re.findall(r"(?m)^\s*(\d+)\s*\|", history)]
+    return max(ids, default=0)
 
 
 def parse_repo(document, identity, url, key):
@@ -251,7 +432,7 @@ def parse_repo(document, identity, url, key):
                 and parser[identity].get("baseurl") == url and parser[identity].get("enabled") == "1"
                 and parser[identity].get("gpgcheck") == parser[identity].get("repo_gpgcheck") == "1"
                 and parser[identity].get("gpgkey") == key and
-                not {"mirrorlist", "metalink"} & parser[identity].keys())
+                set(parser[identity]) <= {"name", "baseurl", "enabled", "gpgcheck", "repo_gpgcheck", "gpgkey"})
     except (configparser.Error, KeyError):
         return False
 
@@ -261,7 +442,8 @@ def repo(state, p):
     if not cfg.is_file() or cfg.is_symlink() or cfg.stat().st_size > 16384:
         return False
     host = state.ip("infra01", 4)
-    url = f"http://{host}/lab/rpm/base"
+    channel = p.get("channel", "base")
+    url = f"http://{host}/lab/rpm/{channel}"
     if not parse_repo(cfg.read_text(encoding="utf-8"), p["name"], url, p["key"]):
         return False
     keypath = Path(p["key"].removeprefix("file://"))
@@ -277,7 +459,7 @@ def repo(state, p):
         if key.returncode or fingerprints != [require]:
             return False
         for suffix, limit in (("", 65536), (".asc", 8192)):
-            path = "/lab/rpm/base/repodata/repomd.xml" + suffix
+            path = f"/lab/rpm/{channel}/repodata/repomd.xml" + suffix
             code, data = state.http("infra01", 4, 80, path, max_bytes=limit)
             if code != 200 or not data or len(data) > limit:
                 raise InfraError("Métadonnée ou signature de préparation absente")

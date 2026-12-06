@@ -35,7 +35,13 @@ def private_json(path):
                 and stat.S_IMODE(props.st_mode) == 0o600 and props.st_nlink == 1, "Preuve privée root:root 0600 requise")
         payload = stream.read(LIMIT + 1)
     require(len(payload) <= LIMIT, "Preuve privée trop volumineuse")
-    return json.loads(payload)
+    return json.loads(payload, object_pairs_hook=unique_keys)
+
+
+def unique_keys(pairs):
+    fields = dict(pairs)
+    require(len(fields) == len(pairs), "Clé JSON dupliquée")
+    return fields
 
 
 def expected_addresses(mode, role):
@@ -50,7 +56,8 @@ def uuid(value):
 
 def validated_context(context, expected_mode=None, exam=None):
     mode = context["mode"]
-    require(context["schema"] == 1 and mode in PROFILES and (expected_mode is None or mode == expected_mode),
+    require(context["schema"] == (2 if mode == "exam" else 1) and mode in PROFILES
+            and (expected_mode is None or mode == expected_mode),
             "Mode de lab incorrect")
     profile, target, *_ = PROFILES[mode]
     require(context["profile"] == profile and context["role"] == target and LABEL.fullmatch(context["lab_id"]),
@@ -59,6 +66,11 @@ def validated_context(context, expected_mode=None, exam=None):
         require(re.fullmatch(r"EX0[1-8]", context["exam"]) and (exam is None or context["exam"] == exam)
                 and LABEL.fullmatch(context["attempt"]) and context["policy"] in {"learning", "exam"}
                 and type(context["seed"]) is int and 0 <= context["seed"] < 2**31, "Identité de tentative non valide")
+        start, end = context["window"]["start"], context["window"]["end"]
+        require(re.fullmatch(r"[a-f0-9]{40}", context["course_commit"])
+                and re.fullmatch(r"\d{4}\.\d{2}\.\d{2}\.\d+", context["subject_version"])
+                and set(context["window"]) == {"start", "end"} and type(start) is type(end) is int
+                and 0 < start < end and end - start <= 7 * 86400, "Version ou fenêtre de tentative non attestée")
     elif any(key in context for key in ("exam", "attempt", "seed", "policy")):
         raise ValueError("Identité d’examen dans un contexte de formation")
     require(set(context["peers"]) == set(ROLES), "Identités des deux pairs requises")
@@ -94,16 +106,24 @@ def guard_role(context, role, course=COURSE, *, network=True):
         return False
     if not network:
         return True
+    return network_status(context, role, course) == 0
+
+
+def network_status(context, role, course=COURSE):
+    record = context["target"] if role == context["role"] else context["peers"][role]
+    script = course / "infrastructure/scripts/lib/network-check.py"
     result = subprocess.run(
-        ["/usr/bin/python3", "-Es", str(lib / "network-check.py"), record["interface"], record["mac"],
-         record["ipv4"], record["ipv6"]], timeout=20, env=env)
-    return result.returncode == 0
+        ["/usr/bin/python3", "-Es", str(script), "--classify", record["interface"], record["mac"],
+         record["ipv4"], record["ipv6"]], timeout=20, env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"})
+    return result.returncode
 
 
 def attempt_binding(context, storage_id):
     return {"exam": context["exam"], "attempt": context["attempt"], "seed": context["seed"],
             "policy": context["policy"], "lab_id": context["lab_id"], "dmi": uuid(context["target"]["dmi"]),
-            "profile": context["profile"], "snapshot": context["target"]["snapshot"]["uuid"],
-            "peers": {role: {"dmi": uuid(item["dmi"]), "snapshot": item["snapshot"]["uuid"],
+            "profile": context["profile"], "snapshot": uuid(context["target"]["snapshot"]["uuid"]),
+            "subject_version": context["subject_version"], "course_commit": context["course_commit"],
+            "window": context["window"],
+            "peers": {role: {"dmi": uuid(item["dmi"]), "snapshot": uuid(item["snapshot"]["uuid"]),
                              "mac": item["mac"].lower(), "ipv4": item["ipv4"], "ipv6": item["ipv6"]}
                       for role, item in context["peers"].items()}, "storage_id": storage_id}

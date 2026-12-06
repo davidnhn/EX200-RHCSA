@@ -117,7 +117,7 @@ Mount 10.200.20.10:/srv/ex200-nfs/ex08 at /mnt/ex200-ex08-nfs using NFSv4.2, har
 
 ### EX08-C22 — Automount the export (8 pts)
 
-Provide 10.200.20.10:/srv/ex200-nfs/ex08 via an indirect map at /mnt/ex200-ex08-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot.
+Provide 10.200.20.10:/srv/ex200-nfs/ex08 via an indirect map at /mnt/ex200-ex08-auto/share, using NFSv4.2, hard,nodev,nosuid. Observe triggering and expiration, then a new access to the witness. Repeat after reboot. Set the map expiry timeout to 30 seconds.
 
 ### EX08-C23 — Restore team access (8 pts)
 
@@ -143,7 +143,7 @@ Install ex200-alpha-agent 1.0-1 and its signed dependency from provided local fi
 
 ### EX08-C28 — Update from a signed repository (7 pts)
 
-Update ex200-alpha-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.
+Update ex200-alpha-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version. Record the DNF transaction ID and the ex200-ex08-updates origin.
 
 ### EX08-C29 — Separate CDN session (7 pts)
 

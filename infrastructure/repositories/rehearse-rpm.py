@@ -1,4 +1,5 @@
 """Recette RPM dans deux installroots distincts et sans dépôt externe."""
+import os
 import subprocess
 import sys
 import tempfile
@@ -8,10 +9,13 @@ from bundle import guarded, must, verify
 
 
 def rehearse(identity, dmi, source, fingerprint):
-    lib = Path(__file__).resolve().parents[1] / "scripts/lib"
+    course = Path(__file__).resolve().parents[2]
+    must(os.geteuid() == 0 and course == Path("/usr/local/libexec/ex200/course"), "Copie privilégiée approuvée requise")
+    lib = course / "infrastructure/scripts/lib"
     subprocess.run(
-        ["bash", "-c", 'source "$1"; source "$2"; lab_require_target "$3" server01 "$4"',
-         "bash", str(lib / "common.sh"), str(lib / "environment.sh"), identity, dmi], check=True)
+        ["/usr/bin/bash", "-c", 'source "$1"; source "$2"; source "$3"; lab_require_trusted_code "$4" && lab_require_target "$5" server01 "$6"',
+         "bash", str(lib / "trusted-root.sh"), str(lib / "common.sh"), str(lib / "environment.sh"),
+         str(course), identity, dmi], check=True, timeout=15, env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"})
     source = Path(source).resolve(strict=True)
     verify(source, fingerprint)
     with tempfile.TemporaryDirectory(prefix="ex200-rpm-rehearsal-") as directory:
@@ -29,7 +33,7 @@ def rehearse(identity, dmi, source, fingerprint):
         def dnf(root, repo, verb):
             cmd = ["dnf", "--noplugins", "-q", "-y", "--releasever=10", "--installroot", str(root),
                    f"--setopt=reposdir={repos}", f"--setopt=cachedir=/var/cache/ex200-rehearsal/{verb}",
-                   "--disablerepo=*"]
+                   "--disablerepo=*", "--setopt=tsflags=noscripts,notriggers"]
             if repo:
                 cmd.extend((f"--enablerepo=ex200-{repo}", "--refresh"))
             cmd.extend((verb, "ex200-alpha-agent"))

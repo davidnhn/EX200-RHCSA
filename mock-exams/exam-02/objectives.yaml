@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "exam": "EX02",
-  "version": "2026.12.06.1",
+  "version": "2026.12.06.3",
   "title": "Logiciels, scripts et services",
   "duration_minutes": 75,
   "format": "Thématique",
@@ -74,11 +74,51 @@
   "tests": {
     "positive": [
       "tests/integration/lot07.bats#T-EXAM-GRADE",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP"
     ],
     "negative": [
       "tests/integration/lot07.bats#T-EXAM-GUARDS",
-      "tests/integration/lot07.bats#T-EXAM-PROBES"
+      "tests/integration/lot07.bats#T-EXAM-PROBES",
+      "tests/integration/lot08.bats#T-LOT08-BASH",
+      "tests/integration/lot08.bats#T-LOT08-EVIDENCE",
+      "tests/integration/lot08.bats#T-LOT08-PACKAGES",
+      "tests/integration/lot08.bats#T-LOT08-SETUP"
     ]
+  },
+  "baseline": {
+    "allowed_initial": [],
+    "http": [
+      [
+        "infra01",
+        80,
+        "/lab/flatpak/v1/summary"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/base/repodata/repomd.xml"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/base/repodata/repomd.xml.asc"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml"
+      ],
+      [
+        "infra01",
+        80,
+        "/lab/rpm/updates/repodata/repomd.xml.asc"
+      ]
+    ],
+    "infra_tcp": [],
+    "storage": null
   }
 }

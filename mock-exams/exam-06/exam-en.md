@@ -63,7 +63,7 @@ Write /var/lib/ex200-work/EX06/sum.sh. One argument names a file of nonnegative 
 
 ### EX06-C10 — Use command output (9 pts)
 
-Write /var/lib/ex200-work/EX06/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For a missing file or command failure, return 64 with empty stdout.
+Write /var/lib/ex200-work/EX06/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For an invalid call, missing file or command failure, return 64 with empty stdout.
 
 ## EX06-T04 — Operating systems
 
@@ -113,7 +113,7 @@ Mount 10.200.20.10:/srv/ex200-nfs/ex06 at /mnt/ex200-ex06-nfs using NFSv4.2, har
 
 ### EX06-C21 — Grow the LV and ext4 (9 pts)
 
-Extend work LV in ex200-ex06 to 1792 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex06-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot.
+Extend work LV in ex200-ex06 to 1792 MiB and its ext4 filesystem to the available size. Preserve the initial /mnt/ex200-ex06-lv/witness.txt, mount with nodev,nosuid, and verify integrity, capacity and availability after reboot. Have the identities, size and witness checksum recorded before extending.
 
 ## EX06-T07 — Maintenance
 
@@ -131,7 +131,7 @@ Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local 
 
 ### EX06-C25 — Update from a signed repository (9 pts)
 
-Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.
+Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version. Record the DNF transaction ID and the ex200-ex06-updates origin.
 
 ### EX06-C26 — Separate CDN session (9 pts)
 
@@ -155,7 +155,7 @@ Configure an active lab password for operator06, with minimum 1 day, maximum 60 
 
 ### EX06-C30 — Bounded delegation (8 pts)
 
-Allow operator06 to run “/usr/bin/systemctl status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations.
+Allow operator06 to run “/usr/bin/systemctl --no-pager status sshd.service” with sudo. Deny sudo execution of /usr/bin/id. Preserve existing delegations. Limit this identity to groups operator06 and this single sudo rule.
 
 ## EX06-T10 — Security
 

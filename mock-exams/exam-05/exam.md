@@ -117,7 +117,7 @@ Observer une lecture, une écriture et un démontage contrôlé, puis remettre l
 
 ### EX05-C22 — Automonter l’export (7 pts)
 
-Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex05 disponible par une carte indirecte sous /mnt/ex200-ex05-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot.
+Rendre l’export 10.200.20.10:/srv/ex200-nfs/ex05 disponible par une carte indirecte sous /mnt/ex200-ex05-auto/share, en NFSv4.2, hard,nodev,nosuid. Observer le déclenchement et l’expiration, puis un nouvel accès au témoin. Rejouer après reboot. Configurer le délai d’expiration de la carte à 30 secondes.
 
 ### EX05-C23 — Rétablir l’accès d’équipe (7 pts)
 
@@ -151,7 +151,7 @@ Installer localement ex200-charlie-agent 1.0-1 et la dépendance signée depuis 
 
 ### EX05-C30 — Mise à jour signée (7 pts)
 
-Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version.
+Mettre à jour ex200-charlie-agent en 2.0-1 depuis le dépôt HTTP signé de la séance et conserver l’origine de la transaction. La base RPM doit conserver cette version. Relever l’identifiant DNF et l’origine ex200-ex05-updates.
 
 ### EX05-C31 — Atelier CDN distinct (7 pts)
 

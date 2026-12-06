@@ -6,7 +6,6 @@ import http.client
 import json
 import os
 from pathlib import Path
-import re
 import stat
 import subprocess
 import sys
@@ -33,8 +32,9 @@ if __name__ == "__main__" and not trusted():
 
 sys.path.insert(0, str(SYS_LIB))
 import checks
-from grading import NONFINAL, as_csv, digest, grade, markdown, result, summary, verify_prior
-from lab_context import attempt_binding, expected_addresses, guard_role, private_json, require, uuid, validated_context
+from evidence import SCHEMA, boot_for, connected_receipt, inside, phase_session, receipts, valid_baseline
+from grading import NONFINAL, as_csv, digest, grade, markdown, result, scorecard, verify_prior
+from lab_context import attempt_binding, expected_addresses, guard_role, network_status, private_json, require, uuid, validated_context
 from storage_probe import observe_storage
 from storage_checks import nfs, storage
 
@@ -57,6 +57,12 @@ def boot_id():
     return uuid(Path("/proc/sys/kernel/random/boot_id").read_text().strip())
 
 
+def trusted_revision(context, spec):
+    approved = private_json(TRUSTED.parent / "course.commit.json")
+    require(approved == {"commit": context["course_commit"]} and spec["version"] == context["subject_version"],
+            "Commit installé ou version d’énoncé différents de la tentative")
+
+
 def storage_binding(context, inv):
     if inv is None:
         return None
@@ -73,11 +79,17 @@ def storage_binding(context, inv):
 
 
 class State:
-    def __init__(self, spec, rubric, context, receipts, domain=None):
+    def __init__(self, spec, rubric, context, domain=None):
         self.spec = spec
         self.rubric = rubric
         self.context = context
-        self.receipts = receipts
+        self.receipts = {}
+        self.cdn = None
+        self.session = None
+        self.baseline = None
+        self.storage_prior = None
+        self.storage_state = None
+        self.growth_witnesses = {}
         self.domain = domain
         self.boot = boot_id()
         self.previous_boot = None
@@ -87,6 +99,7 @@ class State:
         self.binding = attempt_binding(context, storage_binding(context, self.inventory))
         self._storage = None
         self.network_safe = False
+        self.network_status = 3
 
     def ip(self, role, family):
         import ipaddress
@@ -123,33 +136,24 @@ class State:
 
     def evidence(self, item):
         manual = item["method"] == "manual"
-        if not self.receipts:
-            return result("MANUAL_REQUIRED" if manual else "NOT_TESTED", "Relevé de la séance et du rôle absent")
-        if self.receipts.get("binding") != self.binding or self.receipts.get("target_boot") != self.boot:
-            return result("GUARD_REFUSED", "Relevé d’une autre tentative ou d’un autre boot")
-        rows = [row for row in self.receipts.get("items", []) if row.get("criterion") == item["id"]]
-        expected = set(item["roles"])
-        if any(row.get("role") not in expected for row in rows) or len({row.get("role") for row in rows}) != len(rows):
-            return result("INVALID_INPUT", "Relevé dupliqué ou rôle non prévu")
-        if {row["role"] for row in rows} != expected:
+        if item.get("scope") == "cdn":
+            if self.cdn is None:
+                return result("NOT_TESTED", "Atelier CDN distinct en attente")
+            return result(self.cdn["status"], self.cdn["observation"],
+                          [f"{self.cdn['package']} {self.cdn['version']} · {self.cdn['repository']}"])
+        entries = self.receipts.get(item["id"], {})
+        if entries.keys() != set(item["roles"]):
             return result("MANUAL_REQUIRED" if manual else "NOT_TESTED", "Relevé attendu pour tous les rôles")
-        for row in rows:
-            role = row["role"]
-            target = role == self.context["role"]
-            observed = self.context["target"] if target else self.context["peers"][role]
-            if (uuid(row.get("observed_dmi")) != uuid(observed["dmi"]) or
-                    (target and uuid(row.get("observed_boot")) != self.boot) or not uuid(row.get("observed_boot"))):
-                return result("GUARD_REFUSED", "DMI ou boot d’observateur divergent")
-            if row["status"] not in {"PASS", "FAIL", "INFRA_ERROR", "NOT_TESTED"} or not row["observation"].strip():
-                return result("INVALID_INPUT", "Observation datée et motivée requise")
-            moment = row.get("observed_at")
-            if type(moment) is not int or not 1 <= moment <= int(time.time()) + 120:
-                return result("INVALID_INPUT", "Date de relevé invalide")
+        rows = list(entries.values())
         observed = [f"{row['role']} · {row['observation']}" for row in rows]
         statuses = {row["status"] for row in rows}
         if statuses & NONFINAL:
             return result("INFRA_ERROR" if "INFRA_ERROR" in statuses else "NOT_TESTED",
                           "Observation partielle ou infrastructure indisponible", observed)
+        if item["parameters"].get("transaction_package") and statuses == {"PASS"}:
+            p = item["parameters"]
+            return checks.transaction_evidence(self, entries["exam01"], p["transaction_package"],
+                                               "1.0-1", "commandline", "Install")
         return result("FAIL" if "FAIL" in statuses else "PASS", "Relevé associé à la tentative", observed)
 
     def observe(self, item):
@@ -165,30 +169,40 @@ class State:
                 return observation
             probe = item["probe"]
             if probe in {"dns", "nfs", "repo", "time_peer", "network"} and not self.network_safe:
+                if self.network_status == 5:
+                    return result("INFRA_ERROR", "Outil de diagnostic réseau indisponible")
+                if self.network_status == 1:
+                    return result("FAIL" if probe == "network" else "NOT_TESTED",
+                                  "Adresses du candidat divergentes. Aucune sonde active autorisée.")
                 raise GuardError("Réseau isolé non confirmé pour cette observation")
-            ok = PROBES[probe](self, item["parameters"])
+            ok = PROBES[probe](self, {**item["parameters"], "criterion": item["id"]})
+            if isinstance(ok, dict):
+                return ok
             return result("PASS" if ok else "FAIL", "Résultat observé conforme" if ok else "Résultat observé divergent",
                           [f"Sonde {probe}, résultat {'conforme' if ok else 'divergent'}"])
         except GuardError as error:
             return result("GUARD_REFUSED", str(error))
         except (checks.InfraError, subprocess.SubprocessError) as error:
             return result("INFRA_ERROR", str(error))
-        except (FileNotFoundError, PermissionError, ValueError) as error:
+        except (FileNotFoundError, PermissionError, checks.CandidateError) as error:
             if item["method"] == "local":
                 return result("FAIL", f"Donnée de résultat absente ou illisible ({type(error).__name__})")
             return result("INVALID_INPUT", "Relevé incomplet ou illisible")
-        except (OSError, KeyError, TypeError, IndexError) as error:
+        except (OSError, KeyError, TypeError, IndexError, ValueError) as error:
             return result("INFRA_ERROR", f"Observation indisponible ({type(error).__name__})")
 
     def readiness(self):
         if self.spec["storage"]:
             self.storage()
         if not self.network_safe:
+            if self.network_status == 5:
+                raise checks.InfraError("Mesure du réseau initial indisponible")
             raise GuardError("Réseau isolé de départ non confirmé")
         if self.spec["infra_web"]:
             reply = self.http("infra01", 4, 80, "/lab/welcome.txt")
             if reply[0] != 200:
                 raise checks.InfraError("Témoin HTTP d’infra01 indisponible")
+        checks.dependencies(self)
 
     def setup(self):
         self.readiness()
@@ -210,15 +224,7 @@ class State:
         self.input.chmod(0o755)
         self.work.mkdir(mode=0o750)
         self.work.chmod(0o750)
-        seed = self.context["seed"]
-        contents = {
-            "events.log": checks.event_fixture(self.spec, seed),
-            "source.txt": self.spec["reference_text"],
-            "witness.txt": self.spec["witness"],
-            "volume-witness.txt": self.spec["volume_witness"],
-            "README.txt": "Données privées de la tentative. Consulter le sujet remis séparément.\n",
-        }
-        for name, value in contents.items():
+        for name, value in self.fixtures().items():
             item = self.input / name
             item.write_text(value, encoding="utf-8")
             item.chmod(0o644)
@@ -229,33 +235,74 @@ class State:
             os.chown(path, person.pw_uid, person.pw_gid)
         os.chown(self.work, person.pw_uid, person.pw_gid)
 
+    def fixtures(self):
+        return {"events.log": checks.event_fixture(self.spec, self.context["seed"]),
+                "source.txt": self.spec["reference_text"], "witness.txt": self.spec["witness"],
+                "volume-witness.txt": self.spec["volume_witness"],
+                "README.txt": "Données privées de la tentative. Consulter le sujet remis séparément.\n"}
+
+    def capture_baseline(self):
+        from storage_checks import capture_initial
+        self.readiness()
+        names = {path.name for path in self.input.iterdir()}
+        require(names == self.fixtures().keys(), "Liste des fixtures délivrées incorrecte")
+        hashes = {}
+        for name, value in self.fixtures().items():
+            contents = checks.read_payload(self.input, name)
+            require(contents == value.encode(), f"Fixture initiale divergente : {name}")
+            hashes[name] = hashlib.sha256(contents).hexdigest()
+        for name in ("incoming.txt", "links-source.txt"):
+            require(checks.read_payload(self.work, name) == self.spec["reference_text"].encode(),
+                    f"Fichier de travail initial divergent : {name}")
+        allowed = set(self.spec["baseline"]["allowed_initial"])
+        completed, blockers = [], []
+        initial_storage = capture_initial(self) if self.spec["storage"] else None
+        for item in self.rubric["criteria"]:
+            if item["method"] != "local" or item["probe"] == "umask":
+                continue
+            if item["probe"] in {"script_case", "nfs", "installed", "flatpak_app"}:
+                row = result("PASS" if checks.passive_final_already_present(self, item) else "FAIL", "Observation initiale passive")
+            else:
+                row = self.observe(item)
+            if row["status"] == "PASS":
+                completed.append(item["id"])
+                if item["id"] not in allowed:
+                    blockers.append({"criterion": item["id"], "reason": "Livrable déjà satisfait au départ"})
+            if row["status"] in {"INFRA_ERROR", "GUARD_REFUSED"}:
+                blockers.append({"criterion": item["id"], "reason": row["reason"]})
+        return {"schema": SCHEMA, "binding": self.binding, "rubric_sha256": digest(self.rubric),
+                "boot": self.boot, "captured_at": int(time.time()), "initially_satisfied": completed,
+                "storage": initial_storage, "fixtures": hashes, "blockers": blockers, "ready": not blockers,
+                "rpm_history": checks.latest_transaction() if "D07.05" in self.spec["objective_ids"] else 0}
+
     def report(self, prior):
+        from storage_checks import stable_storage
+        baseline_hash = digest(self.baseline)
         if prior is not None:
             try:
-                uuid(prior["boot"])
-                verified = verify_prior(prior, self.binding, digest(self.rubric), self.boot, self.rubric["criteria"])
+                verified = verify_prior(prior, self.binding, digest(self.rubric), self.session,
+                                        self.rubric["criteria"], baseline_hash, self.domain)
             except (KeyError, TypeError, ValueError, AttributeError) as error:
                 raise GuardError(str(error)) from error
             self.previous_boot = prior["boot"]
+            self.storage_prior = prior["storage_state"]
+            self.growth_witnesses = prior["growth_witnesses"].copy()
         else:
             verified = None
-        storage_state = None
         if self.spec["storage"]:
             try:
-                from storage_checks import stable_storage
-                storage_state = stable_storage(*self.storage())
+                self.storage_state = stable_storage(*self.storage(), self.rubric["criteria"])
             except GuardError:
                 pass
         rows = grade(self.rubric["criteria"], self.observe, verified)
-        if prior is not None and prior.get("storage_state") != storage_state:
-            for row in rows:
-                if row["probe"] == "storage" and row["status"] == "PASS":
-                    row.update(result("FAIL" if storage_state is not None and prior.get("storage_state") is not None
-                                      else "NOT_TESTED", "Identifiants ou état des VDI différents entre les deux relevés"))
-        return {"schema": 1, "binding": self.binding, "phase": "after" if prior is not None else "before",
+        now = int(time.time())
+        require(inside(now, self.session["window"]), "Collecte terminée hors fenêtre de phase")
+        return {"schema": SCHEMA, "binding": self.binding, "phase": "after" if prior is not None else "before",
+                "session": self.session, "created_at": now, "task": self.domain,
                 "boot": self.boot, "previous_boot": self.previous_boot, "rubric_sha256": digest(self.rubric),
-                "storage_state": storage_state,
-                "criteria": rows, "score": summary(rows)}
+                "baseline_sha256": baseline_hash, "storage_state": self.storage_state,
+                "growth_witnesses": self.growth_witnesses,
+                "criteria": rows, **scorecard(rows)}
 
 
 def reset_plan(state):
@@ -265,7 +312,7 @@ def reset_plan(state):
     print("Restaurer à froid les instantanés attestés depuis l’hyperviseur, puis relancer le prévol.")
 
 
-def peer_rows(state, role, request_boot, keys):
+def peer_rows(state, role, session, keys):
     import runpy
     from pwd import getpwnam
     script = COURSE / "projects/P22-ssh-firewall/scripts/ssh-peer.py"
@@ -304,8 +351,9 @@ def peer_rows(state, role, request_boot, keys):
                 observed.append(f"IPv{family} observation indisponible")
                 break
         rows.append({**identity, "criterion": item["id"], "observed_at": int(time.time()),
-                     "status": status, "observation": ", ".join(observed)})
-    return {"binding": state.binding, "target_boot": uuid(request_boot), "items": rows}
+                     "status": status, "observation": ", ".join(observed), "details": {}})
+    require(all(inside(row["observed_at"], session["window"]) for row in rows), "Mesure pair hors fenêtre")
+    return {"schema": SCHEMA, "session": session, "items": rows}
 
 
 def report_output(report, output_dir):
@@ -321,6 +369,16 @@ def report_output(report, output_dir):
             stream.write(content)
 
 
+def baseline_output(value, path):
+    content = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    if path is None:
+        print(content, end="")
+        return
+    require(path.is_absolute() and path.parent.resolve() == path.parent, "Chemin de baseline absolu requis")
+    with path.open("x", encoding="utf-8") as file:
+        file.write(content)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exam", choices=tuple(f"EX{i:02}" for i in range(1, 9)))
@@ -328,22 +386,31 @@ def main():
     parser.add_argument("context", type=Path)
     parser.add_argument("--prior", type=Path)
     parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--phase-session", type=Path)
+    parser.add_argument("--cdn-receipt", type=Path)
+    parser.add_argument("--storage-criterion")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--role", choices=("server02", "infra01"))
-    parser.add_argument("--target-boot")
     parser.add_argument("--task", choices=tuple(f"D{i:02}" for i in range(1, 11)))
     parser.add_argument("--ssh-keys", nargs=4, metavar=("KNOWN", "FINGERPRINT", "APPROVED", "CONTROL"))
     args = parser.parse_args()
     require((args.action == "after") == bool(args.prior), "Preuve --prior requise après reboot uniquement")
     require(not args.apply or args.action == "setup", "--apply réservé à la préparation des fixtures")
     require((args.action == "peer-ready") == bool(args.role), "Rôle explicite requis pour la preuve pair")
-    require(not args.target_boot or args.action == "peer-ready", "Boot cible réservé à la preuve pair")
-    require(not args.ssh_keys or (args.target_boot and args.role == "server02"), "Clés réservées au pair autorisé")
+    scoring = args.action in {"grade", "after"}
+    require(scoring == bool(args.baseline) and (not scoring or args.phase_session),
+            "Baseline externe et phase requises pour la correction")
+    require(not args.phase_session or scoring or args.action == "peer-ready", "Phase hors action de collecte")
+    require(not (args.receipts or args.cdn_receipt) or scoring, "Relevé réservé à la correction")
+    require(not args.ssh_keys or (args.phase_session and args.role == "server02"), "Clés réservées au pair autorisé")
+    require(not args.storage_criterion or args.action == "preflight", "Contrôle bloc réservé au prévol")
     course_dir = COURSE / "mock-exams" / f"exam-{args.exam[2:]}"
     spec = load(course_dir / "objectives.yaml")
     rubric = load(course_dir / "scoring.yaml")
     context = validated_context(private_json(args.context), "exam", args.exam)
+    trusted_revision(context, spec)
     if args.task:
         require(context["policy"] == "learning" and args.action in {"grade", "after"}
                 and any(k.startswith(args.task + ".") for k in spec["objective_ids"]),
@@ -351,21 +418,30 @@ def main():
     role = args.role or "exam01"
     if not guard_role(context, role, network=False):
         raise GuardError("Identité RHEL 10, VirtualBox ou rôle refusé")
-    state = State(spec, rubric, context, private_json(args.receipts) if args.receipts else None, args.task)
+    state = State(spec, rubric, context, args.task)
     if args.action == "reset":
         reset_plan(state)
         return 0
-    state.network_safe = guard_role(context, role)
+    state.network_status = network_status(context, role)
+    state.network_safe = state.network_status == 0
     if args.action == "peer-ready":
         if not state.network_safe:
             raise GuardError("Réseau du pair non conforme")
-        if args.target_boot:
-            print(json.dumps(peer_rows(state, role, args.target_boot, args.ssh_keys), ensure_ascii=False))
+        if args.phase_session:
+            session = private_json(args.phase_session)
+            session = phase_session(session, state.binding, session.get("phase"))
+            require(session["phase"] in {"before", "after"} and state.boot == boot_for(session, role)
+                    and inside(int(time.time()), session["window"]), "Phase ou boot pair divergent")
+            print(json.dumps(peer_rows(state, role, session, args.ssh_keys), ensure_ascii=False))
             return 0
         print(json.dumps({"binding": state.binding, "role": role, "observed_dmi": context["peers"][role]["dmi"],
                           "observed_boot": state.boot, "observed_at": int(time.time())}))
         return 0
     if args.action == "preflight":
+        if args.storage_criterion:
+            from storage_checks import storage_checkpoint
+            baseline_output(storage_checkpoint(state, args.storage_criterion), args.output)
+            return 0
         state.readiness()
         print("PASS prévol de la cible. Rejouer peer-ready sur les deux pairs désignés.")
         return 0
@@ -378,19 +454,20 @@ def main():
             print("Prévu : créer uniquement les dossiers de travail et d’entrée dédiés de cette VM.")
         return 0
     if args.action == "baseline":
-        state.readiness()
-        ref = checks.read_payload(state.input, "source.txt")
-        if ref != spec["reference_text"].encode():
-            raise checks.InfraError("Fixture initiale différente du sujet")
-        exited = []
-        for item in rubric["criteria"]:
-            if item["method"] == "local" and item["probe"] not in {"script_case", "nfs"}:
-                row = state.observe(item)
-                if row["status"] == "PASS":
-                    exited.append(item["id"])
-        print(json.dumps({"binding": state.binding, "boot": state.boot,
-                          "already_satisfied": exited, "manual_baseline_review_required": True}))
-        return 4
+        initial = state.capture_baseline()
+        baseline_output(initial, args.output)
+        return 0 if initial["ready"] else 4
+    now = int(time.time())
+    state.session = phase_session(private_json(args.phase_session), state.binding, "before" if args.action == "grade" else "after")
+    if state.boot != state.session["target_boot"] or not inside(now, state.session["window"]):
+        raise GuardError("Boot cible ou fenêtre de phase refusés")
+    state.baseline = valid_baseline(private_json(args.baseline), state.binding, digest(rubric),
+                                    state.session["window"]["start"], spec["baseline"]["allowed_initial"])
+    state.receipts = receipts(private_json(args.receipts) if args.receipts else None, state.session, rubric["criteria"], now)
+    if args.cdn_receipt:
+        eligible = [row["id"] for row in rubric["criteria"] if row.get("scope") == "cdn"]
+        require(len(eligible) == 1, "Atelier CDN absent du sujet")
+        state.cdn = connected_receipt(private_json(args.cdn_receipt), state.binding, eligible[0], now)
     report = state.report(private_json(args.prior) if args.prior else None)
     report_output(report, args.output)
     if not report["score"]["complete"]:

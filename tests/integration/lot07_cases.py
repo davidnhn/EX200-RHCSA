@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "mock-exams/lib"), str(ROOT / "infrastructure/scripts/lib")]
 import checks
 from engine import State, storage_binding
-from grading import as_csv, digest, grade, markdown, result, summary, verify_prior
+from evidence import receipts
+from grading import as_csv, digest, grade, markdown, result, scorecard, summary, verify_prior
 from lab_context import attempt_binding, expected_addresses, validated_context
 import storage_checks as storage
 
@@ -37,8 +38,16 @@ def context(mode, exam="EX04"):
     out = dict(schema=1, mode=mode, role=target, profile=profile, lab_id="training-fixture", target=roles.pop(target),
                peers=roles, storage=None)
     if mode == "exam":
-        out.update(exam=exam, attempt="exercise-fixture", seed=29, policy="exam")
+        now = int(time.time())
+        out.update(schema=2, exam=exam, attempt="exercise-fixture", seed=29, policy="exam",
+                   course_commit="a" * 40, subject_version="2026.12.06.3",
+                   window={"start": now - 1000, "end": now + 1000})
     return out
+
+
+def session(binding, phase, boot, begin, end):
+    return dict(schema=2, binding=binding, phase=phase, window={"start": begin, "end": end},
+                target_boot=identity(boot), peer_boots={"infra01": identity(22), "server02": identity(23)})
 
 
 def rejects(call):
@@ -50,7 +59,7 @@ def rejects(call):
 
 
 def grading():
-    criteria = [dict(id=str(n), objective="D01.01", method="local", points=p, persistent=stable, depends=[])
+    criteria = [dict(id=str(n), objective="D01.01", method="local", probe="exact_file", points=p, persistent=stable, depends=[])
                 for n, (p, stable) in enumerate(((110, True), (65, False), (80, False), (45, True)))]
     statuses = ["PASS", "PASS", "FAIL", "INFRA_ERROR"]
     observe = lambda item: result(statuses[int(item["id"])], "fixture")
@@ -59,13 +68,18 @@ def grading():
     assert status == dict(gained=65, lost=80, pending=155, evaluable=145, possible=[65, 220],
                           complete=False, target_reached=None)
     binding = attempt_binding(context("exam"), "disk-state")
-    report = dict(phase="before", binding=binding, boot=identity(20), rubric_sha256=digest(criteria),
-                  criteria=before, score=status)
+    now = int(time.time())
+    first = session(binding, "before", 20, now - 300, now - 90)
+    second = session(binding, "after", 21, now - 60, now + 500)
+    report = dict(schema=2, phase="before", binding=binding, boot=identity(20), rubric_sha256=digest(criteria),
+                  baseline_sha256="b" * 64, session=first, created_at=now - 95, previous_boot=None,
+                  criteria=before, task=None, storage_state=None, growth_witnesses={}, **scorecard(before))
     assert "incomplète" in markdown(report) and "65,80,155" in as_csv(report)
     for conflict in [dict(exam="EX03"), dict(attempt="other-attempt"), dict(storage_id="other-disks"), dict(peers={})]:
-        rejects(lambda: verify_prior(report, {**binding, **conflict}, digest(criteria), identity(21), criteria))
-    rejects(lambda: verify_prior(report, binding, digest(criteria), identity(20), criteria))
-    prior = verify_prior(report, binding, digest(criteria), identity(21), criteria)
+        rejects(lambda: verify_prior(report, {**binding, **conflict}, digest(criteria), second, criteria, "b" * 64, None))
+    rejects(lambda: verify_prior(report, binding, digest(criteria), {**second, "target_boot": identity(20)},
+                                 criteria, "b" * 64, None))
+    prior = verify_prior(report, binding, digest(criteria), second, criteria, "b" * 64, None)
     after = grade(criteria, observe, prior)
     assert summary(after)["possible"] == [175, 220]
     statuses[0] = "FAIL"
@@ -100,17 +114,19 @@ def guards():
     state.context, state.boot, state.domain = exam, identity(20), None
     state.binding = attempt_binding(exam, None)
     row = dict(criterion="EX04-C01", role="server02", status="PASS", observation="fixture", observed_at=int(time.time()),
-               observed_dmi=exam["peers"]["server02"]["dmi"], observed_boot=identity(23))
-    state.receipts = dict(binding=state.binding, target_boot=state.boot, items=[row])
-    item = dict(id="EX04-C01", objective="D08.03", method="peer", roles=["server02"])
+               observed_dmi=exam["peers"]["server02"]["dmi"], observed_boot=identity(23), details={})
+    phase = session(state.binding, "before", 20, row["observed_at"] - 30, row["observed_at"] + 30)
+    item = dict(id="EX04-C01", objective="D08.03", method="peer", roles=["server02"], probe=None,
+                parameters={}, persistent=True)
+    envelope = dict(schema=2, session=phase, items=[row])
+    state.receipts = receipts(envelope, phase, [item], row["observed_at"])
     assert state.observe(item)["status"] == "PASS"
     filtering = {**item, "objective": "D08.04"}
     with patch.object(checks, "command", return_value=SimpleNamespace(returncode=0, stdout="running\n")):
         assert state.observe(filtering)["status"] == "PASS"
     with patch.object(checks, "command", return_value=SimpleNamespace(returncode=1, stdout="not running\n")):
         assert state.observe(filtering)["status"] == "FAIL"
-    state.receipts["target_boot"] = identity(22)
-    assert state.observe(item)["status"] == "GUARD_REFUSED"
+    rejects(lambda: receipts({**envelope, "session": {**phase, "target_boot": identity(22)}}, phase, [item], row["observed_at"]))
 
 
 def probes():
@@ -182,7 +198,7 @@ def probes():
         args = {"path": "check.sh", "objective": "D03.01"}
         script.write_text('[[ $# == 2 && $1 =~ ^[0-9]+$ && $2 =~ ^[0-9]+$ ]] || exit 64\n'
                           'if ((10#$1 >= 10#$2)); then printf "OK\\n"; else printf "LOW\\n"; fi\n')
-        with patch.object(checks, "actor", side_effect=lambda *cmd: subprocess.run(cmd, capture_output=True, text=True)):
+        with patch.object(checks, "actor", side_effect=lambda *cmd, isolated: subprocess.run(cmd, capture_output=True, text=True)):
             assert checks.script_case(state, args)
             script.write_text('printf "OK\\n"\n')
             assert not checks.script_case(state, args)

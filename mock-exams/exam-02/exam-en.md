@@ -40,7 +40,7 @@ Write /var/lib/ex200-work/EX02/enumerate.sh. For one or more arguments, print ea
 
 ### EX02-C08 — Use command output (17 pts)
 
-Write /var/lib/ex200-work/EX02/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For a missing file or command failure, return 64 with empty stdout.
+Write /var/lib/ex200-work/EX02/lines.sh. One argument names a text file. Consume the count from a system command and print only the number of newline characters and a newline. For an invalid call, missing file or command failure, return 64 with empty stdout.
 
 ## EX02-T04 — Operating systems
 
@@ -80,7 +80,7 @@ Install ex200-charlie-agent 1.0-1 and its signed dependency from provided local 
 
 ### EX02-C17 — Update from a signed repository (16 pts)
 
-Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version.
+Update ex200-charlie-agent to 2.0-1 from the session’s signed HTTP repository and record the transaction origin. The RPM database must retain that version. Record the DNF transaction ID and the ex200-ex02-updates origin.
 
 ### EX02-C18 — Separate CDN session (16 pts)
 
