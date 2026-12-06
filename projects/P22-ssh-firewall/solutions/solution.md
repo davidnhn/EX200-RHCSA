@@ -1,0 +1,5 @@
+# Correction P22
+
+Pour autonomous, remplacer les deux sources par 10.200.10.10/32 et fd52:4853:4100:10::10/128 et inverser les rôles des pairs. Pour challenge, garder server02. L’inventaire des règles du lab doit contenir seulement les deux acceptations source et service dans la zone DROP, sans ouverture générique de SSH. Ajouter les propriétés au profil correct, examiner runtime et permanent et constater les deux résultats depuis le réseau.
+
+P22-I01. Depuis le pair autorisé, garder la vérification stricte de l’hôte et forcer la paire attendue avec IdentitiesOnly. Comparer ses droits et la clé publique avec le fichier du compte distant. Ajuster les permissions et la clé assignée, puis prouver le compte effectif et le refus témoin. P22-I02. Revoir la zone du profil actif, l’existence d’une règle générale, les sources des deux familles et l’écart runtime/permanent. Corriger la règle précise et recharger depuis la console. Vérifier la route, la réussite autorisée et l’absence de réponse depuis le rôle refusé avant et après reboot.

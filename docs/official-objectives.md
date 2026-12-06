@@ -4,6 +4,8 @@ Fiches anglaise et française consultées le **5 décembre 2026**. La descriptio
 
 Le parcours utilise 180 minutes pour les quatre simulations complètes. La durée du créneau EX200 sur RHEL 10 est à confirmer lors de la réservation, car les fiches publiques consultées ne l’indiquent pas. Le barème sur 300 points et la cible d’entraînement de 270 points appartiennent au laboratoire.
 
+La relecture de la fiche anglaise le 6 décembre 2026 confirme RHEL 10 et les 62 sous-objectifs cartographiés. [Fiche publique EX200](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam)
+
 ## Les 62 objectifs publics
 
 Chaque sous-puce de la rubrique Objectifs correspond à un identifiant local. Les identifiants conservent l’ordre de la fiche dans chaque domaine. La matrice fournit une reformulation française et la mise en pratique prévue pour chaque ligne. Le libellé anglais tranche les ambiguïtés de traduction de la fiche française, notamment pour la swap en D05.06 et les trois sources de paquets en D07.05. [Matrice exhaustive](objectives-matrix.md)

@@ -1,0 +1,4 @@
+# Complément local à la zone P00. Sert les trois noms de scénario.
+host-record=p21-guided.lab.test,10.200.10.11,fd52:4853:4100:10::11
+host-record=p21-autonomous.lab.test,10.200.10.11,fd52:4853:4100:10::11
+host-record=p21-challenge.lab.test,10.200.10.11,fd52:4853:4100:10::11

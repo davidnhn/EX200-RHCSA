@@ -27,10 +27,10 @@ Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md).
 | [P18 — Logical Volume Management](P18-lvm/README.md) | 5 | P17 | D05.02, D05.03, D05.04, D06.04 | Construire et agrandir la topologie PV, VG et LV. | Partiel |
 | [P19 — Persistent Mounts and Swap](P19-mounts-swap/README.md) | 5 | P14 P18 | D05.05, D05.06 | Garantir montages et swap après redémarrage. | Partiel |
 | [P20 — Enterprise NFS and Autofs](P20-nfs-autofs/README.md) | 5 | P12 P19 | D06.02, D06.03 | Consommer des exports NFS et monter à la demande. | Partiel |
-| P21 — Enterprise Network Configuration | 6 | P03 P12 | D08.01, D08.02, D08.03 | Établir profils double pile, DNS et services persistants. | Prévu |
-| P22 — SSH and Firewall Administration | 6 | P04 P21 | D08.04, D10.01, D10.03 | Administrer authentification par clé et filtrage ciblé. | Prévu |
-| P23 — SELinux Fundamentals | 6 | P05 P12 | D10.04, D10.05, D10.06 | Observer les modes, contextes et refus SELinux. | Prévu |
-| P24 — Secure Web Server with SELinux | 6 | P22 P23 | D10.07, D10.08 | Déployer un service HTTP confiné sur un port dédié. | Prévu |
-| P25 — Enterprise Linux Incident Response | 6 | P07 P08 P10 P11 P15 P16 P20 P24 | — | Diagnostiquer des incidents d’exploitation sur les dix domaines. | Prévu |
+| [P21 — Enterprise Network Configuration](P21-network-configuration/README.md) | 6 | P03 P12 | D08.01, D08.02, D08.03 | Établir profils double pile, DNS et services persistants. | Partiel |
+| [P22 — SSH and Firewall Administration](P22-ssh-firewall/README.md) | 6 | P04 P21 | D08.04, D10.01, D10.03 | Administrer authentification par clé et filtrage ciblé. | Partiel |
+| [P23 — SELinux Fundamentals](P23-selinux-fundamentals/README.md) | 6 | P05 P12 | D10.04, D10.05, D10.06 | Observer les modes, contextes et refus SELinux. | Partiel |
+| [P24 — Secure Web Server with SELinux](P24-selinux-web-server/README.md) | 6 | P22 P23 | D10.07, D10.08 | Déployer un service HTTP confiné sur un port dédié. | Partiel |
+| [P25 — Enterprise Linux Incident Response](P25-incident-response/README.md) | 6 | P07 P08 P10 P11 P15 P16 P20 P24 | — | Diagnostiquer des incidents d’exploitation sur les dix domaines. | Partiel |
 
 Les dossiers suivent le modèle `projects/<id>-<directory>/` du registre.

@@ -2,7 +2,7 @@
 
 Parcours francophone d’administration système pour un profil DevOps ou réseau. Le programme prévoit un projet de mise en place, 25 projets pratiques et huit examens blancs. Les exercices partent de situations de travail et vérifient les résultats sur des VM RHEL 10, y compris après redémarrage quand la tâche exige de la persistance.
 
-**État du dépôt.** Les 62 objectifs sont cartographiés. Après le lot 5, 12 sont implémentés, 39 partiels et 11 planifiés. Les exercices GPT, LVM, montages, swap et NFS/autofs sont disponibles. La qualification des VM et des médias d’exercice, les recettes RHEL 10 et l’atelier CDN restent en attente. [Rapport du lot 5](reports/lot-05.md)
+**État du dépôt.** Les 62 objectifs sont cartographiés et disposent d’exercices. Après le lot 6, 12 sont implémentés, 50 partiels et zéro vérifié sur RHEL 10. Les recettes VM, la qualification des médias et l’atelier CDN restent en attente. [Rapport du lot 6](reports/lot-06.md)
 
 ## Préparer le laboratoire
 

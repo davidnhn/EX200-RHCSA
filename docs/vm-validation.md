@@ -69,6 +69,8 @@ Pour P11 à P16, les points d’entrée de recette détaillent les paramètres a
 
 Pour P17 à P19, donner à la recette l’inventaire privé de l’état approuvé. Vérifier les identités stables et corréler tout changement de major:minor après reboot. P17 vérifie la table, les UUID et les montages du mode choisi. P18 compare la capacité, la topologie et les témoins relus. P19 s’exécute avant toute activation manuelle de la swap ou des montages du jeu. P20 vérifie séparément le montage permanent et le premier déclenchement autofs. [Qualification et limites des contrôles de stockage](storage-qualification.md)
 
+Pour P21 à P25, conserver séparément les résultats de la cible et des vrais pairs. Si seul server01 redémarre, corréler ses deux preuves et rejouer les sondes depuis les pairs après sa reprise. P22 teste les clés depuis les comptes ordinaires et garde les empreintes locales. P23/P24 comparent les contextes, le mode et les réponses après reboot. P25 lie la preuve du stockage à sa qualification et rend les observations manuelles explicites. [Copie protégée des validateurs root](trusted-lab-code.md)
+
 ### Format minimal du rapport
 
 Pour chaque preuve, relever date, version ou commit du dépôt, lot, projet ou examen et identifiant d’objectif. Inclure contexte de VM, commandes ou gestes effectués, statut, code retour si pertinent, extrait anonymisé, limites et résultat du contre-test. Ajouter les identifiants de boot avant et après quand la preuve porte sur la persistance. Indiquer « non exécuté » avec le motif si le matériel ou la VM manque. Conserver les preuves brutes dans un emplacement local ignoré et publier les extraits relus.

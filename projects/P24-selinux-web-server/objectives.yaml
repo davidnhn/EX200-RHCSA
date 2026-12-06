@@ -1,0 +1,45 @@
+schema: 2
+project: P24
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P24-G01: 03-guided-lab.md
+  P24-E01: 04-independent-lab.md
+  P24-C01: 08-challenge.md
+incidents:
+  P24-I01: 05-troubleshooting.md
+  P24-I02: 05-troubleshooting.md
+observations:
+  P24-M01: tests/README.md
+  P24-M02: tests/README.md
+objectives:
+  D10.07:
+    guided: P24-G01
+    independent: [P24-E01]
+    challenge: P24-C01
+    incidents: [P24-I01, P24-I02]
+    assertions: [P24-A01, P24-A02, P24-A03, P24-A04, P24-A05, P24-A08, P24-A09, P24-A10, P24-A11]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot06.bats#T-P24-HTTP']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot06.bats#T-P24-HTTP']
+    manual: [P24-M01, P24-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer le port, la politique, les effets Apache, les AVC et la persistance sur les VM.
+    evidence: []
+  D10.08:
+    guided: P24-G01
+    independent: [P24-E01]
+    challenge: P24-C01
+    incidents: [P24-I01, P24-I02]
+    assertions: [P24-A01, P24-A06, P24-A07, P24-A12, P24-A13, P24-A14, P24-A15]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot06.bats#T-P24-HTTP']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS', 'tests/integration/lot06.bats#T-P24-HTTP']
+    manual: [P24-M01, P24-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer le port, la politique, les effets Apache, les AVC et la persistance sur les VM.
+    evidence: []

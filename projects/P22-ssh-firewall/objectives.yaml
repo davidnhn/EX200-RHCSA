@@ -1,0 +1,60 @@
+schema: 2
+project: P22
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P22-G01: 03-guided-lab.md
+  P22-E01: 04-independent-lab.md
+  P22-C01: 08-challenge.md
+incidents:
+  P22-I01: 05-troubleshooting.md
+  P22-I02: 05-troubleshooting.md
+observations:
+  P22-M01: tests/README.md
+  P22-M02: tests/README.md
+objectives:
+  D08.04:
+    guided: P22-G01
+    independent: [P22-E01]
+    challenge: P22-C01
+    incidents: [P22-I01, P22-I02]
+    assertions: [P22-A01, P22-A02, P22-A08, P22-A09, P22-A10, P22-A11]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+    manual: [P22-M01, P22-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier sshd, les clés autorisées, les zones et le filtrage IPv4/IPv6 entre les trois VM.
+    evidence: []
+  D10.01:
+    guided: P22-G01
+    independent: [P22-E01]
+    challenge: P22-C01
+    incidents: [P22-I01, P22-I02]
+    assertions: [P22-A01, P22-A02, P22-A03, P22-A04]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+    manual: [P22-M01, P22-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier sshd, les clés autorisées, les zones et le filtrage IPv4/IPv6 entre les trois VM.
+    evidence: []
+  D10.03:
+    guided: P22-G01
+    independent: [P22-E01]
+    challenge: P22-C01
+    incidents: [P22-I01, P22-I02]
+    assertions: [P22-A05, P22-A06, P22-A07, P22-A08, P22-A09]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+      negative: ['tests/integration/lot06.bats#T-P22-POLICY', 'tests/integration/lot06.bats#T-P22-SSH']
+    manual: [P22-M01, P22-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier sshd, les clés autorisées, les zones et le filtrage IPv4/IPv6 entre les trois VM.
+    evidence: []

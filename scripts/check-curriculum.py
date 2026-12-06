@@ -270,14 +270,22 @@ def validate_artifacts(root, objectives, projects):
         entries = manifest.get("objectives")
         require(isinstance(entries, dict) and set(entries) <= objectives.keys(),
                 f"{project_id} — liste d’objectifs du manifeste invalide")
-        if owned:
+        if owned or project_id == "P25":
             for name in PROJECT_DOCS:
                 artifact(base, name, (name,), project_id)
             for name in ("configs", "fixtures", "scripts", "solutions", "tests"):
                 require((base / name).is_dir(), f"{project_id} — dossier {name} absent")
             coverage.update(scenario_coverage(root, base, project_id, manifest, owned))
+        if project_id == "P25":
+            require(not owned and not entries, "P25 — aucun objectif officiel en responsabilité principale")
+            id_list(manifest.get("reinforces"), objectives, "P25/compétences réutilisées")
+            executable_tests(root, manifest, "P25", complete=True)
+            artifact(base, manifest.get("post_reboot"), ("scripts",), "P25")
+            artifact(base, manifest.get("solution"), ("solutions",), "P25")
         if project["status"] == "rhel10_verified" and not owned:
             verify_evidence(root, manifest.get("evidence"), project_id, True)
+    if "P25" in projects and projects["P25"]["status"] != "planned":
+        require(coverage.keys() == objectives.keys(), "Lot 6 — artefact pédagogique manquant dans la matrice")
     return coverage
 
 

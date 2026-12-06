@@ -46,6 +46,18 @@ def index(items, key, label):
     return result
 
 
+def identifiers_unique(nodes, selected):
+    for field in ("uuid", "label", "partuuid"):
+        seen = {}
+        for devno, node in nodes.items():
+            value = node.get(field, "")
+            if value:
+                key = value if field == "label" else value.lower()
+                seen.setdefault(key, set()).add(devno)
+        require(not any(len(owners) > 1 and owners & selected for owners in seen.values()),
+                f"Identifiant {field} ambigu pour un périphérique de lab")
+
+
 def hardware(inventory, observed, lab, dmi):
     require(inventory["schema"] == 1 and inventory["lab_id"] == lab and inventory["role"] == "server01"
             and uuid(inventory["dmi_uuid"]) == uuid(dmi), "Inventaire d’une autre instance ou version")
@@ -150,6 +162,7 @@ def validate(inventory, observed, lab, dmi, idle=None):
     objects = stage_objects(stage, observed, device_ids)
     exercise = closure({device_ids[ref] for ref in DISKS}, children)
     require(exercise == set(device_ids.values()), "Périphérique ou dépendance non inventoriés")
+    identifiers_unique(nodes, exercise)
     check_lvm(stage, observed, objects, device_ids, parents)
     result = {}
     for ref, item in objects.items():

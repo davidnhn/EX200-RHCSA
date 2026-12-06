@@ -20,8 +20,8 @@ objectives:
     incidents: [P18-I01, P18-I02]
     assertions: [P18-A01, P18-A02]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P18-M01, P18-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P18-I01, P18-I02]
     assertions: [P18-A01, P18-A02]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P18-M01, P18-M02]
     solution: solutions/solution.md
     persistent: true
@@ -50,8 +50,8 @@ objectives:
     incidents: [P18-I01, P18-I02]
     assertions: [P18-A01, P18-A02, P18-A03]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P18-M01, P18-M02]
     solution: solutions/solution.md
     persistent: true
@@ -65,8 +65,8 @@ objectives:
     incidents: [P18-I01, P18-I02]
     assertions: [P18-A01, P18-A03, P18-A04, P18-A05]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P18-M01, P18-M02]
     solution: solutions/solution.md
     persistent: true

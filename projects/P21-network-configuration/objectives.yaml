@@ -1,0 +1,60 @@
+schema: 2
+project: P21
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P21-G01: 03-guided-lab.md
+  P21-E01: 04-independent-lab.md
+  P21-C01: 08-challenge.md
+incidents:
+  P21-I01: 05-troubleshooting.md
+  P21-I02: 05-troubleshooting.md
+observations:
+  P21-M01: tests/README.md
+  P21-M02: tests/README.md
+objectives:
+  D08.01:
+    guided: P21-G01
+    independent: [P21-E01]
+    challenge: P21-C01
+    incidents: [P21-I01, P21-I02]
+    assertions: [P21-A01, P21-A02, P21-A03, P21-A07, P21-A08]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P21-NETWORK']
+      negative: ['tests/integration/lot06.bats#T-P21-NETWORK']
+    manual: [P21-M01, P21-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier les vrais formats NetworkManager, DNS, IPv6 et la reprise depuis le pair.
+    evidence: []
+  D08.02:
+    guided: P21-G01
+    independent: [P21-E01]
+    challenge: P21-C01
+    incidents: [P21-I01, P21-I02]
+    assertions: [P21-A04, P21-A05]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P21-NETWORK']
+      negative: ['tests/integration/lot06.bats#T-P21-NETWORK']
+    manual: [P21-M01, P21-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier les vrais formats NetworkManager, DNS, IPv6 et la reprise depuis le pair.
+    evidence: []
+  D08.03:
+    guided: P21-G01
+    independent: [P21-E01]
+    challenge: P21-C01
+    incidents: [P21-I01, P21-I02]
+    assertions: [P21-A06, P21-A07, P21-A08]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-P21-NETWORK']
+      negative: ['tests/integration/lot06.bats#T-P21-NETWORK']
+    manual: [P21-M01, P21-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Vérifier les vrais formats NetworkManager, DNS, IPv6 et la reprise depuis le pair.
+    evidence: []

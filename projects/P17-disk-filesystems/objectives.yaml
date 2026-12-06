@@ -20,8 +20,8 @@ objectives:
     incidents: [P17-I01, P17-I02]
     assertions: [P17-A01, P17-A02]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P17-M01, P17-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P17-I01, P17-I02]
     assertions: [P17-A01, P17-A03, P17-A04]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P17-M01, P17-M02]
     solution: solutions/solution.md
     persistent: true

@@ -33,13 +33,19 @@ Copier [le gabarit d’inventaire](../infrastructure/inventories/storage.example
 
 Depuis la racine du dépôt **dans l’invité**, demander le contrôle en lecture seule :
 
+Pour les appels en root, utiliser la [copie revue et protégée](trusted-lab-code.md). Les exemples suivants se lancent depuis sa racine dans l’invité qualifié.
+
 ~~~bash
-sudo python3 infrastructure/scripts/lib/storage_probe.py "$inventory" "$lab_id" "$dmi"
+sudo /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 -E -s \
+    /usr/local/libexec/ex200/course/infrastructure/scripts/lib/storage_probe.py "$inventory" "$lab_id" "$dmi"
 # Demander un état sans montage, swap ni dépendance sur un objet à retirer.
-sudo python3 infrastructure/scripts/lib/storage_probe.py "$inventory" "$lab_id" "$dmi" --idle ex200-jetable
+sudo /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin /usr/bin/python3 -E -s \
+    /usr/local/libexec/ex200/course/infrastructure/scripts/lib/storage_probe.py "$inventory" "$lab_id" "$dmi" --idle ex200-jetable
 ~~~
 
 Le bilan confirme l’état mesuré et imprime un JSON privé. Il ne lance aucune modification. Le contrôle --idle refuse une branche qui possède des dépendances ou un PV encore rattaché. À l’inverse, certaines extensions XFS exigent que le FS approuvé soit monté. Vérifier l’état spécifique de l’opération. Le script ne généralise pas le prévol de disque vierge à un PV, VG ou LV déjà en service.
+
+Avant le premier essai, relever les versions de util-linux, lvm2 et udev, et conserver les sorties JSON réelles de lsblk, findmnt, wipefs en lecture seule, pvs, vgs et lvs. Comparer les UUID, LABEL et PARTUUID à l’ensemble des périphériques visibles. Vérifier `sudo lvmdevices --check` et consigner la portée de system.devices. Un PV portant une signature peut être exclu de la découverte par ce fichier. Examiner le seul lien de lab avant de corriger cette divergence, et conserver les rapports avant/après. Ne pas élargir les filtres aux périphériques étrangers.
 
 ## Porte de confirmation
 

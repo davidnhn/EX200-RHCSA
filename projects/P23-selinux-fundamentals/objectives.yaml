@@ -1,0 +1,60 @@
+schema: 2
+project: P23
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P23-G01: 03-guided-lab.md
+  P23-E01: 04-independent-lab.md
+  P23-C01: 08-challenge.md
+incidents:
+  P23-I01: 05-troubleshooting.md
+  P23-I02: 05-troubleshooting.md
+observations:
+  P23-M01: tests/README.md
+  P23-M02: tests/README.md
+objectives:
+  D10.04:
+    guided: P23-G01
+    independent: [P23-E01]
+    challenge: P23-C01
+    incidents: [P23-I01, P23-I02]
+    assertions: [P23-A01, P23-A02]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+    manual: [P23-M01, P23-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer les modes, l’AVC, le vrai service et la conservation des contextes sur RHEL 10.
+    evidence: []
+  D10.05:
+    guided: P23-G01
+    independent: [P23-E01]
+    challenge: P23-C01
+    incidents: [P23-I01, P23-I02]
+    assertions: [P23-A03, P23-A04, P23-A08]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+    manual: [P23-M01, P23-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer les modes, l’AVC, le vrai service et la conservation des contextes sur RHEL 10.
+    evidence: []
+  D10.06:
+    guided: P23-G01
+    independent: [P23-E01]
+    challenge: P23-C01
+    incidents: [P23-I01, P23-I02]
+    assertions: [P23-A05, P23-A06, P23-A07, P23-A08]
+    tests:
+      positive: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+      negative: ['tests/integration/lot06.bats#T-SELINUX-OBS']
+    manual: [P23-M01, P23-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Observer les modes, l’AVC, le vrai service et la conservation des contextes sur RHEL 10.
+    evidence: []

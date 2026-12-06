@@ -20,8 +20,8 @@ P17,disk-filesystems,Disk Partitioning and Filesystems,5,P01,"Gérer partitions 
 P18,lvm,Logical Volume Management,5,P17,"Construire et agrandir la topologie PV, VG et LV.",partial
 P19,mounts-swap,Persistent Mounts and Swap,5,P14 P18,Garantir montages et swap après redémarrage.,partial
 P20,nfs-autofs,Enterprise NFS and Autofs,5,P12 P19,Consommer des exports NFS et monter à la demande.,partial
-P21,network-configuration,Enterprise Network Configuration,6,P03 P12,"Établir profils double pile, DNS et services persistants.",planned
-P22,ssh-firewall,SSH and Firewall Administration,6,P04 P21,Administrer authentification par clé et filtrage ciblé.,planned
-P23,selinux-fundamentals,SELinux Fundamentals,6,P05 P12,"Observer les modes, contextes et refus SELinux.",planned
-P24,selinux-web-server,Secure Web Server with SELinux,6,P22 P23,Déployer un service HTTP confiné sur un port dédié.,planned
-P25,incident-response,Enterprise Linux Incident Response,6,P07 P08 P10 P11 P15 P16 P20 P24,Diagnostiquer des incidents d’exploitation sur les dix domaines.,planned
+P21,network-configuration,Enterprise Network Configuration,6,P03 P12,"Établir profils double pile, DNS et services persistants.",partial
+P22,ssh-firewall,SSH and Firewall Administration,6,P04 P21,Administrer authentification par clé et filtrage ciblé.,partial
+P23,selinux-fundamentals,SELinux Fundamentals,6,P05 P12,"Observer les modes, contextes et refus SELinux.",partial
+P24,selinux-web-server,Secure Web Server with SELinux,6,P22 P23,Déployer un service HTTP confiné sur un port dédié.,partial
+P25,incident-response,Enterprise Linux Incident Response,6,P07 P08 P10 P11 P15 P16 P20 P24,Diagnostiquer des incidents d’exploitation sur les dix domaines.,partial

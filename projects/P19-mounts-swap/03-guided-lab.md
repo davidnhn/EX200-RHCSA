@@ -4,6 +4,8 @@
 
 Prendre un snapshot qualifié distinct. Au départ A possède une GPT et une partition ext4 de 512 Mio avec un témoin sous /mnt/ex200-p19-base. B est vierge. Contrôler le rôle des VDI et l’espace libre. Calculer le SHA-256 du témoin et garder la preuve en dehors du volume. Sauvegarder fstab dans un fichier privé distinct en root:root et 0600.
 
+Dans l’inventaire final, renseigner `stage.before.fstab_baseline` avec le chemin absolu de la référence initiale root:root 0600. La recette compare les entrées dans le même ordre en écartant uniquement les quatre nouvelles entrées approuvées du jeu. La référence doit donc précéder leur ajout.
+
 1. Préflight et confirmation avant chaque écriture. Ajouter A2 XFS de 512 Mio sans modifier A1. Créer sur B une GPT, B1 de 4096 Mio de type Linux LVM et B2 de 256 Mio de type Linux swap. Pour chaque partition, relire la table et le PARTUUID avant d’écrire une signature.
 2. Sur B1, créer le PV, le groupe ex200-p19-guided et un LV de 1024 Mio, puis formater ce LV en ext4. Sur seule B2 vérifiée inactive, créer la signature swap. Contrôler les sources et les UUID. Monter A2 et le LV, puis mesurer leurs capacités. Nommer A2 E19GEXTRA.
 3. Ajouter uniquement les quatre lignes du jeu au fstab existant, en substituant les UUID observés. Conserver les lignes antérieures. L’exemple décrit la forme à reporter après vérification.

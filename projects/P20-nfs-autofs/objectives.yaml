@@ -20,8 +20,8 @@ objectives:
     incidents: [P20-I01, P20-I02]
     assertions: [P20-A01, P20-A02, P20-A03, P20-A04, P20-A10, P20-A11, P20-A12]
     tests:
-      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
-      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS', 'tests/integration/lot06.bats#T-NFS-SESSION']
+      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS', 'tests/integration/lot06.bats#T-NFS-SESSION']
     manual: [P20-M01, P20-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P20-I01, P20-I02]
     assertions: [P20-A01, P20-A05, P20-A06, P20-A07, P20-A08, P20-A09]
     tests:
-      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
-      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS', 'tests/integration/lot06.bats#T-NFS-SESSION']
+      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS', 'tests/integration/lot06.bats#T-NFS-SESSION']
     manual: [P20-M01, P20-M02]
     solution: solutions/solution.md
     persistent: true

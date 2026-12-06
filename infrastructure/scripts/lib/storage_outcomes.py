@@ -127,6 +127,34 @@ def fstab_mount_matches(row, source, kind):
             and not opts & {"noauto", "ro", "x-systemd.automount"})
 
 
+def preserved_fstab(baseline, current, targets, swap_source):
+    def entries(document, ignore_lab):
+        result = []
+        for line in document.splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            fields = line.split()
+            require(len(fields) >= 4, "Entrée fstab illisible")
+            belongs = fields[1] in targets or (fields[0] == swap_source and fields[2] == "swap")
+            if ignore_lab and belongs:
+                continue
+            result.append(fields)
+        return result
+    return entries(baseline, False) == entries(current, True)
+
+
+def load_fstab_baseline(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == info.st_gid == 0
+                and stat.S_IMODE(info.st_mode) == 0o600 and info.st_size <= 65536,
+                "Référence fstab initiale privée et bornée requise")
+        data = stream.read(65537)
+        require(len(data) <= 65536, "Référence fstab trop volumineuse")
+    return data.decode("utf-8")
+
+
 def p19(state, sizes, test, before, scenario):
     base, extra, lv, swap = (state[ref] for ref in ("ex200-base", "ex200-extra", "ex200-volume", "ex200-swap"))
     pv = state["ex200-pv"]
@@ -174,6 +202,9 @@ def p19(state, sizes, test, before, scenario):
         key = f"UUID={one_fs(swap, 'swap')}"
         require(table[key]["fstype"] == "swap" and "noauto" not in table[key]["options"].split(","),
                 "Swap fstab incompatible")
+        require(preserved_fstab(load_fstab_baseline(before["fstab_baseline"]),
+                                Path("/etc/fstab").read_text(encoding="utf-8"), set(targets), key),
+                "Entrée fstab préexistante modifiée, manquante ou déplacée")
 
 
 def main():

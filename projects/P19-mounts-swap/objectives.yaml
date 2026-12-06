@@ -20,8 +20,8 @@ objectives:
     incidents: [P19-I01, P19-I02]
     assertions: [P19-A01, P19-A03, P19-A05]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P19-M01, P19-M02]
     solution: solutions/solution.md
     persistent: true
@@ -35,8 +35,8 @@ objectives:
     incidents: [P19-I01, P19-I02]
     assertions: [P19-A01, P19-A02, P19-A03, P19-A04, P19-A06]
     tests:
-      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
-      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS', 'tests/integration/lot06.bats#T-STORAGE-UNIQUENESS']
     manual: [P19-M01, P19-M02]
     solution: solutions/solution.md
     persistent: true

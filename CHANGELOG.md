@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-06 — Lot 6
+
+- Ateliers P21 à P25 sur la double pile, la résolution, SSH, firewalld, SELinux, Apache et les incidents transversaux.
+- Prévols de stockage renforcés sur les identifiants, préservation de fstab et exécution root depuis une copie revue. Recettes NFS/autofs corrélées à la source, à la séance et au boot.
+- Contrôle de présence d’exercices pour les 62 objectifs, avec qualification réelle toujours suivie séparément. [Rapport du lot 6](reports/lot-06.md)
+
 ## 2026-12-06 — Lot 5
 
 - P17 à P20 couvrent GPT et les trois formats locaux, les extensions LVM, les montages persistants et swap, NFSv4 et autofs.

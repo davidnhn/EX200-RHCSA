@@ -22,3 +22,7 @@ df -hT /mnt/ex200-p18-xfs /mnt/ex200-p18-ext4
 ```
 
 5. Relire les données et le SHA-256 après chaque mutation et après le redémarrage de cette VM. Vérifier identité et activation après le boot. Dans P18, remonter ces volumes manuellement pour refaire la mesure. P19 couvre l’automatisation du montage. Garder les relevés des phases de création, de retrait et de réextension dans le rapport local.
+
+### Atelier séparé · retirer un PV vide
+
+Sur un snapshot dédié et qualifié, créer le VG temporaire ex200-p18-retrait avec les deux PV dédiés et aucun LV. Comparer pvs et vgs, puis confirmer que le PV B n’a aucun extent alloué (pvs -o pv_name,pv_uuid,pv_pe_count,pv_pe_alloc_count) et qu’il n’a ni montage ni dépendance. Prévoler l’état PV rattaché complet et le groupe choisi. Avec confirmation de cette cible, appliquer vgreduce ex200-p18-retrait "$pv_b". Observer le même UUID PV maintenant hors VG et le VG réduit à A. Lorsque le groupe d’exercice est effectivement vide, constater cette absence de LV, confirmer son identité puis, si l’exercice le prévoit, le retirer par vgremove ex200-p18-retrait. Comparer les rapports et restaurer le snapshot. Ne jamais utiliser --removemissing ou un retrait global pour cet essai.

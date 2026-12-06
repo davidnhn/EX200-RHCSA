@@ -1,0 +1,7 @@
+# Expose uniquement le répertoire de service affecté au challenge.
+Alias /ex200-p23-challenge/ /srv/ex200-p23-challenge/
+<Directory "/srv/ex200-p23-challenge">
+    Options -Indexes -ExecCGI
+    AllowOverride None
+    Require all granted
+</Directory>

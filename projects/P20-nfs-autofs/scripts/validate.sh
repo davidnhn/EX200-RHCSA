@@ -2,19 +2,36 @@
 set -euo pipefail
 
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-lib=$project/../../infrastructure/scripts/lib
+course=$(cd -- "$project/../.." && pwd -P)
+lib=$course/infrastructure/scripts/lib
+if ((EUID == 0)); then
+    [[ $course == /usr/local/libexec/ex200/course ]] || exit 3
+    # shellcheck source=/dev/null
+    source "$lib/trusted-root.sh"
+    lab_require_trusted_code "$course" || exit 3
+fi
 # shellcheck source=/dev/null
 source "$lib/operations.sh"
 export LC_ALL=C
 
-[[ $# == 4 || ($# == 5 && $5 == --io && $4 == manual) ]] || {
-    lab_usage "$0 LAB_ID UUID_DMI SCENARIO manual|persistent|autofs|expiry [--io]"
+[[ ($# == 4 && ($4 == manual || $4 == persistent)) ||
+    ($# == 5 && (($4 == manual && $5 == --io) || $4 == autofs)) ||
+    ($# == 6 && $4 == expiry) ]] || {
+    lab_usage "$0 LAB_ID UUID_DMI SCENARIO manual|persistent|autofs|expiry [--io|MARQUEUR [PREUVE_DEBUT]]"
     exit 2
 }
 lab_require_target "$1" server01 "$2" || exit "$?"
 lab_ops_scenario "$3" || exit "$?"
 scenario=$3
 phase=$4
+boot=$(</proc/sys/kernel/random/boot_id)
+now=$(date +%s)
+if [[ $phase == autofs || $phase == expiry ]]; then
+    lab_ops_token "$5" || exit 2
+    if [[ $phase == expiry ]]; then
+        python3 "$project/scripts/session.py" proof "$6" "$1" "${2,,}" "$boot" "$scenario" "$5" "$now" || exit 3
+    fi
+fi
 prefix="10.200.10.10:/srv/ex200-nfs/$scenario"
 static=/mnt/ex200-p20-static
 key="/mnt/ex200-p20-auto/$scenario"
@@ -41,14 +58,19 @@ check_read() {
 read_static() {
     check_mount mounted "$static" "$prefix/shared" && check_read "$static" shared
 }
-probe_allowed() {
+probe_source() {
     check_mount mounted "$static" "$prefix/shared" &&
-        timeout -k 2s 8s runuser -u ex200-nfs-writer -- python3 "$project/scripts/io-probe.py" "$static/probe"
+        findmnt --raw --noheadings --mountpoint "$static" --output MAJ:MIN
+}
+probe_allowed() {
+    local devno
+    devno=$(probe_source) || return 1
+    timeout -k 2s 8s runuser -u ex200-nfs-writer -- python3 "$project/scripts/io-probe.py" "$devno"
 }
 probe_denied() {
-    local status=0
-    check_mount mounted "$static" "$prefix/shared" || return 1
-    timeout -k 2s 8s runuser -u "$1" -- python3 "$project/scripts/io-probe.py" "$static/probe" || status=$?
+    local status=0 devno
+    devno=$(probe_source) || return 1
+    timeout -k 2s 8s runuser -u "$1" -- python3 "$project/scripts/io-probe.py" "$devno" || status=$?
     [[ $status == 13 ]]
 }
 idle_mounts() {
@@ -62,7 +84,8 @@ approved_maps() {
     [[ $(</etc/auto.ex200-p20-indirect) == "$scenario -fstype=nfs,$options $prefix/shared" &&
     $(</etc/auto.ex200-p20-direct) == "$direct -fstype=nfs,$options $prefix/direct" ]] &&
         grep -Fxq -- '/mnt/ex200-p20-auto /etc/auto.ex200-p20-indirect --timeout=45' /etc/auto.master.d/ex200-p20.autofs &&
-        grep -Fxq -- '/- /etc/auto.ex200-p20-direct --timeout=45' /etc/auto.master.d/ex200-p20.autofs
+        grep -Fxq -- '/- /etc/auto.ex200-p20-direct --timeout=45' /etc/auto.master.d/ex200-p20.autofs &&
+        { timeout 8s automount -m | python3 "$project/scripts/session.py" maps; }
 }
 retrigger() {
     check_read "$key" shared && check_read "$direct" direct &&
@@ -89,9 +112,7 @@ case $phase in
     autofs | expiry)
         lab_expect P20-A05 'Autofs actif' systemctl is-active --quiet autofs.service
         lab_expect P20-A06 'Autofs activé au démarrage' test "$(systemctl is-enabled autofs.service)" = enabled
-        if [[ $phase == expiry ]]; then
-            lab_expect P20-A07 'Montages NFS expirés lors du relevé sans parcours' idle_mounts
-        fi
+        lab_expect P20-A07 'Montages NFS absents lors du relevé sans parcours' idle_mounts
         lab_expect P20-A09 'Cartes de lab et sources approuvées avant tout accès' approved_maps
         if approved_maps; then
             lab_expect P20-A08 'Accès avec déclenchement direct et indirect et lecture du témoin' retrigger
@@ -101,4 +122,7 @@ case $phase in
         ;;
     *) exit 2 ;;
 esac
-lab_report_end
+lab_report_end || exit "$?"
+if [[ $phase == autofs || $phase == expiry ]]; then
+    printf 'P20_%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$phase" "$1" "${2,,}" "$boot" "$scenario" "$5" "$now"
+fi

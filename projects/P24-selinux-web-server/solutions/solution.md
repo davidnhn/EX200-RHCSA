@@ -1,0 +1,5 @@
+# Correction P24
+
+Adapter le port (18182 ou 18183) et les trois chemins aux données du jeu. Confirmer d’abord les adresses et ports occupés. Ajouter seulement la nouvelle association HTTP depuis la console et l’ouverture de zone interne. Charger les configurations Apache après syntaxe valide. Étiqueter l’arbre et le fichier de refus selon les règles attendues. Relever matchpathcon avant et après restauration.
+
+P24-I01. Si le journal annonce une erreur de liaison et l’AVC un refus name_bind, vérifier le port puis corriger son association locale vers http_port_t. Si la cause est l’adresse absente, revenir au profil réseau qualifié. P24-I02. Vérifier le backend sans passer par le relais et distinguer un problème de HTTP, de réseau et de politique. Si seul httpd_t est refusé à name_connect, ajuster le booléen de relais prévu, constater l’accès puis rendre cette valeur persistante. Laisser httpd_can_network_connect off. Avec la règle spécifique default_t, holdback répond toujours 403. Exécuter les contrôles du pair et de la VM avant et après reboot.

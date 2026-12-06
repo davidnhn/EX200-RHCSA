@@ -27,3 +27,5 @@ Commencer par `EX200-server01`, puis `EX200-server02`. Le poste Windows exécute
 Consigner dans le rapport local les versions, les preuves d’identité et les résultats des deux invités. Les journaux bruts, UUID réels et informations de souscription restent dans l’espace local. Répéter cette recette pour les autres rôles après validation du premier pair. [Architecture](architecture.md)
 
 Avant P17 à P19, compléter la [qualification des deux médias d’exercice](storage-qualification.md). Le prévol de stockage, la restauration et la confirmation de la cible précèdent toute écriture sur un périphérique bloc.
+
+Pour P21 à P25, qualifier ensuite les trois rôles de formation sur rhcsa-lab. Vérifier l’interface unique sans passerelle, les noms et le DNS double pile, les comptes et les services depuis de véritables pairs. Préparer une [copie revue des scripts privilégiés](trusted-lab-code.md) sur chaque invité avant les essais.

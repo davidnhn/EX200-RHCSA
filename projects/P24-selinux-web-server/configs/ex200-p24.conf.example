@@ -1,0 +1,12 @@
+# Profil guided ; adapter au jeu et à ses seuls chemins dédiés.
+Listen 10.200.10.11:18181
+Listen [fd52:4853:4100:10::11]:18181
+Alias /ex200-p24-guided/ /srv/ex200-p24-guided/
+<Directory "/srv/ex200-p24-guided">
+    Options -Indexes -ExecCGI
+    AllowOverride None
+    Require all granted
+</Directory>
+ProxyRequests Off
+ProxyPass "/ex200-relay-guided/" "http://10.200.10.10/ex200-p24-backend/guided/"
+ProxyPassReverse "/ex200-relay-guided/" "http://10.200.10.10/ex200-p24-backend/guided/"

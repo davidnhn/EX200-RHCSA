@@ -9,15 +9,25 @@ import stat
 import subprocess
 import sys
 
+COMMAND_ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"}
+
+# Le lanceur direct du prévol suit la même chaîne que les validateurs Bash.
+if __name__ == "__main__" and getattr(os, "geteuid", lambda: -1)() == 0:
+    directory = Path(__file__).resolve().parent
+    course = Path("/usr/local/libexec/ex200/course")
+    if directory != course / "infrastructure/scripts/lib" or subprocess.run(
+        ["/usr/bin/bash", "-c", 'source "$1"; lab_require_trusted_code "$2"', "bash",
+         str(directory / "trusted-root.sh"), str(course)], check=False, timeout=15, env=COMMAND_ENV
+    ).returncode != 0:
+        sys.exit(3)
+
 from storage_model import BY_ID, closure, hardware, require, validate
 
 SYS = Path("/sys/class/block")
 
 
 def command(*args):
-    return subprocess.check_output(args, timeout=15, text=True, env={
-        "PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C",
-    })
+    return subprocess.check_output(args, timeout=15, text=True, env=COMMAND_ENV)
 
 
 def decimal(value):
@@ -37,7 +47,7 @@ def kernel_dev(sysnode):
 
 
 def kernel_graph():
-    fields = "KNAME,PATH,TYPE,SIZE,MAJ:MIN,PARTUUID,PARTTYPE,PTTYPE,START"
+    fields = "KNAME,PATH,TYPE,SIZE,MAJ:MIN,UUID,LABEL,PARTUUID,PARTTYPE,PTTYPE,START"
     output = json.loads(command("lsblk", "--list", "--json", "--bytes", "--output", fields))
     nodes = {}
     for entry in output["blockdevices"]:
@@ -53,6 +63,7 @@ def kernel_graph():
             parents.append(kernel_dev(sysnode.resolve(strict=True).parent))
         nodes[devno] = {
             "path": entry["path"], "type": entry["type"], "bytes": decimal(entry["size"]),
+            "uuid": entry.get("uuid") or "", "label": entry.get("label") or "",
             "partuuid": entry.get("partuuid") or "", "parttype": entry.get("parttype") or "",
             "table": entry.get("pttype") or "", "number": int(number_file.read_text()) if number_file.is_file() else None,
             "logical_sector": int((sysnode / "queue/logical_block_size").read_text()) if entry["type"] == "disk" else None,
@@ -204,7 +215,7 @@ def main():
         lib = Path(__file__).resolve().parent
         subprocess.run(["bash", "-c", 'source "$1"; source "$2"; lab_require_target "$3" server01 "$4"',
                         "bash", str(lib / "common.sh"), str(lib / "environment.sh"), args.lab, args.dmi],
-                       check=True, timeout=10)
+                       check=True, timeout=10, env=COMMAND_ENV)
         state = inspect(load_private(args.inventory), args.lab, args.dmi, args.idle)
         print(json.dumps(state))
     except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as error:

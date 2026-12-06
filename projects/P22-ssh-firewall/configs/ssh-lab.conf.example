@@ -1,0 +1,6 @@
+# VM EX200 dédiée. Revoir la précédence avec sshd -T -C.
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+StrictModes yes
