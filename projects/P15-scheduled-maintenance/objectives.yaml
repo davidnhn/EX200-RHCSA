@@ -18,7 +18,7 @@ objectives:
     independent: [P15-E01]
     challenge: P15-C01
     incidents: [P15-I01, P15-I02]
-    assertions: [P15-A01, P15-A02, P15-A03, P15-A04, P15-A05, P15-A06, P15-A07]
+    assertions: [P15-A01, P15-A02, P15-A03, P15-A04, P15-A05, P15-A06, P15-A07, P15-A08]
     tests:
       positive: ['tests/integration/lot04.bats#T-P15-WINDOW']
       negative: ['tests/integration/lot04.bats#T-P15-WINDOW']

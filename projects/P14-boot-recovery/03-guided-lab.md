@@ -32,3 +32,7 @@ cat /proc/cmdline
 ```
 
 L’argument persistant apparaît avant le redémarrage dans l’entrée choisie. Après reboot normal, vérifier son application et la cible par défaut. Rétablir l’argument d’origine sur la même entrée ou restaurer le snapshot.
+
+## P14-G06
+
+Répéter la récupération du compte administrateur fictif sur un nouveau snapshot du clone et sans média attaché. Suivre la [recette GRUB](09-recovery-with-grub.md) pour contrôler l’environnement dracut, la vraie racine, le réétiquetage et la connexion de reprise. Comparer les résultats à la séance P14-G03 et restaurer le clone.

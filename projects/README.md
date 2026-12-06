@@ -23,10 +23,10 @@ Chaque dossier est associé à un lot dans la [feuille de route](../ROADMAP.md).
 | [P14 — Boot and System Recovery](P14-boot-recovery/README.md) | 4 | P12 P13 | D04.01, D04.02, D04.03, D07.03, D07.06 | Travailler cibles, GRUB et récupération à la console. | Partiel |
 | [P15 — Scheduled Maintenance](P15-scheduled-maintenance/README.md) | 4 | P09 P12 | D07.01 | Administrer at, cron et calendriers systemd. | Partiel |
 | [P16 — Internal Time Synchronization](P16-time-synchronization/README.md) | 4 | P12 | D07.04 | Synchroniser un client auprès d’une horloge isolée. | Partiel |
-| P17 — Disk Partitioning and Filesystems | 5 | P01 | D05.01, D06.01 | Gérer partitions GPT, ext4, VFAT et XFS. | Prévu |
-| P18 — Logical Volume Management | 5 | P17 | D05.02, D05.03, D05.04, D06.04 | Construire et agrandir la topologie PV, VG et LV. | Prévu |
-| P19 — Persistent Mounts and Swap | 5 | P14 P18 | D05.05, D05.06 | Garantir montages et swap après redémarrage. | Prévu |
-| P20 — Enterprise NFS and Autofs | 5 | P12 P19 | D06.02, D06.03 | Consommer des exports NFS et monter à la demande. | Prévu |
+| [P17 — Disk Partitioning and Filesystems](P17-disk-filesystems/README.md) | 5 | P01 | D05.01, D06.01 | Gérer partitions GPT, ext4, VFAT et XFS. | Partiel |
+| [P18 — Logical Volume Management](P18-lvm/README.md) | 5 | P17 | D05.02, D05.03, D05.04, D06.04 | Construire et agrandir la topologie PV, VG et LV. | Partiel |
+| [P19 — Persistent Mounts and Swap](P19-mounts-swap/README.md) | 5 | P14 P18 | D05.05, D05.06 | Garantir montages et swap après redémarrage. | Partiel |
+| [P20 — Enterprise NFS and Autofs](P20-nfs-autofs/README.md) | 5 | P12 P19 | D06.02, D06.03 | Consommer des exports NFS et monter à la demande. | Partiel |
 | P21 — Enterprise Network Configuration | 6 | P03 P12 | D08.01, D08.02, D08.03 | Établir profils double pile, DNS et services persistants. | Prévu |
 | P22 — SSH and Firewall Administration | 6 | P04 P21 | D08.04, D10.01, D10.03 | Administrer authentification par clé et filtrage ciblé. | Prévu |
 | P23 — SELinux Fundamentals | 6 | P05 P12 | D10.04, D10.05, D10.06 | Observer les modes, contextes et refus SELinux. | Prévu |

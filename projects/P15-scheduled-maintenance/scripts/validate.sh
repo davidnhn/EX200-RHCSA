@@ -28,6 +28,19 @@ observe_mark() {
 scenario=$3
 token=$4
 lower=$5
+timer_properties() {
+    local service unit next
+    service=$(systemctl show -p Unit --value "$timer") || return 1
+    [[ $service == "ex200-p15-$scenario.service" ]] || return 1
+    if [[ $scenario == autonomous ]]; then
+        unit=$(systemctl show -p TimersMonotonic --value "$timer") || return 1
+        [[ $unit == *OnBootUSec* && $unit == *OnUnitActiveUSec* ]]
+    else
+        unit=$(systemctl show -p Persistent --value "$timer") || return 1
+        next=$(systemctl show -p NextElapseUSecRealtime --value "$timer") || return 1
+        [[ $unit == yes && -n $next && $next != n/a ]]
+    fi
+}
 lab_report_start
 if [[ $# == 5 ]]; then
     lab_expect P15-A01 'Service atd actif' systemctl is-active --quiet atd.service
@@ -38,4 +51,5 @@ lab_expect P15-A04 'Deux occurrences cron dans ce boot et cette fenêtre' observ
 lab_expect P15-A05 'Timer actif' systemctl is-active --quiet "$timer"
 lab_expect P15-A06 'Timer installé pour le boot' test "$(systemctl is-enabled "$timer")" = enabled
 lab_expect P15-A07 'Deux occurrences du service timer' observe_mark timer
+lab_expect P15-A08 'Service lié et propriétés effectives du timer' timer_properties
 lab_report_end

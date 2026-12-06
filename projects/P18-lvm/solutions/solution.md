@@ -1,0 +1,7 @@
+# Correction P18
+
+Utiliser le VG réservé au jeu. Confirmer l’existence et l’identité du PV A, la création du VG, l’absence d’affectation de B au départ et l’appartenance des deux PV après vgextend. Présenter pvs, vgs et lvs avec les UUID. Le prévol de retrait doit confirmer que le LV jetable est le seul objet désigné et hors usage. Le scénario peut aussi exercer le retrait d’un PV vide dans une phase distincte, avant son rattachement au VG.
+
+Dans autonomous, faire passer XFS de 768 à 1536 Mio puis ext4 de 768 à 2048 Mio. Dans challenge, 1024 Mio ajoutés à XFS correspondent à 256 extents de 4 Mio. Pour ext4 une addition de 1536 Mio donne 2560 Mio. Relever df, stat -f et SHA-256 avant et après. À partir du snapshot approuvé, la procédure lvextend -r peut remplacer les deux commandes pour une croissance autorisée ext4, après lecture de l’aide de la version et mesure séparée des résultats.
+
+P18-I01. Mettre à jour la découverte selon la procédure RHEL 10 seulement pour le média reconnu. Un PV déjà pris par un VG doit être traité comme une donnée existante. Restaurer l’état de séance propre ou rattacher le PV réellement libre. P18-I02. Si le LV a déjà grandi, appliquer la croissance appropriée au FS reconnu, après revérification de la cible. Ne pas rejouer une augmentation relative du LV. Comparer les quatre tailles et relire le témoin. Après le reboot, garder une preuve du boot avant de remonter et démontrer la même intégrité.

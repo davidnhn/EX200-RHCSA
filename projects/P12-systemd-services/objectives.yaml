@@ -18,10 +18,10 @@ objectives:
     independent: [P12-E01]
     challenge: P12-C01
     incidents: [P12-I01, P12-I02]
-    assertions: [P12-A01, P12-A03, P12-A05, P12-A06, P12-A07, P12-A08]
+    assertions: [P12-A01, P12-A03, P12-A05, P12-A06, P12-A07, P12-A08, P12-A09]
     tests:
-      positive: ['tests/integration/lot04.bats#T-P12-HTTP']
-      negative: ['tests/integration/lot04.bats#T-P12-HTTP']
+      positive: ['tests/integration/lot04.bats#T-P12-HTTP', 'tests/integration/lot05.bats#T-P12-TCP']
+      negative: ['tests/integration/lot04.bats#T-P12-HTTP', 'tests/integration/lot05.bats#T-P12-TCP']
     manual: [P12-M01, P12-M02]
     solution: solutions/solution.md
     persistent: true
@@ -33,10 +33,10 @@ objectives:
     independent: [P12-E01]
     challenge: P12-C01
     incidents: [P12-I01, P12-I02]
-    assertions: [P12-A02, P12-A03, P12-A04, P12-A06, P12-A07, P12-A08]
+    assertions: [P12-A02, P12-A03, P12-A04, P12-A06, P12-A07, P12-A08, P12-A09, P12-A10, P12-A11]
     tests:
-      positive: ['tests/integration/lot04.bats#T-P12-HTTP']
-      negative: ['tests/integration/lot04.bats#T-P12-HTTP']
+      positive: ['tests/integration/lot04.bats#T-P12-HTTP', 'tests/integration/lot05.bats#T-P12-TCP']
+      negative: ['tests/integration/lot04.bats#T-P12-HTTP', 'tests/integration/lot05.bats#T-P12-TCP']
     manual: [P12-M01, P12-M02]
     solution: solutions/solution.md
     persistent: true

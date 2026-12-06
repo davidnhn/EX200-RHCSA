@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 2026-12-06 — Lot 5
+
+- P17 à P20 couvrent GPT et les trois formats locaux, les extensions LVM, les montages persistants et swap, NFSv4 et autofs.
+- Prévol des deux médias en lecture seule, gabarit d’inventaire privé par état et tests de refus pour les identités, dépendances et usages étrangers.
+- Corrections P11, P12, P14, P15 et P16, avec preuves de reprise et de persistance à réaliser dans les VM. [Rapport du lot 5](reports/lot-05.md)
+
 ## 2026-12-06 — Lot 4
 
 - P11 à P16 couvrent processus et TuneD, services systemd, journaux durables, démarrage et récupération, at/cron/timers et Chrony.

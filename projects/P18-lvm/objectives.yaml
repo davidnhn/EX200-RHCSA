@@ -1,0 +1,75 @@
+schema: 2
+project: P18
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P18-G01: 03-guided-lab.md
+  P18-E01: 04-independent-lab.md
+  P18-C01: 08-challenge.md
+incidents:
+  P18-I01: 05-troubleshooting.md
+  P18-I02: 05-troubleshooting.md
+observations:
+  P18-M01: tests/README.md
+  P18-M02: tests/README.md
+objectives:
+  D05.02:
+    guided: P18-G01
+    independent: [P18-E01]
+    challenge: P18-C01
+    incidents: [P18-I01, P18-I02]
+    assertions: [P18-A01, P18-A02]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P18-M01, P18-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Rapports LVM, croissance XFS/ext4 et conservation après reboot à observer.
+    evidence: []
+  D05.03:
+    guided: P18-G01
+    independent: [P18-E01]
+    challenge: P18-C01
+    incidents: [P18-I01, P18-I02]
+    assertions: [P18-A01, P18-A02]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P18-M01, P18-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Rapports LVM, croissance XFS/ext4 et conservation après reboot à observer.
+    evidence: []
+  D05.04:
+    guided: P18-G01
+    independent: [P18-E01]
+    challenge: P18-C01
+    incidents: [P18-I01, P18-I02]
+    assertions: [P18-A01, P18-A02, P18-A03]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P18-M01, P18-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Rapports LVM, croissance XFS/ext4 et conservation après reboot à observer.
+    evidence: []
+  D06.04:
+    guided: P18-G01
+    independent: [P18-E01]
+    challenge: P18-C01
+    incidents: [P18-I01, P18-I02]
+    assertions: [P18-A01, P18-A03, P18-A04, P18-A05]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-LVM', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P18-M01, P18-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Rapports LVM, croissance XFS/ext4 et conservation après reboot à observer.
+    evidence: []

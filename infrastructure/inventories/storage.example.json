@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "lab_id": null,
+  "role": "server01",
+  "dmi_uuid": null,
+  "snapshot": {
+    "name": null,
+    "media_uuids": [],
+    "restore_tested": false
+  },
+  "disks": {
+    "storage_a": {
+      "media_uuid": null,
+      "controller": "SATA",
+      "port": 1,
+      "serial": null,
+      "id_path": null,
+      "by_id": null,
+      "bytes": 8589934592,
+      "devno": null
+    },
+    "storage_b": {
+      "media_uuid": null,
+      "controller": "SATA",
+      "port": 2,
+      "serial": null,
+      "id_path": null,
+      "by_id": null,
+      "bytes": 8589934592,
+      "devno": null
+    }
+  },
+  "stage": {
+    "name": "Base vierge à qualifier",
+    "objects": [
+      {
+        "ref": "storage_a",
+        "kind": "disk",
+        "bytes": 8589934592,
+        "table": "",
+        "signatures": [],
+        "mount": null,
+        "swap": false
+      },
+      {
+        "ref": "storage_b",
+        "kind": "disk",
+        "bytes": 8589934592,
+        "table": "",
+        "signatures": [],
+        "mount": null,
+        "swap": false
+      }
+    ],
+    "pvs": [],
+    "vgs": [],
+    "before": {}
+  }
+}

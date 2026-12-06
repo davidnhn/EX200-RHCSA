@@ -1,0 +1,45 @@
+schema: 2
+project: P17
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P17-G01: 03-guided-lab.md
+  P17-E01: 04-independent-lab.md
+  P17-C01: 08-challenge.md
+incidents:
+  P17-I01: 05-troubleshooting.md
+  P17-I02: 05-troubleshooting.md
+observations:
+  P17-M01: tests/README.md
+  P17-M02: tests/README.md
+objectives:
+  D05.01:
+    guided: P17-G01
+    independent: [P17-E01]
+    challenge: P17-C01
+    incidents: [P17-I01, P17-I02]
+    assertions: [P17-A01, P17-A02]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+    manual: [P17-M01, P17-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Topologie, outils, formats, montage et redémarrage à vérifier sur RHEL 10.
+    evidence: []
+  D06.01:
+    guided: P17-G01
+    independent: [P17-E01]
+    challenge: P17-C01
+    incidents: [P17-I01, P17-I02]
+    assertions: [P17-A01, P17-A03, P17-A04]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-IDENTITY', 'tests/integration/lot05.bats#T-STORAGE-MOUNTS']
+    manual: [P17-M01, P17-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Topologie, outils, formats, montage et redémarrage à vérifier sur RHEL 10.
+    evidence: []

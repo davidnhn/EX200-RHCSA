@@ -1,0 +1,45 @@
+schema: 2
+project: P20
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P20-G01: 03-guided-lab.md
+  P20-E01: 04-independent-lab.md
+  P20-C01: 08-challenge.md
+incidents:
+  P20-I01: 05-troubleshooting.md
+  P20-I02: 05-troubleshooting.md
+observations:
+  P20-M01: tests/README.md
+  P20-M02: tests/README.md
+objectives:
+  D06.02:
+    guided: P20-G01
+    independent: [P20-E01]
+    challenge: P20-C01
+    incidents: [P20-I01, P20-I02]
+    assertions: [P20-A01, P20-A02, P20-A03, P20-A04, P20-A10, P20-A11, P20-A12]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+    manual: [P20-M01, P20-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Transactions NFS, écritures bornées, refus, expiration et reboot restent à mesurer sur les VM.
+    evidence: []
+  D06.03:
+    guided: P20-G01
+    independent: [P20-E01]
+    challenge: P20-C01
+    incidents: [P20-I01, P20-I02]
+    assertions: [P20-A01, P20-A05, P20-A06, P20-A07, P20-A08, P20-A09]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+      negative: ['tests/integration/lot05.bats#T-P20-NFS', 'tests/integration/lot05.bats#T-STORAGE-GUARDS']
+    manual: [P20-M01, P20-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Transactions NFS, écritures bornées, refus, expiration et reboot restent à mesurer sur les VM.
+    evidence: []

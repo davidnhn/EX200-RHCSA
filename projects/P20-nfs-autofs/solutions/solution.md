@@ -1,0 +1,7 @@
+# Correction P20
+
+Adapter le préfixe et les témoins au scénario. Depuis infra01, contrôler exportfs -v et la zone limitée à l’interface interne. Les droits de probe découlent du groupe 45120, tandis que root client reste anonyme sur l’export. Côté client, vérifier la source NFSv4.2, le mode hard et le test d’I/O qui crée un fichier temporaire propre et le retire. Après umount, observer l’absence du point. Déclarer seulement l’entrée NFS du scénario et exécuter findmnt --verify, puis attendre le reboot pour établir la preuve de persistance.
+
+Installer l’entrée master et les deux fichiers. Adapter la clé indirecte et conserver le point direct absolu. Contrôler automount -m, activer autofs et appeler la recette autofs. Libérer tout usage avant la phase expiry. Le démontage d’un autofs inactif se constate sans lancer umount à la main. Après reboot, vérifier la phase persistent puis autofs.
+
+P20-I01. Le serveur compare les identités numériques. Lorsque le nom et l’UID divergent, corriger les identités et permissions uniquement dans le lab, puis relancer les trois essais depuis le client. Si la politique bloque l’accès, diagnostiquer l’AVC et rétablir les contextes conformes à l’export. P20-I02. Comparer la carte attendue et chargée, corriger la clé ou la source, puis vérifier un premier accès. Un shell en cours, un processus de surveillance ou une table consultée avec résolution des chemins peut empêcher l’expiration. Rejouer sans accès intermédiaire et documenter le délai.

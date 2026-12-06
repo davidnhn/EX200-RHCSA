@@ -6,9 +6,9 @@
 | 2 | Infrastructure, P00 à P05 | Quatre VM provisionnées, premier parcours livré, contrôles et recette du socle documentés. Les preuves RHEL 10 restent à produire après installation. | Artefacts livrés, qualification P00 en attente |
 | 2.1 | Audit et corrections P00 à P05 | Scénarios différenciés, contrôles de garde renforcés, preuves traçables et premier pair prêt à qualifier. | Livré pour revue, recette RHEL 10 en attente |
 | 3 | P06 à P10 | RPM, Flatpak hors ligne et scripts évalués sur des fixtures répétables. Atelier CDN distinct disponible quand la souscription le permet. | Conception revue, recette RHEL 10 en attente |
-| 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés avec reprises en VM. | Livré pour revue, recette RHEL 10 en attente |
-| 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | En attente de la revue indépendante du lot 4 |
-| 6 | P21 à P25 | Réseau double pile, SSH, firewalld et SELinux évalués depuis des pairs isolés. Incidents transversaux documentés. | Prévu |
+| 4 | P11 à P16 | Processus, journaux, services, GRUB, planification et synchronisation contrôlés avec reprises en VM. | Conception revue, recette RHEL 10 en attente |
+| 5 | P17 à P20 | Stockage identifié, données témoins préservées, NFS et autofs testés depuis le client. | Artefacts livrés pour revue, qualification des médias et recettes RHEL 10 en attente |
+| 6 | P21 à P25 | Réseau double pile, SSH, firewalld et SELinux évalués depuis des pairs isolés. Incidents transversaux documentés. | En attente de la revue indépendante du lot 5 |
 | 7 | EX01 à EX08 | Huit sujets indépendants, 300 points chacun, quatre simulations complètes de 180 minutes, preuves hors ligne disponibles. | Prévu |
 | 8 | Audit transversal | Correspondances vérifiées, outils statiques et tests de sûreté fonctionnels, anomalies du dépôt résolues ou documentées. | Prévu |
 | 9 | Validation réelle sur VM RHEL 10 | Exécutions nominales et négatives, redémarrages et restaurations consignés, anomalies corrigées puis rejouées. | Prévu |

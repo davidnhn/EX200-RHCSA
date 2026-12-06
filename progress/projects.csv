@@ -16,10 +16,10 @@ P13,system-logging,Linux Logging and Diagnostics,4,P02 P12,Interpréter et prés
 P14,boot-recovery,Boot and System Recovery,4,P12 P13,"Travailler cibles, GRUB et récupération à la console.",partial
 P15,scheduled-maintenance,Scheduled Maintenance,4,P09 P12,"Administrer at, cron et calendriers systemd.",partial
 P16,time-synchronization,Internal Time Synchronization,4,P12,Synchroniser un client auprès d’une horloge isolée.,partial
-P17,disk-filesystems,Disk Partitioning and Filesystems,5,P01,"Gérer partitions GPT, ext4, VFAT et XFS.",planned
-P18,lvm,Logical Volume Management,5,P17,"Construire et agrandir la topologie PV, VG et LV.",planned
-P19,mounts-swap,Persistent Mounts and Swap,5,P14 P18,Garantir montages et swap après redémarrage.,planned
-P20,nfs-autofs,Enterprise NFS and Autofs,5,P12 P19,Consommer des exports NFS et monter à la demande.,planned
+P17,disk-filesystems,Disk Partitioning and Filesystems,5,P01,"Gérer partitions GPT, ext4, VFAT et XFS.",partial
+P18,lvm,Logical Volume Management,5,P17,"Construire et agrandir la topologie PV, VG et LV.",partial
+P19,mounts-swap,Persistent Mounts and Swap,5,P14 P18,Garantir montages et swap après redémarrage.,partial
+P20,nfs-autofs,Enterprise NFS and Autofs,5,P12 P19,Consommer des exports NFS et monter à la demande.,partial
 P21,network-configuration,Enterprise Network Configuration,6,P03 P12,"Établir profils double pile, DNS et services persistants.",planned
 P22,ssh-firewall,SSH and Firewall Administration,6,P04 P21,Administrer authentification par clé et filtrage ciblé.,planned
 P23,selinux-fundamentals,SELinux Fundamentals,6,P05 P12,"Observer les modes, contextes et refus SELinux.",planned

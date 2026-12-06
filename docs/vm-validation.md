@@ -67,6 +67,8 @@ Pour P06, utiliser la même signature que pour P04 ou P05. Pour P07, ajouter l�
 
 Pour P11 à P16, les points d’entrée de recette détaillent les paramètres après les deux preuves. P12 ajoute le rôle entre le lab ID et le DMI. P13 relit le marqueur du boot avant. Pour P14, la console atteste le choix ponctuel et la récupération du compte fictif. P15 vérifie les nouvelles traces cron et timer dans une fenêtre bornée du boot courant. P16 attend l’acquisition avant la mesure. [Rapport du lot 4](../reports/lot-04.md)
 
+Pour P17 à P19, donner à la recette l’inventaire privé de l’état approuvé. Vérifier les identités stables et corréler tout changement de major:minor après reboot. P17 vérifie la table, les UUID et les montages du mode choisi. P18 compare la capacité, la topologie et les témoins relus. P19 s’exécute avant toute activation manuelle de la swap ou des montages du jeu. P20 vérifie séparément le montage permanent et le premier déclenchement autofs. [Qualification et limites des contrôles de stockage](storage-qualification.md)
+
 ### Format minimal du rapport
 
 Pour chaque preuve, relever date, version ou commit du dépôt, lot, projet ou examen et identifiant d’objectif. Inclure contexte de VM, commandes ou gestes effectués, statut, code retour si pertinent, extrait anonymisé, limites et résultat du contre-test. Ajouter les identifiants de boot avant et après quand la preuve porte sur la persistance. Indiquer « non exécuté » avec le motif si le matériel ou la VM manque. Conserver les preuves brutes dans un emplacement local ignoré et publier les extraits relus.

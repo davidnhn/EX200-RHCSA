@@ -1,0 +1,45 @@
+schema: 2
+project: P19
+platform: RHEL 10
+validator: scripts/validate.sh
+exercises:
+  P19-G01: 03-guided-lab.md
+  P19-E01: 04-independent-lab.md
+  P19-C01: 08-challenge.md
+incidents:
+  P19-I01: 05-troubleshooting.md
+  P19-I02: 05-troubleshooting.md
+observations:
+  P19-M01: tests/README.md
+  P19-M02: tests/README.md
+objectives:
+  D05.05:
+    guided: P19-G01
+    independent: [P19-E01]
+    challenge: P19-C01
+    incidents: [P19-I01, P19-I02]
+    assertions: [P19-A01, P19-A03, P19-A05]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P19-M01, P19-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Montages et swap du vrai démarrage, capacité FS et restauration à constater.
+    evidence: []
+  D05.06:
+    guided: P19-G01
+    independent: [P19-E01]
+    challenge: P19-C01
+    incidents: [P19-I01, P19-I02]
+    assertions: [P19-A01, P19-A02, P19-A03, P19-A04, P19-A06]
+    tests:
+      positive: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+      negative: ['tests/integration/lot05.bats#T-STORAGE-MOUNTS', 'tests/integration/lot05.bats#T-STORAGE-FSTAB', 'tests/integration/lot05.bats#T-STORAGE-WITNESS']
+    manual: [P19-M01, P19-M02]
+    solution: solutions/solution.md
+    persistent: true
+    post_reboot: scripts/validate-after-reboot.sh
+    verification_pending: Montages et swap du vrai démarrage, capacité FS et restauration à constater.
+    evidence: []

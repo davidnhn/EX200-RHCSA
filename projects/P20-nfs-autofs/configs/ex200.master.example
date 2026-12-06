@@ -1,0 +1,3 @@
+# /etc/auto.master.d/ex200-p20.autofs
+/mnt/ex200-p20-auto /etc/auto.ex200-p20-indirect --timeout=45
+/- /etc/auto.ex200-p20-direct --timeout=45

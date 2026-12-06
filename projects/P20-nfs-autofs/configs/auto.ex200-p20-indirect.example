@@ -1,0 +1,1 @@
+guided -fstype=nfs,rw,vers=4.2,proto=tcp,hard,nodev,nosuid 10.200.10.10:/srv/ex200-nfs/guided/shared

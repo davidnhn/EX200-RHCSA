@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prévol conservateur pour disques d'exercice vierges. Ce module ne formate rien.
+# Prévol conservateur pour disques d’exercice. Ce module lit l’état bloc.
 # Les valeurs observées (UUID du support et port SATA) viennent de l'inventaire
 # corrélé à la console. L'invité compare le lien bloc et le chemin udev.
 lab_disk_set() {
@@ -53,4 +53,12 @@ lab_require_blank_disk() {
     uses=$(printf '%s\n%s\n' "$swap_devices" "$physical_volumes" | awk 'NF { print $1 }') || return 3
     [[ -z $mountpoints && $'\n'$uses$'\n' != *$'\n'"$block"$'\n'* ]] || return 3
     lab_blank_disk_matches "$@" "$type" "$size" "$records" "$udev_path" "$signatures" "$root_ancestry" "$block"
+}
+
+# LOT 5. Comparaison en lecture seule d'un état approuvé avec les périphériques
+# et leurs dépendances. Les anciens points d'entrée P00 gardent leur contrat.
+lab_storage_read() {
+    local directory
+    directory=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || return 3
+    python3 "$directory/storage_probe.py" "$@"
 }

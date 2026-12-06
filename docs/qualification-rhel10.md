@@ -25,3 +25,5 @@ Commencer par `EX200-server01`, puis `EX200-server02`. Le poste Windows exécute
 4. Effectuer un vrai redémarrage dans la même VM et refaire les vérifications avec les [preuves de persistance](vm-validation.md), puis les exercices P01 à P05 et leur recette. Les contrôles de stockage du lot restent des lectures. Réserver toute future opération destructive à une qualification réelle dédiée.
 
 Consigner dans le rapport local les versions, les preuves d’identité et les résultats des deux invités. Les journaux bruts, UUID réels et informations de souscription restent dans l’espace local. Répéter cette recette pour les autres rôles après validation du premier pair. [Architecture](architecture.md)
+
+Avant P17 à P19, compléter la [qualification des deux médias d’exercice](storage-qualification.md). Le prévol de stockage, la restauration et la confirmation de la cible précèdent toute écriture sur un périphérique bloc.
